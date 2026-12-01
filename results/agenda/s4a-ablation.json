@@ -1,0 +1,3602 @@
+[
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 401,
+    "energyPerCell": 15.715833333333334,
+    "activity": 0.9941666666666662,
+    "activeMean": 0.015416666666666669,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 402,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 403,
+    "energyPerCell": 15.847083333333334,
+    "activity": 0.9964583333333332,
+    "activeMean": 0.008750000000000004,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 404,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 405,
+    "energyPerCell": 15.86,
+    "activity": 0.9970833333333328,
+    "activeMean": 0.007500000000000004,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 406,
+    "energyPerCell": 15.875,
+    "activity": 0.9966666666666665,
+    "activeMean": 0.006041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 407,
+    "energyPerCell": 15.875,
+    "activity": 0.9966666666666665,
+    "activeMean": 0.006041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 408,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 409,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 410,
+    "energyPerCell": 15.875,
+    "activity": 0.9966666666666665,
+    "activeMean": 0.006041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 411,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 412,
+    "energyPerCell": 15.52125,
+    "activity": 0.9899999999999998,
+    "activeMean": 0.02875000000000001,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 413,
+    "energyPerCell": 15.875,
+    "activity": 0.9966666666666665,
+    "activeMean": 0.006041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 414,
+    "energyPerCell": 15.875,
+    "activity": 0.9966666666666665,
+    "activeMean": 0.006041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 415,
+    "energyPerCell": 15.875,
+    "activity": 0.9966666666666665,
+    "activeMean": 0.006041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 416,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 417,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 418,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 419,
+    "energyPerCell": 15.836666666666666,
+    "activity": 0.9975,
+    "activeMean": 0.010208333333333328,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "constant",
+    "seed": 420,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 401,
+    "energyPerCell": 16.160319248355655,
+    "activity": 0.986875,
+    "activeMean": 0.06937499999999999,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 402,
+    "energyPerCell": 16.058363564693376,
+    "activity": 0.9829166666666667,
+    "activeMean": 0.07541666666666667,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 403,
+    "energyPerCell": 16.460412271737667,
+    "activity": 0.9820833333333332,
+    "activeMean": 0.10479166666666664,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 404,
+    "energyPerCell": 15.72343799031864,
+    "activity": 0.9812499999999996,
+    "activeMean": 0.0716666666666667,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 405,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 406,
+    "energyPerCell": 15.705507010993184,
+    "activity": 0.9858333333333333,
+    "activeMean": 0.05062500000000002,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 407,
+    "energyPerCell": 16.28144964620492,
+    "activity": 0.9812499999999996,
+    "activeMean": 0.08791666666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 408,
+    "energyPerCell": 15.31588433448565,
+    "activity": 0.9910416666666667,
+    "activeMean": 0.026458333333333344,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 409,
+    "energyPerCell": 15.241021164128957,
+    "activity": 0.9935416666666667,
+    "activeMean": 0.01770833333333333,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 410,
+    "energyPerCell": 15.440240563719996,
+    "activity": 0.9943750000000002,
+    "activeMean": 0.025625000000000002,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 411,
+    "energyPerCell": 15.452772433758895,
+    "activity": 0.9883333333333333,
+    "activeMean": 0.037916666666666675,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 412,
+    "energyPerCell": 15.626973306726999,
+    "activity": 0.9864583333333337,
+    "activeMean": 0.04812499999999999,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 413,
+    "energyPerCell": 15.680785034051697,
+    "activity": 0.9831250000000001,
+    "activeMean": 0.05479166666666667,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 414,
+    "energyPerCell": 15.723458708789304,
+    "activity": 0.9891666666666662,
+    "activeMean": 0.047708333333333346,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 415,
+    "energyPerCell": 15.44405086396569,
+    "activity": 0.9906250000000001,
+    "activeMean": 0.03520833333333332,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 416,
+    "energyPerCell": 15.4396996860314,
+    "activity": 0.9845833333333334,
+    "activeMean": 0.04937499999999998,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 417,
+    "energyPerCell": 15.879699717967306,
+    "activity": 0.9881249999999999,
+    "activeMean": 0.05750000000000002,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 418,
+    "energyPerCell": 15.425031497369767,
+    "activity": 0.9956250000000002,
+    "activeMean": 0.015416666666666669,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 419,
+    "energyPerCell": 16.023562707079208,
+    "activity": 0.9831250000000001,
+    "activeMean": 0.07291666666666669,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "radial",
+    "seed": 420,
+    "energyPerCell": 16.157745714111318,
+    "activity": 0.9833333333333333,
+    "activeMean": 0.08687500000000002,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 401,
+    "energyPerCell": 18.64899789029547,
+    "activity": 0.9595833333333333,
+    "activeMean": 0.13812500000000003,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 402,
+    "energyPerCell": 18.144720464135116,
+    "activity": 0.9685416666666666,
+    "activeMean": 0.08604166666666663,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 403,
+    "energyPerCell": 19.61392932489464,
+    "activity": 0.96375,
+    "activeMean": 0.15770833333333334,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 404,
+    "energyPerCell": 18.77683544303803,
+    "activity": 0.9695833333333329,
+    "activeMean": 0.11333333333333331,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 405,
+    "energyPerCell": 17.539018987341827,
+    "activity": 0.9854166666666667,
+    "activeMean": 0.03520833333333332,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 406,
+    "energyPerCell": 18.13245253164563,
+    "activity": 0.9675000000000001,
+    "activeMean": 0.09312499999999996,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 407,
+    "energyPerCell": 18.872805907173106,
+    "activity": 0.9739583333333334,
+    "activeMean": 0.10958333333333334,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 408,
+    "energyPerCell": 17.756756329113983,
+    "activity": 0.9708333333333337,
+    "activeMean": 0.06708333333333336,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 409,
+    "energyPerCell": 18.521033755274356,
+    "activity": 0.9791666666666666,
+    "activeMean": 0.088125,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 410,
+    "energyPerCell": 18.071951476793316,
+    "activity": 0.9743749999999998,
+    "activeMean": 0.07645833333333332,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 411,
+    "energyPerCell": 18.20736286919837,
+    "activity": 0.978333333333333,
+    "activeMean": 0.08020833333333337,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 412,
+    "energyPerCell": 18.688602320675134,
+    "activity": 0.9624999999999999,
+    "activeMean": 0.1429166666666667,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 413,
+    "energyPerCell": 18.334704641350267,
+    "activity": 0.9779166666666667,
+    "activeMean": 0.08104166666666666,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 414,
+    "energyPerCell": 17.864177215189986,
+    "activity": 0.9560416666666672,
+    "activeMean": 0.10374999999999998,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 415,
+    "energyPerCell": 17.669504219409347,
+    "activity": 0.9658333333333328,
+    "activeMean": 0.07458333333333336,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 416,
+    "energyPerCell": 17.925179324894604,
+    "activity": 0.973333333333333,
+    "activeMean": 0.07770833333333332,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 417,
+    "energyPerCell": 18.916708860759577,
+    "activity": 0.9660416666666666,
+    "activeMean": 0.12604166666666664,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 418,
+    "energyPerCell": 18.124588607595022,
+    "activity": 0.9781249999999999,
+    "activeMean": 0.07624999999999998,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 419,
+    "energyPerCell": 17.816729957805997,
+    "activity": 0.9618749999999995,
+    "activeMean": 0.08916666666666664,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "gradientX",
+    "seed": 420,
+    "energyPerCell": 18.129567510548615,
+    "activity": 0.9837500000000002,
+    "activeMean": 0.06729166666666668,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 401,
+    "energyPerCell": 16.053532194075153,
+    "activity": 0.9997420634920634,
+    "activeMean": 0.0006746031746031745,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 402,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 403,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 404,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 405,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 406,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 407,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 408,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 409,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 410,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 411,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 412,
+    "energyPerCell": 15.845561426286013,
+    "activity": 0.9958234126984126,
+    "activeMean": 0.02466269841269842,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 413,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 414,
+    "energyPerCell": 16.05349713253462,
+    "activity": 0.9986904761904762,
+    "activeMean": 0.004136904761904762,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 415,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 416,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 417,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 418,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 419,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "P-only",
+    "targetMode": "oscillating",
+    "seed": 420,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 401,
+    "energyPerCell": 11.199742063492064,
+    "activity": 0.7155059523809524,
+    "activeMean": 0.1495436507936508,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 402,
+    "energyPerCell": 12.582857142857142,
+    "activity": 0.7998015873015873,
+    "activeMean": 0.10208333333333335,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 403,
+    "energyPerCell": 11.017599206349207,
+    "activity": 0.698174603174603,
+    "activeMean": 0.15765873015873014,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 404,
+    "energyPerCell": 13.087837301587301,
+    "activity": 0.8253869047619049,
+    "activeMean": 0.0901984126984127,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 405,
+    "energyPerCell": 12.445793650793652,
+    "activity": 0.7975000000000001,
+    "activeMean": 0.10814484126984127,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 406,
+    "energyPerCell": 12.260416666666666,
+    "activity": 0.7796924603174602,
+    "activeMean": 0.11440476190476193,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 407,
+    "energyPerCell": 11.726309523809524,
+    "activity": 0.7423313492063492,
+    "activeMean": 0.13265873015873017,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 408,
+    "energyPerCell": 12.978412698412699,
+    "activity": 0.8286011904761905,
+    "activeMean": 0.0913392857142857,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 409,
+    "energyPerCell": 13.1940873015873,
+    "activity": 0.8379464285714286,
+    "activeMean": 0.08517857142857142,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 410,
+    "energyPerCell": 12.894464285714285,
+    "activity": 0.8253174603174603,
+    "activeMean": 0.09224206349206349,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 411,
+    "energyPerCell": 13.48343253968254,
+    "activity": 0.8590972222222223,
+    "activeMean": 0.07277777777777776,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 412,
+    "energyPerCell": 11.101210317460318,
+    "activity": 0.708343253968254,
+    "activeMean": 0.1601686507936508,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 413,
+    "energyPerCell": 13.214781746031747,
+    "activity": 0.8412400793650795,
+    "activeMean": 0.08359126984126983,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 414,
+    "energyPerCell": 11.569146825396826,
+    "activity": 0.7410615079365078,
+    "activeMean": 0.13460317460317459,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 415,
+    "energyPerCell": 12.323313492063493,
+    "activity": 0.7811904761904761,
+    "activeMean": 0.11524801587301588,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 416,
+    "energyPerCell": 11.85547619047619,
+    "activity": 0.7621428571428571,
+    "activeMean": 0.12299603174603173,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 417,
+    "energyPerCell": 13.00563492063492,
+    "activity": 0.8344146825396824,
+    "activeMean": 0.08889880952380952,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 418,
+    "energyPerCell": 12.73781746031746,
+    "activity": 0.8142559523809525,
+    "activeMean": 0.09639880952380953,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 419,
+    "energyPerCell": 12.103194444444444,
+    "activity": 0.7688690476190477,
+    "activeMean": 0.11848214285714287,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "constant",
+    "seed": 420,
+    "energyPerCell": 12.707916666666666,
+    "activity": 0.8134623015873016,
+    "activeMean": 0.09666666666666665,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 401,
+    "energyPerCell": 9.504803210385441,
+    "activity": 0.5703571428571428,
+    "activeMean": 0.19618055555555552,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 402,
+    "energyPerCell": 9.449486999133445,
+    "activity": 0.5633234126984128,
+    "activeMean": 0.20577380952380953,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 403,
+    "energyPerCell": 9.355145185242593,
+    "activity": 0.561577380952381,
+    "activeMean": 0.20808531746031747,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 404,
+    "energyPerCell": 9.42431698115736,
+    "activity": 0.5589583333333333,
+    "activeMean": 0.2028571428571429,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 405,
+    "energyPerCell": 9.571134353778293,
+    "activity": 0.5778769841269841,
+    "activeMean": 0.1908234126984127,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 406,
+    "energyPerCell": 9.493072849483648,
+    "activity": 0.5673214285714285,
+    "activeMean": 0.1984424603174603,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 407,
+    "energyPerCell": 9.497968381798398,
+    "activity": 0.5745138888888889,
+    "activeMean": 0.19665674603174607,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 408,
+    "energyPerCell": 9.590858407850714,
+    "activity": 0.5901289682539682,
+    "activeMean": 0.19108134920634925,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 409,
+    "energyPerCell": 9.408315831983812,
+    "activity": 0.5555257936507937,
+    "activeMean": 0.20517857142857146,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 410,
+    "energyPerCell": 9.456556240680886,
+    "activity": 0.5659623015873014,
+    "activeMean": 0.19845238095238094,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 411,
+    "energyPerCell": 9.555258625185093,
+    "activity": 0.5756249999999999,
+    "activeMean": 0.18976190476190477,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 412,
+    "energyPerCell": 9.437764291819127,
+    "activity": 0.5601388888888887,
+    "activeMean": 0.20156746031746034,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 413,
+    "energyPerCell": 9.476843733997308,
+    "activity": 0.573234126984127,
+    "activeMean": 0.19880952380952385,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 414,
+    "energyPerCell": 9.540258813745314,
+    "activity": 0.5731150793650793,
+    "activeMean": 0.19422619047619044,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 415,
+    "energyPerCell": 9.24189199640541,
+    "activity": 0.5496329365079364,
+    "activeMean": 0.21030753968253965,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 416,
+    "energyPerCell": 9.418006372408806,
+    "activity": 0.5768849206349207,
+    "activeMean": 0.19715277777777776,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 417,
+    "energyPerCell": 9.527825779300292,
+    "activity": 0.5804464285714287,
+    "activeMean": 0.19325396825396826,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 418,
+    "energyPerCell": 9.59830643224802,
+    "activity": 0.5823015873015874,
+    "activeMean": 0.18726190476190477,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 419,
+    "energyPerCell": 9.40094681714651,
+    "activity": 0.5520535714285715,
+    "activeMean": 0.20211309523809523,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "radial",
+    "seed": 420,
+    "energyPerCell": 9.378489574573416,
+    "activity": 0.5504662698412697,
+    "activeMean": 0.20871031746031746,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 401,
+    "energyPerCell": 7.984682790837865,
+    "activity": 0.363452380952381,
+    "activeMean": 0.30084325396825395,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 402,
+    "energyPerCell": 8.224077506530053,
+    "activity": 0.3866765873015873,
+    "activeMean": 0.29277777777777775,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 403,
+    "energyPerCell": 8.142626833433807,
+    "activity": 0.39236111111111105,
+    "activeMean": 0.29604166666666665,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 404,
+    "energyPerCell": 8.129789280691192,
+    "activity": 0.37608134920634917,
+    "activeMean": 0.28925595238095236,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 405,
+    "energyPerCell": 8.176824141048826,
+    "activity": 0.3865674603174603,
+    "activeMean": 0.28731150793650795,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 406,
+    "energyPerCell": 7.792648935101487,
+    "activity": 0.34868055555555555,
+    "activeMean": 0.3075198412698412,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 407,
+    "energyPerCell": 8.220841621458709,
+    "activity": 0.37839285714285725,
+    "activeMean": 0.2963690476190476,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 408,
+    "energyPerCell": 8.173924301788238,
+    "activity": 0.3796329365079365,
+    "activeMean": 0.2920337301587302,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 409,
+    "energyPerCell": 8.145458358448879,
+    "activity": 0.3832242063492064,
+    "activeMean": 0.29136904761904764,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 410,
+    "energyPerCell": 8.104359553948179,
+    "activity": 0.38603174603174606,
+    "activeMean": 0.2904464285714285,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 411,
+    "energyPerCell": 8.214991209563987,
+    "activity": 0.37745039682539683,
+    "activeMean": 0.2870138888888888,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 412,
+    "energyPerCell": 7.588462427164968,
+    "activity": 0.36497023809523804,
+    "activeMean": 0.30687500000000006,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 413,
+    "energyPerCell": 8.121936909785028,
+    "activity": 0.39648809523809525,
+    "activeMean": 0.27946428571428567,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 414,
+    "energyPerCell": 7.733394112919421,
+    "activity": 0.3716964285714286,
+    "activeMean": 0.3008432539682539,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 415,
+    "energyPerCell": 8.081283654812166,
+    "activity": 0.3757142857142857,
+    "activeMean": 0.29429563492063493,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 416,
+    "energyPerCell": 8.022110960417939,
+    "activity": 0.3807440476190476,
+    "activeMean": 0.29430555555555554,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 417,
+    "energyPerCell": 8.203248693992377,
+    "activity": 0.3949702380952382,
+    "activeMean": 0.2911904761904761,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 418,
+    "energyPerCell": 8.05526999196306,
+    "activity": 0.37650793650793646,
+    "activeMean": 0.30083333333333334,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 419,
+    "energyPerCell": 8.114658428772357,
+    "activity": 0.39341269841269844,
+    "activeMean": 0.29159722222222223,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "gradientX",
+    "seed": 420,
+    "energyPerCell": 8.303773106288919,
+    "activity": 0.3704861111111112,
+    "activeMean": 0.29723214285714283,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 401,
+    "energyPerCell": 14.531518794694424,
+    "activity": 0.8958134920634919,
+    "activeMean": 0.05559523809523809,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 402,
+    "energyPerCell": 15.935801107706466,
+    "activity": 0.9931051587301587,
+    "activeMean": 0.003382936507936508,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 403,
+    "energyPerCell": 15.453690122545916,
+    "activity": 0.9608730158730161,
+    "activeMean": 0.01965277777777778,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 404,
+    "energyPerCell": 15.997868487855136,
+    "activity": 0.9967658730158729,
+    "activeMean": 0.0015873015873015873,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 405,
+    "energyPerCell": 15.41192074509534,
+    "activity": 0.9591071428571427,
+    "activeMean": 0.02126984126984127,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 406,
+    "energyPerCell": 15.653995134113453,
+    "activity": 0.9712698412698415,
+    "activeMean": 0.014305555555555552,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 407,
+    "energyPerCell": 15.70827852930283,
+    "activity": 0.977093253968254,
+    "activeMean": 0.01152777777777778,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 408,
+    "energyPerCell": 15.734497791078402,
+    "activity": 0.9791468253968254,
+    "activeMean": 0.010357142857142858,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 409,
+    "energyPerCell": 15.553333363339235,
+    "activity": 0.9650297619047622,
+    "activeMean": 0.018878968253968256,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 410,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 411,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 412,
+    "energyPerCell": 14.748180021480545,
+    "activity": 0.9099107142857141,
+    "activeMean": 0.050654761904761904,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 413,
+    "energyPerCell": 15.8516511615254,
+    "activity": 0.986984126984127,
+    "activeMean": 0.006517857142857144,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 414,
+    "energyPerCell": 14.69446347964527,
+    "activity": 0.9038988095238099,
+    "activeMean": 0.05005952380952381,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 415,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 416,
+    "energyPerCell": 15.959118487855124,
+    "activity": 0.9943055555555554,
+    "activeMean": 0.002787698412698413,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 417,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 418,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 419,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PI",
+    "targetMode": "oscillating",
+    "seed": 420,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 401,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 402,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 403,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 404,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 405,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 406,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 407,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 408,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 409,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 410,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 411,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 412,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 413,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 414,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 415,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 416,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 417,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 418,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 419,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "constant",
+    "seed": 420,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 401,
+    "energyPerCell": 16.31671967301951,
+    "activity": 0.9968749999999996,
+    "activeMean": 0.060208333333333336,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 402,
+    "energyPerCell": 16.489320967109514,
+    "activity": 0.9962500000000001,
+    "activeMean": 0.06875000000000002,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 403,
+    "energyPerCell": 16.26805997874181,
+    "activity": 0.9962500000000001,
+    "activeMean": 0.06604166666666664,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 404,
+    "energyPerCell": 15.353894582670003,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.016249999999999994,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 405,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 406,
+    "energyPerCell": 15.508611589753889,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.016249999999999994,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 407,
+    "energyPerCell": 16.25169709245048,
+    "activity": 0.9964583333333332,
+    "activeMean": 0.060833333333333316,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 408,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 409,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 410,
+    "energyPerCell": 15.417814054804433,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.019166666666666665,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 411,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 412,
+    "energyPerCell": 15.333337727645315,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.016249999999999994,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 413,
+    "energyPerCell": 15.850012788664474,
+    "activity": 0.9962500000000001,
+    "activeMean": 0.04104166666666666,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 414,
+    "energyPerCell": 15.492268476457582,
+    "activity": 0.9977083333333332,
+    "activeMean": 0.01854166666666667,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 415,
+    "energyPerCell": 15.399673340740376,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.014166666666666664,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 416,
+    "energyPerCell": 15.58513516681182,
+    "activity": 0.9981250000000004,
+    "activeMean": 0.025000000000000005,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 417,
+    "energyPerCell": 15.30320025025948,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.014166666666666664,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 418,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 419,
+    "energyPerCell": 15.867440021138073,
+    "activity": 0.9960416666666667,
+    "activeMean": 0.05041666666666666,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "radial",
+    "seed": 420,
+    "energyPerCell": 15.988763946110833,
+    "activity": 0.995416666666667,
+    "activeMean": 0.060833333333333316,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 401,
+    "energyPerCell": 19.495031645569693,
+    "activity": 0.9927083333333331,
+    "activeMean": 0.1129166666666666,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 402,
+    "energyPerCell": 18.064103375527488,
+    "activity": 0.995,
+    "activeMean": 0.04479166666666667,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 403,
+    "energyPerCell": 20.108533755274358,
+    "activity": 0.9895833333333334,
+    "activeMean": 0.151875,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 404,
+    "energyPerCell": 18.934356540084423,
+    "activity": 0.995,
+    "activeMean": 0.09624999999999997,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 405,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 406,
+    "energyPerCell": 18.073829113924134,
+    "activity": 0.9943750000000002,
+    "activeMean": 0.05750000000000002,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 407,
+    "energyPerCell": 19.377225738396724,
+    "activity": 0.9929166666666663,
+    "activeMean": 0.10791666666666666,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 408,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 409,
+    "energyPerCell": 18.48671940928277,
+    "activity": 0.9941666666666662,
+    "activeMean": 0.07354166666666664,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 410,
+    "energyPerCell": 17.923892405063363,
+    "activity": 0.9968749999999996,
+    "activeMean": 0.034791666666666665,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 411,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 412,
+    "energyPerCell": 19.638247689371163,
+    "activity": 0.9914682539682543,
+    "activeMean": 0.13562500000000005,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 413,
+    "energyPerCell": 17.555137130801743,
+    "activity": 0.9979166666666663,
+    "activeMean": 0.013750000000000004,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 414,
+    "energyPerCell": 18.085189873417836,
+    "activity": 0.995416666666667,
+    "activeMean": 0.04479166666666667,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 415,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 416,
+    "energyPerCell": 17.47550632911398,
+    "activity": 0.9983333333333335,
+    "activeMean": 0.01833333333333333,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 417,
+    "energyPerCell": 18.61770042194101,
+    "activity": 0.993958333333333,
+    "activeMean": 0.08187499999999999,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 418,
+    "energyPerCell": 18.006286919831314,
+    "activity": 0.9970833333333328,
+    "activeMean": 0.04520833333333332,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 419,
+    "energyPerCell": 18.931951476793333,
+    "activity": 0.9924999999999999,
+    "activeMean": 0.10437500000000004,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "gradientX",
+    "seed": 420,
+    "energyPerCell": 17.853438818565472,
+    "activity": 0.9970833333333328,
+    "activeMean": 0.03145833333333333,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 401,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 402,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 403,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 404,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 405,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 406,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 407,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 408,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 409,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 410,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 411,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 412,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 413,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 414,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 415,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 416,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 417,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 418,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 419,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PD",
+    "targetMode": "oscillating",
+    "seed": 420,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 401,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 402,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 403,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 404,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 405,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 406,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 407,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 408,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 409,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 410,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 411,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 412,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 413,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 414,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 415,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 416,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 417,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 418,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 419,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "constant",
+    "seed": 420,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 401,
+    "energyPerCell": 15.403702606102472,
+    "activity": 0.982609126984127,
+    "activeMean": 0.012242063492063492,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 402,
+    "energyPerCell": 15.49610532402143,
+    "activity": 0.9752777777777778,
+    "activeMean": 0.022192460317460316,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 403,
+    "energyPerCell": 15.698875829543983,
+    "activity": 0.9493253968253968,
+    "activeMean": 0.04620039682539682,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 404,
+    "energyPerCell": 15.59596094278679,
+    "activity": 0.959563492063492,
+    "activeMean": 0.03064484126984128,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 405,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 406,
+    "energyPerCell": 15.248523351375157,
+    "activity": 0.9962003968253968,
+    "activeMean": 0.00016865079365079364,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 407,
+    "energyPerCell": 15.368287573379751,
+    "activity": 0.9863492063492062,
+    "activeMean": 0.01058531746031746,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 408,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 409,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 410,
+    "energyPerCell": 15.492166141970369,
+    "activity": 0.958313492063492,
+    "activeMean": 0.02099206349206349,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 411,
+    "energyPerCell": 15.249653740283298,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 412,
+    "energyPerCell": 15.307117774676987,
+    "activity": 0.9901587301587305,
+    "activeMean": 0.01299603174603174,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 413,
+    "energyPerCell": 15.404413574258028,
+    "activity": 0.9628968253968255,
+    "activeMean": 0.01609126984126984,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 414,
+    "energyPerCell": 15.308498512342254,
+    "activity": 0.9632440476190476,
+    "activeMean": 0.007132936507936509,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 415,
+    "energyPerCell": 15.429914903253696,
+    "activity": 0.9743353174603177,
+    "activeMean": 0.014355158730158732,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 416,
+    "energyPerCell": 15.5505408296692,
+    "activity": 0.9629067460317461,
+    "activeMean": 0.025654761904761902,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 417,
+    "energyPerCell": 15.28462079323567,
+    "activity": 0.9590079365079366,
+    "activeMean": 0.0037896825396825425,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 418,
+    "energyPerCell": 15.255016432635815,
+    "activity": 0.9902579365079363,
+    "activeMean": 0.0025396825396825397,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 419,
+    "energyPerCell": 16.038525828620877,
+    "activity": 0.9584821428571427,
+    "activeMean": 0.052519841269841265,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "radial",
+    "seed": 420,
+    "energyPerCell": 15.798520335279624,
+    "activity": 0.9674603174603176,
+    "activeMean": 0.04766865079365079,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 401,
+    "energyPerCell": 16.102590164757963,
+    "activity": 0.815952380952381,
+    "activeMean": 0.18324404761904764,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 402,
+    "energyPerCell": 15.057307363873882,
+    "activity": 0.7989682539682538,
+    "activeMean": 0.21490079365079365,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 403,
+    "energyPerCell": 14.446876632509596,
+    "activity": 0.8443452380952382,
+    "activeMean": 0.3118253968253968,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 404,
+    "energyPerCell": 14.23735834840271,
+    "activity": 0.7946825396825397,
+    "activeMean": 0.2758035714285714,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 405,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 406,
+    "energyPerCell": 14.462208408680002,
+    "activity": 0.8247420634920635,
+    "activeMean": 0.22105158730158733,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 407,
+    "energyPerCell": 16.162871961020766,
+    "activity": 0.8522222222222221,
+    "activeMean": 0.13805555555555557,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 408,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 409,
+    "energyPerCell": 14.93152426160346,
+    "activity": 0.8213095238095239,
+    "activeMean": 0.23101190476190472,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 410,
+    "energyPerCell": 13.146688014868436,
+    "activity": 0.7893253968253967,
+    "activeMean": 0.23939484126984129,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 411,
+    "energyPerCell": 17.367088607594987,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 412,
+    "energyPerCell": 18.472918173598632,
+    "activity": 0.8759920634920636,
+    "activeMean": 0.24886904761904763,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 413,
+    "energyPerCell": 14.784740054249614,
+    "activity": 0.8096626984126984,
+    "activeMean": 0.2305952380952381,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 414,
+    "energyPerCell": 15.464357042395077,
+    "activity": 0.8315277777777779,
+    "activeMean": 0.15866071428571427,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 415,
+    "energyPerCell": 14.45808946152308,
+    "activity": 0.7989980158730158,
+    "activeMean": 0.17370039682539687,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 416,
+    "energyPerCell": 13.735079365079427,
+    "activity": 0.7948710317460316,
+    "activeMean": 0.24584325396825393,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 417,
+    "energyPerCell": 16.99004571026732,
+    "activity": 0.8517162698412699,
+    "activeMean": 0.20618055555555556,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 418,
+    "energyPerCell": 13.614037823990424,
+    "activity": 0.7928968253968252,
+    "activeMean": 0.2454563492063492,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 419,
+    "energyPerCell": 15.829517279485723,
+    "activity": 0.8495039682539682,
+    "activeMean": 0.29323412698412704,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "gradientX",
+    "seed": 420,
+    "energyPerCell": 14.192416114125026,
+    "activity": 0.8268849206349206,
+    "activeMean": 0.3112698412698413,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 401,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 402,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 403,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 404,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 405,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 406,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 407,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 408,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 409,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 410,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 411,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 412,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 413,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 414,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 415,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 416,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 417,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 418,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 419,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-clamped",
+    "targetMode": "oscillating",
+    "seed": 420,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 401,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 402,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 403,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 404,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 405,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 406,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 407,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 408,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 409,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 410,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 411,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 412,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 413,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 414,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 415,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 416,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 417,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 418,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 419,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "constant",
+    "seed": 420,
+    "energyPerCell": 16,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 401,
+    "energyPerCell": 14.513072908011834,
+    "activity": 0.926984126984127,
+    "activeMean": 0.03966269841269841,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 402,
+    "energyPerCell": 14.609938536940396,
+    "activity": 0.9264484126984126,
+    "activeMean": 0.04581349206349206,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 403,
+    "energyPerCell": 14.489507649755557,
+    "activity": 0.9152083333333333,
+    "activeMean": 0.07184523809523809,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 404,
+    "energyPerCell": 14.442813332874845,
+    "activity": 0.9143948412698412,
+    "activeMean": 0.04679563492063492,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 405,
+    "energyPerCell": 14.430730477558745,
+    "activity": 0.924652777777778,
+    "activeMean": 0.025486111111111116,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 406,
+    "energyPerCell": 14.317846900790506,
+    "activity": 0.927857142857143,
+    "activeMean": 0.029414682539682543,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 407,
+    "energyPerCell": 14.482514027638336,
+    "activity": 0.9319940476190477,
+    "activeMean": 0.038134920634920626,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 408,
+    "energyPerCell": 14.312398030491506,
+    "activity": 0.9168849206349208,
+    "activeMean": 0.029394841269841272,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 409,
+    "energyPerCell": 14.429514513462873,
+    "activity": 0.930376984126984,
+    "activeMean": 0.025555555555555554,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 410,
+    "energyPerCell": 14.448966270928391,
+    "activity": 0.9154166666666667,
+    "activeMean": 0.04708333333333333,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 411,
+    "energyPerCell": 14.354549563865037,
+    "activity": 0.9210615079365079,
+    "activeMean": 0.02796626984126984,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 412,
+    "energyPerCell": 14.482070104254289,
+    "activity": 0.9346527777777777,
+    "activeMean": 0.035982142857142865,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 413,
+    "energyPerCell": 14.55028065549796,
+    "activity": 0.9254464285714286,
+    "activeMean": 0.039275793650793644,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 414,
+    "energyPerCell": 14.49037000514699,
+    "activity": 0.9246130952380951,
+    "activeMean": 0.03176587301587301,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 415,
+    "energyPerCell": 14.420157257639952,
+    "activity": 0.9169345238095236,
+    "activeMean": 0.036607142857142866,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 416,
+    "energyPerCell": 14.500719393346722,
+    "activity": 0.9295932539682541,
+    "activeMean": 0.037698412698412696,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 417,
+    "energyPerCell": 14.445321827559571,
+    "activity": 0.9398313492063493,
+    "activeMean": 0.028035714285714285,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 418,
+    "energyPerCell": 14.324883127008327,
+    "activity": 0.9293551587301585,
+    "activeMean": 0.031259920634920633,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 419,
+    "energyPerCell": 14.52629844708809,
+    "activity": 0.930843253968254,
+    "activeMean": 0.04676587301587302,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "radial",
+    "seed": 420,
+    "energyPerCell": 14.54529371236695,
+    "activity": 0.9176884920634921,
+    "activeMean": 0.0639781746031746,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 401,
+    "energyPerCell": 15.427274462527688,
+    "activity": 0.8127579365079366,
+    "activeMean": 0.1625396825396825,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 402,
+    "energyPerCell": 13.653026170383814,
+    "activity": 0.7802579365079364,
+    "activeMean": 0.2152083333333334,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 403,
+    "energyPerCell": 12.999792043399655,
+    "activity": 0.8091765873015875,
+    "activeMean": 0.26521825396825394,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 404,
+    "energyPerCell": 13.492848854731816,
+    "activity": 0.7927777777777778,
+    "activeMean": 0.2588690476190476,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 405,
+    "energyPerCell": 12.882597197106735,
+    "activity": 0.7847619047619047,
+    "activeMean": 0.16842261904761907,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 406,
+    "energyPerCell": 13.815128340365748,
+    "activity": 0.8182440476190478,
+    "activeMean": 0.18833333333333335,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 407,
+    "energyPerCell": 15.25256705846901,
+    "activity": 0.818779761904762,
+    "activeMean": 0.14234126984126982,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 408,
+    "energyPerCell": 12.637438969258628,
+    "activity": 0.7804365079365077,
+    "activeMean": 0.1787202380952381,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 409,
+    "energyPerCell": 14.40144615230066,
+    "activity": 0.8186408730158732,
+    "activeMean": 0.2104761904761905,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 410,
+    "energyPerCell": 13.119322131806372,
+    "activity": 0.7871626984126985,
+    "activeMean": 0.21931547619047623,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 411,
+    "energyPerCell": 12.704499949768975,
+    "activity": 0.788343253968254,
+    "activeMean": 0.200515873015873,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 412,
+    "energyPerCell": 16.21835744424358,
+    "activity": 0.819652777777778,
+    "activeMean": 0.2080357142857143,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 413,
+    "energyPerCell": 14.548541792244393,
+    "activity": 0.8071329365079365,
+    "activeMean": 0.22121031746031747,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 414,
+    "energyPerCell": 14.585313944143103,
+    "activity": 0.8136706349206351,
+    "activeMean": 0.1634920634920635,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 415,
+    "energyPerCell": 13.812219459513818,
+    "activity": 0.7879067460317459,
+    "activeMean": 0.19431547619047618,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 416,
+    "energyPerCell": 13.359300030138685,
+    "activity": 0.787718253968254,
+    "activeMean": 0.22751984126984123,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 417,
+    "energyPerCell": 15.28448287120761,
+    "activity": 0.8142162698412698,
+    "activeMean": 0.1757638888888889,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 418,
+    "energyPerCell": 13.678005575648042,
+    "activity": 0.8004464285714286,
+    "activeMean": 0.20638888888888887,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 419,
+    "energyPerCell": 14.172955344585143,
+    "activity": 0.8115079365079364,
+    "activeMean": 0.234781746031746,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "gradientX",
+    "seed": 420,
+    "energyPerCell": 13.829780490255228,
+    "activity": 0.8187599206349205,
+    "activeMean": 0.30214285714285716,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 401,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 402,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 403,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 404,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 405,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 406,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 407,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 408,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 409,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 410,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 411,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 412,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 413,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 414,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 415,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 416,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 417,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 418,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 419,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  },
+  {
+    "controller": "PID-unclamped",
+    "targetMode": "oscillating",
+    "seed": 420,
+    "energyPerCell": 16.06536109533526,
+    "activity": 1,
+    "activeMean": 0,
+    "converged": false
+  }
+]

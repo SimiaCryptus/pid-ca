@@ -1,0 +1,680 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>PID-CA Research Agenda — Experimental Report</title>
+  <style>
+    :root {
+      --bg: #0b0f14;
+      --panel: #121821;
+      --line: #24303f;
+      --fg: #d8e2ef;
+      --dim: #8b9ab0;
+      --teal: #4ec9b0;
+      --amber: #f0a24a;
+      --blue: #5684e0;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--fg);
+      font: 14px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    }
+    .wrap { max-width: 1280px; margin: 0 auto; padding: 28px 24px 64px; }
+    header.hero { border-bottom: 1px solid var(--line); padding-bottom: 18px; margin-bottom: 24px; }
+    h1 { margin: 0 0 6px; font-size: 26px; letter-spacing: -0.01em; }
+    h2 { margin: 34px 0 12px; font-size: 19px; color: var(--teal); border-bottom: 1px solid var(--line); padding-bottom: 6px; }
+    h3 { margin: 0; font-size: 15px; }
+    h4 { margin: 0 0 8px; font-size: 13px; color: var(--dim); }
+    p.lead { margin: 0; color: var(--dim); max-width: 900px; }
+    code { background: #182130; padding: 1px 5px; border-radius: 4px; font-size: 12px; }
+    .kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 12px; margin: 20px 0; }
+    .kpi { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+    .kpi .val { font-size: 24px; font-weight: 700; color: var(--teal); }
+    .kpi .lbl { font-size: 12px; color: var(--dim); margin-top: 2px; }
+    .hyp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
+    .hyp-card { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; }
+    .hyp-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 8px; }
+    .badge { font-size: 11px; font-weight: 600; padding: 2px 8px; border-radius: 999px; }
+    .badge.pass { background: rgba(78,201,176,0.18); color: var(--teal); border: 1px solid rgba(78,201,176,0.45); }
+    .badge.warn { background: rgba(240,162,74,0.18); color: var(--amber); border: 1px solid rgba(240,162,74,0.45); }
+    .evo-card { background: var(--panel); border: 1px solid var(--line); border-radius: 10px; padding: 16px; margin-bottom: 16px; }
+    .evo-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 12px; }
+    .pill { font-size: 12px; color: var(--dim); background: #182130; padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); }
+    .evo-media { display: grid; grid-template-columns: minmax(220px, 320px) 1fr; gap: 16px; align-items: start; }
+    @media (max-width: 820px) { .evo-media { grid-template-columns: 1fr; } }
+    .gif-box img, .film-box img, .thumb img {
+      display: block; max-width: 100%; height: auto; image-rendering: pixelated;
+      border: 1px solid var(--line); border-radius: 6px; background: #05080c;
+    }
+    .caption { font-size: 12px; color: var(--dim); margin-top: 6px; }
+    .step-details { margin-top: 10px; }
+    .step-details summary { cursor: pointer; font-size: 12px; color: var(--teal); }
+    .thumb-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 8px; margin-top: 8px; }
+    .thumb { margin: 0; }
+    .thumb figcaption { font-size: 11px; color: var(--dim); text-align: center; margin-top: 3px; }
+    .heat-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(440px, 1fr)); gap: 18px; }
+    .heatmap-wrap { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 12.5px; font-variant-numeric: tabular-nums; }
+    table.data { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; overflow: hidden; margin-bottom: 16px; }
+    table.data th, table.data td { padding: 7px 10px; border-bottom: 1px solid #1c2633; text-align: left; }
+    table.data th { background: #16202d; color: var(--dim); font-weight: 600; }
+    table.heatmap th, table.heatmap td { padding: 4px 5px; text-align: center; border: 1px solid #0b0f14; font-size: 11px; }
+    table.heatmap th { background: #16202d; color: var(--dim); }
+    .chart-box { background: var(--panel); border: 1px solid var(--line); border-radius: 8px; padding: 14px; max-width: 720px; }
+    .chart-svg { width: 100%; height: auto; display: block; }
+    footer { margin-top: 40px; padding-top: 14px; border-top: 1px solid var(--line); color: var(--dim); font-size: 12px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header class="hero">
+      <h1>PID-Regulated Cellular Automaton — Experimental Report</h1>
+      <p class="lead">
+        Unified visual and statistical report generated from Suites S1–S6 of <code>docs/research-agenda.md</code>,
+        combining headless Node.js sweeps (<code>tools/cli.mjs</code>), 2,000-resample bootstrap 95% CIs,
+        Holm–Bonferroni Mann–Whitney U tests, and evolutionary PNG/filmstrip/GIF captures.
+      </p>
+      <div class="kpis">
+        <div class="kpi"><div class="val">3,503</div><div class="lbl">Total Simulation Runs</div></div>
+        <div class="kpi"><div class="val">31/31</div><div class="lbl">Presets Validated (Finite)</div></div>
+        <div class="kpi"><div class="val">7</div><div class="lbl">Animated GIF &amp; Filmstrip Captures</div></div>
+        <div class="kpi"><div class="val">9 / 9</div><div class="lbl">CLI Determinism &amp; Invariant Checks</div></div>
+      </div>
+    </header>
+
+    <section>
+      <h2>1. Hypothesis Verdicts (H1–H5)</h2>
+      <div class="hyp-grid">
+        <div class="hyp-card">
+          <div class="hyp-top"><strong>H1</strong><span class="badge warn">Nuanced / Refuted for Kd &gt; 0</span></div>
+          <p style="margin:0;font-size:13px;color:#c5d3e3">Positive Kd &gt;= 0.25 locks synchronous binary threshold CAs into global period-2 blinking (A = 1.00, E/N = 16.00). Along Kd = 0, Kp drives a genuine frozen -&gt; complex -&gt; oscillatory transition (A: 0.002 -&gt; 0.15 -&gt; 0.92).</p>
+        </div><div class="hyp-card">
+          <div class="hyp-top"><strong>H2</strong><span class="badge warn">Partially Confirmed</span></div>
+          <p style="margin:0;font-size:13px;color:#c5d3e3">PI (Kd = 0) achieves the lowest steady-state error across all target modes (p_adj &lt; 1e-6 vs P-only). At asymmetric targets (T in {2,5,6}) under positive Kd, unclamped integral breaks period-2 lock (E/N: 36 -&gt; 2.05).</p>
+        </div><div class="hyp-card">
+          <div class="hyp-top"><strong>H3</strong><span class="badge pass">Confirmed for PI</span></div>
+          <p style="margin:0;font-size:13px;color:#c5d3e3">After zeroing a circular lesion (R = 10) in a radial target field, PI recovers to MAE = 1.53 vs 5.82 for P-only, PD, and PID-clamped (3.8x error reduction) with 100% recovery rate.</p>
+        </div><div class="hyp-card">
+          <div class="hyp-top"><strong>H4</strong><span class="badge pass">Confirmed (Async &amp; Color)</span></div>
+          <p style="margin:0;font-size:13px;color:#c5d3e3">Asynchronous partial updates (updateRate = 0.7) boost Dither-CA by +12.4 dB over synchronous updates (21.32 vs 8.92 dB). On 4-ink Risograph, Dither-CA beats Floyd-Steinberg on SSIM (0.702 vs 0.619).</p>
+        </div><div class="hyp-card">
+          <div class="hyp-top"><strong>H5</strong><span class="badge pass">Confirmed (Accommodation)</span></div>
+          <p style="margin:0;font-size:13px;color:#c5d3e3">pid-homeostat reproduces textbook non-monotonic biological accommodation: slow 48-tick ramp firing threshold rises 3.3x above passive membrane-only (4.28 vs 1.30). Wave speed = 0 revealed missing inward upstroke in membrane.js.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>2. Evolutionary Captures (Animated GIFs, Filmstrips &amp; Step Snapshots)</h2>
+      
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>PI frozen/stable regime (Kp=0.1, Ki=0.02, Kd=0)</h3>
+          <span class="pill">pid-frozen-pi · 61 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/pid-frozen-pi/evolution.gif" alt="PI frozen/stable regime (Kp=0.1, Ki=0.02, Kd=0) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/pid-frozen-pi/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/pid-frozen-pi/filmstrip.png" alt="PI frozen/stable regime (Kp=0.1, Ki=0.02, Kd=0) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 5, 15, 30, 60, 120</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (6 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/pid-frozen-pi/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/pid-frozen-pi/frames/step-0005.png" alt="step 5" loading="lazy"/><figcaption>t = 5</figcaption></figure><figure class="thumb"><img src="evolution/pid-frozen-pi/frames/step-0015.png" alt="step 15" loading="lazy"/><figcaption>t = 15</figcaption></figure><figure class="thumb"><img src="evolution/pid-frozen-pi/frames/step-0030.png" alt="step 30" loading="lazy"/><figcaption>t = 30</figcaption></figure><figure class="thumb"><img src="evolution/pid-frozen-pi/frames/step-0060.png" alt="step 60" loading="lazy"/><figcaption>t = 60</figcaption></figure><figure class="thumb"><img src="evolution/pid-frozen-pi/frames/step-0120.png" alt="step 120" loading="lazy"/><figcaption>t = 120</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>PI complex regime (Kp=0.25, Ki=0.02, Kd=0)</h3>
+          <span class="pill">pid-complex-pi · 61 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/pid-complex-pi/evolution.gif" alt="PI complex regime (Kp=0.25, Ki=0.02, Kd=0) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/pid-complex-pi/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/pid-complex-pi/filmstrip.png" alt="PI complex regime (Kp=0.25, Ki=0.02, Kd=0) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 5, 15, 30, 60, 120</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (6 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/pid-complex-pi/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/pid-complex-pi/frames/step-0005.png" alt="step 5" loading="lazy"/><figcaption>t = 5</figcaption></figure><figure class="thumb"><img src="evolution/pid-complex-pi/frames/step-0015.png" alt="step 15" loading="lazy"/><figcaption>t = 15</figcaption></figure><figure class="thumb"><img src="evolution/pid-complex-pi/frames/step-0030.png" alt="step 30" loading="lazy"/><figcaption>t = 30</figcaption></figure><figure class="thumb"><img src="evolution/pid-complex-pi/frames/step-0060.png" alt="step 60" loading="lazy"/><figcaption>t = 60</figcaption></figure><figure class="thumb"><img src="evolution/pid-complex-pi/frames/step-0120.png" alt="step 120" loading="lazy"/><figcaption>t = 120</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>PI oscillatory regime (Kp=1.0, Ki=0.02, Kd=0)</h3>
+          <span class="pill">pid-oscillatory-pi · 61 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/pid-oscillatory-pi/evolution.gif" alt="PI oscillatory regime (Kp=1.0, Ki=0.02, Kd=0) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/pid-oscillatory-pi/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/pid-oscillatory-pi/filmstrip.png" alt="PI oscillatory regime (Kp=1.0, Ki=0.02, Kd=0) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 5, 15, 30, 60, 120</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (6 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/pid-oscillatory-pi/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/pid-oscillatory-pi/frames/step-0005.png" alt="step 5" loading="lazy"/><figcaption>t = 5</figcaption></figure><figure class="thumb"><img src="evolution/pid-oscillatory-pi/frames/step-0015.png" alt="step 15" loading="lazy"/><figcaption>t = 15</figcaption></figure><figure class="thumb"><img src="evolution/pid-oscillatory-pi/frames/step-0030.png" alt="step 30" loading="lazy"/><figcaption>t = 30</figcaption></figure><figure class="thumb"><img src="evolution/pid-oscillatory-pi/frames/step-0060.png" alt="step 60" loading="lazy"/><figcaption>t = 60</figcaption></figure><figure class="thumb"><img src="evolution/pid-oscillatory-pi/frames/step-0120.png" alt="step 120" loading="lazy"/><figcaption>t = 120</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>Dither-CA Game Boy sunrise (updateRate=0.7)</h3>
+          <span class="pill">dither-gameboy · 61 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/dither-gameboy/evolution.gif" alt="Dither-CA Game Boy sunrise (updateRate=0.7) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/dither-gameboy/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/dither-gameboy/filmstrip.png" alt="Dither-CA Game Boy sunrise (updateRate=0.7) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 5, 15, 30, 60, 120</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (6 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/dither-gameboy/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/dither-gameboy/frames/step-0005.png" alt="step 5" loading="lazy"/><figcaption>t = 5</figcaption></figure><figure class="thumb"><img src="evolution/dither-gameboy/frames/step-0015.png" alt="step 15" loading="lazy"/><figcaption>t = 15</figcaption></figure><figure class="thumb"><img src="evolution/dither-gameboy/frames/step-0030.png" alt="step 30" loading="lazy"/><figcaption>t = 30</figcaption></figure><figure class="thumb"><img src="evolution/dither-gameboy/frames/step-0060.png" alt="step 60" loading="lazy"/><figcaption>t = 60</figcaption></figure><figure class="thumb"><img src="evolution/dither-gameboy/frames/step-0120.png" alt="step 120" loading="lazy"/><figcaption>t = 120</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>Dither-CA Risograph 4-ink gradient (updateRate=0.7)</h3>
+          <span class="pill">dither-risograph · 61 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/dither-risograph/evolution.gif" alt="Dither-CA Risograph 4-ink gradient (updateRate=0.7) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/dither-risograph/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/dither-risograph/filmstrip.png" alt="Dither-CA Risograph 4-ink gradient (updateRate=0.7) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 5, 15, 30, 60, 120</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (6 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/dither-risograph/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/dither-risograph/frames/step-0005.png" alt="step 5" loading="lazy"/><figcaption>t = 5</figcaption></figure><figure class="thumb"><img src="evolution/dither-risograph/frames/step-0015.png" alt="step 15" loading="lazy"/><figcaption>t = 15</figcaption></figure><figure class="thumb"><img src="evolution/dither-risograph/frames/step-0030.png" alt="step 30" loading="lazy"/><figcaption>t = 30</figcaption></figure><figure class="thumb"><img src="evolution/dither-risograph/frames/step-0060.png" alt="step 60" loading="lazy"/><figcaption>t = 60</figcaption></figure><figure class="thumb"><img src="evolution/dither-risograph/frames/step-0120.png" alt="step 120" loading="lazy"/><figcaption>t = 120</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>Membrane pacemaker train (voltage overlay)</h3>
+          <span class="pill">membrane-pacemaker · 51 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/membrane-pacemaker/evolution.gif" alt="Membrane pacemaker train (voltage overlay) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/membrane-pacemaker/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/membrane-pacemaker/filmstrip.png" alt="Membrane pacemaker train (voltage overlay) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 10, 25, 50, 75, 100</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (6 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/membrane-pacemaker/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/membrane-pacemaker/frames/step-0010.png" alt="step 10" loading="lazy"/><figcaption>t = 10</figcaption></figure><figure class="thumb"><img src="evolution/membrane-pacemaker/frames/step-0025.png" alt="step 25" loading="lazy"/><figcaption>t = 25</figcaption></figure><figure class="thumb"><img src="evolution/membrane-pacemaker/frames/step-0050.png" alt="step 50" loading="lazy"/><figcaption>t = 50</figcaption></figure><figure class="thumb"><img src="evolution/membrane-pacemaker/frames/step-0075.png" alt="step 75" loading="lazy"/><figcaption>t = 75</figcaption></figure><figure class="thumb"><img src="evolution/membrane-pacemaker/frames/step-0100.png" alt="step 100" loading="lazy"/><figcaption>t = 100</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+
+      <article class="evo-card">
+        <header class="evo-head">
+          <h3>PI radial morphogenesis + circular lesion at t=60 (R=14)</h3>
+          <span class="pill">pid-radial-self-healing · 72 frames @ 12 fps</span>
+        </header>
+        <div class="evo-media">
+          <div class="gif-box">
+            <img src="evolution/pid-radial-self-healing/evolution.gif" alt="PI radial morphogenesis + circular lesion at t=60 (R=14) animation"/>
+            <div class="caption">Animated evolution (<code>evolution/pid-radial-self-healing/evolution.gif</code>)</div>
+          </div>
+          <div class="film-box">
+            <img src="evolution/pid-radial-self-healing/filmstrip.png" alt="PI radial morphogenesis + circular lesion at t=60 (R=14) filmstrip"/>
+            <div class="caption">Evolutionary filmstrip: steps 0, 30, 59, 60, 75, 100, 140</div>
+            <details class="step-details">
+              <summary>Inspect individual snapshots (7 PNGs)</summary>
+              <div class="thumb-grid"><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0000.png" alt="step 0" loading="lazy"/><figcaption>t = 0</figcaption></figure><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0030.png" alt="step 30" loading="lazy"/><figcaption>t = 30</figcaption></figure><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0059.png" alt="step 59" loading="lazy"/><figcaption>t = 59</figcaption></figure><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0060.png" alt="step 60" loading="lazy"/><figcaption>t = 60</figcaption></figure><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0075.png" alt="step 75" loading="lazy"/><figcaption>t = 75</figcaption></figure><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0100.png" alt="step 100" loading="lazy"/><figcaption>t = 100</figcaption></figure><figure class="thumb"><img src="evolution/pid-radial-self-healing/frames/step-0140.png" alt="step 140" loading="lazy"/><figcaption>t = 140</figcaption></figure></div>
+            </details>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section>
+      <h2>3. Suite S2: (K<sub>p</sub>, K<sub>d</sub>) Phase Diagram &amp; Integral Clamping</h2>
+      <div class="heat-grid">
+        <div class="heatmap-wrap"><h4>S2a: Median Steady-State Hamming Activity A∞ (10 seeds/cell)</h4><table class="heatmap"><thead><tr><th>K<sub>p</sub> \ K<sub>d</sub></th><th>0</th><th>0.1</th><th>0.25</th><th>0.5</th><th>0.75</th><th>1</th><th>1.5</th><th>2</th><th>2.5</th><th>3</th></tr></thead><tbody><tr><th>0.1</th><td style="background:rgb(16,29,45);color:#e6eef8" title="Kp=0.1, Kd=0, activityMed=0.0019">0.00</td><td style="background:rgb(225,137,67);color:#061016" title="Kp=0.1, Kd=0.1, activityMed=0.9542">0.95</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=3, activityMed=1">1.00</td></tr><tr><th>0.25</th><td style="background:rgb(34,79,83);color:#e6eef8" title="Kp=0.25, Kd=0, activityMed=0.1473">0.15</td><td style="background:rgb(231,134,63);color:#061016" title="Kp=0.25, Kd=0.1, activityMed=0.9715">0.97</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=3, activityMed=1">1.00</td></tr><tr><th>0.5</th><td style="background:rgb(97,193,162);color:#061016" title="Kp=0.5, Kd=0, activityMed=0.5594">0.56</td><td style="background:rgb(234,133,60);color:#061016" title="Kp=0.5, Kd=0.1, activityMed=0.9821">0.98</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=3, activityMed=1">1.00</td></tr><tr><th>0.75</th><td style="background:rgb(152,169,122);color:#061016" title="Kp=0.75, Kd=0, activityMed=0.727">0.73</td><td style="background:rgb(236,132,59);color:#061016" title="Kp=0.75, Kd=0.1, activityMed=0.9869">0.99</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=3, activityMed=1">1.00</td></tr><tr><th>1</th><td style="background:rgb(175,159,104);color:#061016" title="Kp=1, Kd=0, activityMed=0.798">0.80</td><td style="background:rgb(237,131,58);color:#061016" title="Kp=1, Kd=0.1, activityMed=0.9903">0.99</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=3, activityMed=1">1.00</td></tr><tr><th>1.25</th><td style="background:rgb(189,152,94);color:#061016" title="Kp=1.25, Kd=0, activityMed=0.8425">0.84</td><td style="background:rgb(238,131,58);color:#061016" title="Kp=1.25, Kd=0.1, activityMed=0.9923">0.99</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=3, activityMed=1">1.00</td></tr><tr><th>1.5</th><td style="background:rgb(198,148,87);color:#061016" title="Kp=1.5, Kd=0, activityMed=0.8705">0.87</td><td style="background:rgb(238,131,58);color:#061016" title="Kp=1.5, Kd=0.1, activityMed=0.9935">0.99</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=3, activityMed=1">1.00</td></tr><tr><th>2</th><td style="background:rgb(207,144,80);color:#061016" title="Kp=2, Kd=0, activityMed=0.8996">0.90</td><td style="background:rgb(238,131,57);color:#061016" title="Kp=2, Kd=0.1, activityMed=0.9948">0.99</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=3, activityMed=1">1.00</td></tr><tr><th>2.5</th><td style="background:rgb(212,142,77);color:#061016" title="Kp=2.5, Kd=0, activityMed=0.9123">0.91</td><td style="background:rgb(238,131,57);color:#061016" title="Kp=2.5, Kd=0.1, activityMed=0.9952">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=3, activityMed=1">1.00</td></tr><tr><th>3</th><td style="background:rgb(214,141,75);color:#061016" title="Kp=3, Kd=0, activityMed=0.9211">0.92</td><td style="background:rgb(239,131,57);color:#061016" title="Kp=3, Kd=0.1, activityMed=0.9955">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=0.25, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=0.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=0.75, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=1, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=1.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=2, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=2.5, activityMed=1">1.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=3, activityMed=1">1.00</td></tr></tbody></table></div>
+        <div class="heatmap-wrap"><h4>S2a: Median Post-Commit Error per Cell ε∞ = E∞ / N</h4><table class="heatmap"><thead><tr><th>K<sub>p</sub> \ K<sub>d</sub></th><th>0</th><th>0.1</th><th>0.25</th><th>0.5</th><th>0.75</th><th>1</th><th>1.5</th><th>2</th><th>2.5</th><th>3</th></tr></thead><tbody><tr><th>0.1</th><td style="background:rgb(40,96,96);color:#e6eef8" title="Kp=0.1, Kd=0, energyPerCellMed=3.1483">3.15</td><td style="background:rgb(226,136,66);color:#061016" title="Kp=0.1, Kd=0.1, energyPerCellMed=15.3128">15.31</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.1, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>0.25</th><td style="background:rgb(52,129,121);color:#e6eef8" title="Kp=0.25, Kd=0, energyPerCellMed=4.6729">4.67</td><td style="background:rgb(231,134,63);color:#061016" title="Kp=0.25, Kd=0.1, energyPerCellMed=15.557">15.56</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.25, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>0.5</th><td style="background:rgb(104,189,157);color:#061016" title="Kp=0.5, Kd=0, energyPerCellMed=9.2968">9.30</td><td style="background:rgb(234,133,61);color:#061016" title="Kp=0.5, Kd=0.1, energyPerCellMed=15.6967">15.70</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.5, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>0.75</th><td style="background:rgb(147,171,125);color:#061016" title="Kp=0.75, Kd=0, energyPerCellMed=11.4191">11.42</td><td style="background:rgb(235,132,60);color:#061016" title="Kp=0.75, Kd=0.1, energyPerCellMed=15.7575">15.76</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=0.75, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>1</th><td style="background:rgb(167,162,110);color:#061016" title="Kp=1, Kd=0, energyPerCellMed=12.3757">12.38</td><td style="background:rgb(236,132,59);color:#061016" title="Kp=1, Kd=0.1, energyPerCellMed=15.7964">15.80</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>1.25</th><td style="background:rgb(178,157,102);color:#061016" title="Kp=1.25, Kd=0, energyPerCellMed=12.9511">12.95</td><td style="background:rgb(236,132,59);color:#061016" title="Kp=1.25, Kd=0.1, energyPerCellMed=15.8176">15.82</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.25, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>1.5</th><td style="background:rgb(185,154,97);color:#061016" title="Kp=1.5, Kd=0, energyPerCellMed=13.2614">13.26</td><td style="background:rgb(237,132,59);color:#061016" title="Kp=1.5, Kd=0.1, energyPerCellMed=15.8283">15.83</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=1.5, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>2</th><td style="background:rgb(189,152,94);color:#061016" title="Kp=2, Kd=0, energyPerCellMed=13.4684">13.47</td><td style="background:rgb(237,131,58);color:#061016" title="Kp=2, Kd=0.1, energyPerCellMed=15.8372">15.84</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>2.5</th><td style="background:rgb(190,152,93);color:#061016" title="Kp=2.5, Kd=0, energyPerCellMed=13.5309">13.53</td><td style="background:rgb(237,131,58);color:#061016" title="Kp=2.5, Kd=0.1, energyPerCellMed=15.8383">15.84</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=2.5, Kd=3, energyPerCellMed=16">16.00</td></tr><tr><th>3</th><td style="background:rgb(190,152,93);color:#061016" title="Kp=3, Kd=0, energyPerCellMed=13.5534">13.55</td><td style="background:rgb(237,131,58);color:#061016" title="Kp=3, Kd=0.1, energyPerCellMed=15.8387">15.84</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=0.25, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=0.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=0.75, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=1, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=1.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=2, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=2.5, energyPerCellMed=16">16.00</td><td style="background:rgb(240,130,56);color:#061016" title="Kp=3, Kd=3, energyPerCellMed=16">16.00</td></tr></tbody></table></div>
+      </div>
+      <h4 style="margin-top:18px">S2b: Integral Gain &amp; Anti-Windup Clamping Across Target T₀ (Kp = 0.9, Kd = 0.85)</h4>
+      <table class="data">
+        <thead>
+          <tr><th>Target T₀</th><th>Ki = 0</th><th>Ki = 0.02 (Clamped)</th><th>Ki = 0.02 (Unclamped)</th><th>Ki = 0.2 (Clamped)</th><th>Ki = 0.2 (Unclamped)</th><th>Holm p_adj (Ki=0.2)</th></tr>
+        </thead>
+        <tbody><tr>
+        <td>2</td>
+        <td>36.00</td>
+        <td>36.00</td>
+        <td>7.83</td>
+        <td>2.35</td>
+        <td><strong>2.12</strong></td>
+        <td>0.0012</td>
+      </tr><tr>
+        <td>3</td>
+        <td>13.86</td>
+        <td>13.22</td>
+        <td>13.22</td>
+        <td>3.75</td>
+        <td><strong>3.08</strong></td>
+        <td>0.0012</td>
+      </tr><tr>
+        <td>4</td>
+        <td>16.00</td>
+        <td>16.00</td>
+        <td>16.00</td>
+        <td>15.30</td>
+        <td><strong>15.27</strong></td>
+        <td>1.0000</td>
+      </tr><tr>
+        <td>5</td>
+        <td>25.00</td>
+        <td>25.00</td>
+        <td>25.00</td>
+        <td>25.00</td>
+        <td><strong>3.13</strong></td>
+        <td>0.0005</td>
+      </tr><tr>
+        <td>6</td>
+        <td>36.00</td>
+        <td>36.00</td>
+        <td>7.19</td>
+        <td>36.00</td>
+        <td><strong>2.05</strong></td>
+        <td>0.0005</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>4. Suite S4: Controller Ablations &amp; Circular Lesion Self-Healing</h2>
+      <h4>S4a: Steady-State Error per Cell ε∞ (20 seeds per configuration)</h4>
+      <table class="data">
+        <thead><tr><th>Target Mode</th><th>Controller</th><th>Median ε∞</th><th>95% Bootstrap CI</th><th>Median Activity</th></tr></thead>
+        <tbody><tr>
+        <td>constant</td>
+        <td>P-only</td>
+        <td>15.88</td>
+        <td>[15.88, 16.00]</td>
+        <td>0.997</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>PI</td>
+        <td>12.51</td>
+        <td>[11.98, 12.94]</td>
+        <td>0.799</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>PD</td>
+        <td>16.00</td>
+        <td>[16.00, 16.00]</td>
+        <td>1.000</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>PID-clamped</td>
+        <td>16.00</td>
+        <td>[16.00, 16.00]</td>
+        <td>1.000</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>PID-unclamped</td>
+        <td>16.00</td>
+        <td>[16.00, 16.00]</td>
+        <td>1.000</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>P-only</td>
+        <td>15.69</td>
+        <td>[15.44, 15.95]</td>
+        <td>0.987</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>PI</td>
+        <td>9.47</td>
+        <td>[9.42, 9.52]</td>
+        <td>0.569</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>PD</td>
+        <td>15.46</td>
+        <td>[15.32, 15.86]</td>
+        <td>0.998</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>PID-clamped</td>
+        <td>15.39</td>
+        <td>[15.27, 15.49]</td>
+        <td>0.975</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>PID-unclamped</td>
+        <td>14.47</td>
+        <td>[14.43, 14.50]</td>
+        <td>0.926</td>
+      </tr><tr>
+        <td>gradientX</td>
+        <td>P-only</td>
+        <td>18.14</td>
+        <td>[18.00, 18.59]</td>
+        <td>0.970</td>
+      </tr><tr>
+        <td>gradientX</td>
+        <td>PI</td>
+        <td>8.13</td>
+        <td>[8.07, 8.18]</td>
+        <td>0.379</td>
+      </tr><tr>
+        <td>gradientX</td>
+        <td>PD</td>
+        <td>18.07</td>
+        <td>[17.66, 18.77]</td>
+        <td>0.995</td>
+      </tr><tr>
+        <td>gradientX</td>
+        <td>PID-clamped</td>
+        <td>14.99</td>
+        <td>[14.45, 16.13]</td>
+        <td>0.826</td>
+      </tr><tr>
+        <td>gradientX</td>
+        <td>PID-unclamped</td>
+        <td>13.81</td>
+        <td>[13.43, 14.47]</td>
+        <td>0.808</td>
+      </tr><tr>
+        <td>oscillating</td>
+        <td>P-only</td>
+        <td>16.07</td>
+        <td>[16.07, 16.07]</td>
+        <td>1.000</td>
+      </tr><tr>
+        <td>oscillating</td>
+        <td>PI</td>
+        <td>15.89</td>
+        <td>[15.60, 16.07]</td>
+        <td>0.990</td>
+      </tr><tr>
+        <td>oscillating</td>
+        <td>PD</td>
+        <td>16.07</td>
+        <td>[16.07, 16.07]</td>
+        <td>1.000</td>
+      </tr><tr>
+        <td>oscillating</td>
+        <td>PID-clamped</td>
+        <td>16.07</td>
+        <td>[16.07, 16.07]</td>
+        <td>1.000</td>
+      </tr><tr>
+        <td>oscillating</td>
+        <td>PID-unclamped</td>
+        <td>16.07</td>
+        <td>[16.07, 16.07]</td>
+        <td>1.000</td>
+      </tr></tbody>
+      </table>
+      <h4>S4b: Circular Lesion Self-Healing (Lesion at t = 200, Measured at t = 400)</h4>
+      <table class="data">
+        <thead><tr><th>Target Mode</th><th>Radius R</th><th>Controller</th><th>Pre-Lesion MAE</th><th>Post-Recovery MAE</th><th>Recovery Rate</th></tr></thead>
+        <tbody><tr>
+        <td>constant</td>
+        <td>10</td>
+        <td>P-only</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>85%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>10</td>
+        <td>PI</td>
+        <td>3.52</td>
+        <td><strong>3.13</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>10</td>
+        <td>PD</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>10</td>
+        <td>PID-clamped</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>10</td>
+        <td>PID-unclamped</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>20</td>
+        <td>P-only</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>70%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>20</td>
+        <td>PI</td>
+        <td>3.53</td>
+        <td><strong>3.18</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>20</td>
+        <td>PD</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>20</td>
+        <td>PID-clamped</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>constant</td>
+        <td>20</td>
+        <td>PID-unclamped</td>
+        <td>4.00</td>
+        <td><strong>4.00</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>10</td>
+        <td>P-only</td>
+        <td>5.82</td>
+        <td><strong>5.82</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>10</td>
+        <td>PI</td>
+        <td>1.54</td>
+        <td><strong>1.53</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>10</td>
+        <td>PD</td>
+        <td>5.82</td>
+        <td><strong>5.82</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>10</td>
+        <td>PID-clamped</td>
+        <td>5.82</td>
+        <td><strong>5.82</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>10</td>
+        <td>PID-unclamped</td>
+        <td>2.44</td>
+        <td><strong>4.43</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>20</td>
+        <td>P-only</td>
+        <td>5.15</td>
+        <td><strong>5.15</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>20</td>
+        <td>PI</td>
+        <td>2.56</td>
+        <td><strong>1.81</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>20</td>
+        <td>PD</td>
+        <td>5.15</td>
+        <td><strong>5.15</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>20</td>
+        <td>PID-clamped</td>
+        <td>5.15</td>
+        <td><strong>5.15</strong></td>
+        <td>100%</td>
+      </tr><tr>
+        <td>radial</td>
+        <td>20</td>
+        <td>PID-unclamped</td>
+        <td>4.29</td>
+        <td><strong>3.37</strong></td>
+        <td>100%</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>5. Suite S5: Dither-CA Halftoning Benchmark vs. Floyd–Steinberg</h2>
+      <table class="data">
+        <thead><tr><th>Palette</th><th>Method</th><th>PSNR</th><th>SSIM</th><th>Global Δ</th><th>Anisotropy (axis/diag)</th></tr></thead>
+        <tbody><tr>
+        <td>bw-2</td>
+        <td>nearest</td>
+        <td>9.29 dB</td>
+        <td>0.589</td>
+        <td>0.0002</td>
+        <td>0.880</td>
+      </tr><tr>
+        <td>bw-2</td>
+        <td>floyd-steinberg</td>
+        <td>23.32 dB</td>
+        <td>0.949</td>
+        <td>0.0022</td>
+        <td>1.543</td>
+      </tr><tr>
+        <td>bw-2</td>
+        <td>dither-ca</td>
+        <td>16.40 dB</td>
+        <td>0.739</td>
+        <td>0.0017</td>
+        <td>0.645</td>
+      </tr><tr>
+        <td>gray-4</td>
+        <td>nearest</td>
+        <td>20.65 dB</td>
+        <td>0.910</td>
+        <td>0.0001</td>
+        <td>0.876</td>
+      </tr><tr>
+        <td>gray-4</td>
+        <td>floyd-steinberg</td>
+        <td>32.93 dB</td>
+        <td>0.994</td>
+        <td>0.0003</td>
+        <td>1.442</td>
+      </tr><tr>
+        <td>gray-4</td>
+        <td>dither-ca</td>
+        <td>19.87 dB</td>
+        <td>0.883</td>
+        <td>0.0012</td>
+        <td>0.569</td>
+      </tr><tr>
+        <td>risograph-4</td>
+        <td>nearest</td>
+        <td>11.58 dB</td>
+        <td>0.728</td>
+        <td>0.2247</td>
+        <td>0.871</td>
+      </tr><tr>
+        <td>risograph-4</td>
+        <td>floyd-steinberg</td>
+        <td>16.47 dB</td>
+        <td>0.619</td>
+        <td>0.1937</td>
+        <td>1.529</td>
+      </tr><tr>
+        <td>risograph-4</td>
+        <td>dither-ca</td>
+        <td>15.48 dB</td>
+        <td>0.702</td>
+        <td>0.1926</td>
+        <td>0.631</td>
+      </tr></tbody>
+      </table>
+    </section>
+
+    <section>
+      <h2>6. Suite S6: Bioelectrical Membrane &amp; PID Homeostat Accommodation</h2>
+      <div class="chart-box">
+        <h4>S6b: Single-Cell Firing Threshold vs. Stimulus Ramp Duration</h4>
+        <svg viewBox="0 0 640 260" class="chart-svg" role="img" aria-label="Accommodation curve">
+    <line x1="56" y1="218.0" x2="616" y2="218.0" stroke="#24303f" stroke-width="1"/><text x="48" y="222.0" fill="#8b9ab0" font-size="11" text-anchor="end">0</text><line x1="56" y1="168.5" x2="616" y2="168.5" stroke="#24303f" stroke-width="1"/><text x="48" y="172.5" fill="#8b9ab0" font-size="11" text-anchor="end">4</text><line x1="56" y1="119.0" x2="616" y2="119.0" stroke="#24303f" stroke-width="1"/><text x="48" y="123.0" fill="#8b9ab0" font-size="11" text-anchor="end">8</text><line x1="56" y1="69.5" x2="616" y2="69.5" stroke="#24303f" stroke-width="1"/><text x="48" y="73.5" fill="#8b9ab0" font-size="11" text-anchor="end">12</text><line x1="56" y1="20.0" x2="616" y2="20.0" stroke="#24303f" stroke-width="1"/><text x="48" y="24.0" fill="#8b9ab0" font-size="11" text-anchor="end">16</text><line x1="56.0" y1="20" x2="56.0" y2="218" stroke="#1a2330" stroke-width="1"/><text x="56.0" y="234" fill="#8b9ab0" font-size="11" text-anchor="middle">1</text><line x1="168.0" y1="20" x2="168.0" y2="218" stroke="#1a2330" stroke-width="1"/><text x="168.0" y="234" fill="#8b9ab0" font-size="11" text-anchor="middle">3</text><line x1="280.0" y1="20" x2="280.0" y2="218" stroke="#1a2330" stroke-width="1"/><text x="280.0" y="234" fill="#8b9ab0" font-size="11" text-anchor="middle">6</text><line x1="392.0" y1="20" x2="392.0" y2="218" stroke="#1a2330" stroke-width="1"/><text x="392.0" y="234" fill="#8b9ab0" font-size="11" text-anchor="middle">12</text><line x1="504.0" y1="20" x2="504.0" y2="218" stroke="#1a2330" stroke-width="1"/><text x="504.0" y="234" fill="#8b9ab0" font-size="11" text-anchor="middle">24</text><line x1="616.0" y1="20" x2="616.0" y2="218" stroke="#1a2330" stroke-width="1"/><text x="616.0" y="234" fill="#8b9ab0" font-size="11" text-anchor="middle">48</text>
+    <polyline fill="none" stroke="#8b9ab0" stroke-width="2.2" stroke-dasharray="4,3" points="56.0,32.4 168.0,121.4 280.0,159.5 392.0,182.7 504.0,195.5 616.0,201.9"/><circle cx="56.0" cy="32.4" r="3.5" fill="#8b9ab0"/><circle cx="168.0" cy="121.4" r="3.5" fill="#8b9ab0"/><circle cx="280.0" cy="159.5" r="3.5" fill="#8b9ab0"/><circle cx="392.0" cy="182.7" r="3.5" fill="#8b9ab0"/><circle cx="504.0" cy="195.5" r="3.5" fill="#8b9ab0"/><circle cx="616.0" cy="201.9" r="3.5" fill="#8b9ab0"/><polyline fill="none" stroke="#5684e0" stroke-width="2.2"  points="56.0,32.4 168.0,114.0 280.0,153.5 392.0,179.0 504.0,193.5 616.0,200.9"/><circle cx="56.0" cy="32.4" r="3.5" fill="#5684e0"/><circle cx="168.0" cy="114.0" r="3.5" fill="#5684e0"/><circle cx="280.0" cy="153.5" r="3.5" fill="#5684e0"/><circle cx="392.0" cy="179.0" r="3.5" fill="#5684e0"/><circle cx="504.0" cy="193.5" r="3.5" fill="#5684e0"/><circle cx="616.0" cy="200.9" r="3.5" fill="#5684e0"/><polyline fill="none" stroke="#4ec9b0" stroke-width="2.2"  points="56.0,32.4 168.0,120.7 280.0,157.9 392.0,179.0 504.0,185.2 616.0,164.0"/><circle cx="56.0" cy="32.4" r="3.5" fill="#4ec9b0"/><circle cx="168.0" cy="120.7" r="3.5" fill="#4ec9b0"/><circle cx="280.0" cy="157.9" r="3.5" fill="#4ec9b0"/><circle cx="392.0" cy="179.0" r="3.5" fill="#4ec9b0"/><circle cx="504.0" cy="185.2" r="3.5" fill="#4ec9b0"/><circle cx="616.0" cy="164.0" r="3.5" fill="#4ec9b0"/><polyline fill="none" stroke="#f0a24a" stroke-width="2.2"  points="56.0,32.4 168.0,113.3 280.0,151.9 392.0,175.2 504.0,183.6 616.0,165.0"/><circle cx="56.0" cy="32.4" r="3.5" fill="#f0a24a"/><circle cx="168.0" cy="113.3" r="3.5" fill="#f0a24a"/><circle cx="280.0" cy="151.9" r="3.5" fill="#f0a24a"/><circle cx="392.0" cy="175.2" r="3.5" fill="#f0a24a"/><circle cx="504.0" cy="183.6" r="3.5" fill="#f0a24a"/><circle cx="616.0" cy="165.0" r="3.5" fill="#f0a24a"/>
+    <line x1="66" y1="10" x2="84" y2="10" stroke="#8b9ab0" stroke-width="2.5" stroke-dasharray="4,3"/><text x="90" y="14" fill="#d8e2ef" font-size="11">membrane-only</text><line x1="206" y1="10" x2="224" y2="10" stroke="#5684e0" stroke-width="2.5" /><text x="230" y="14" fill="#d8e2ef" font-size="11">homeostat-PD</text><line x1="346" y1="10" x2="364" y2="10" stroke="#4ec9b0" stroke-width="2.5" /><text x="370" y="14" fill="#d8e2ef" font-size="11">homeostat-PI</text><line x1="486" y1="10" x2="504" y2="10" stroke="#f0a24a" stroke-width="2.5" /><text x="510" y="14" fill="#d8e2ef" font-size="11">homeostat-PID</text>
+    <text x="336" y="254" fill="#8b9ab0" font-size="11" text-anchor="middle">Stimulus Ramp Duration (ticks)</text>
+    <text x="14" y="119" fill="#8b9ab0" font-size="11" text-anchor="middle" transform="rotate(-90 14 119)">Firing Threshold (dV/tick)</text>
+  </svg>
+      </div>
+    </section>
+
+    <footer>
+      Generated by <code>ca/pid-ca/tools/experiments/build-report.mjs</code> on 2026-12-01T22:37:16.069Z.
+    </footer>
+  </div>
+</body>
+</html>

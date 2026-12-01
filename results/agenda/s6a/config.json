@@ -1,0 +1,60 @@
+{
+  "name": "s6a-membrane-homeostat",
+  "baseConfig": {
+    "mode": "pid-homeostat",
+    "gridWidth": 100,
+    "gridHeight": 80,
+    "boundary": "toroidal",
+    "neighborhood": "moore",
+    "radius": 1,
+    "vRest": -70,
+    "vTarget": -70,
+    "vThreshold": -58,
+    "vClose": -62,
+    "vRelease": -88,
+    "kRelease": 0.55,
+    "closeMode": "hysteresis",
+    "minOpenTicks": 2,
+    "membraneInit": "noisy-rest",
+    "membraneJitter": 9,
+    "kp": 0.04,
+    "integralClamp": true,
+    "integralMin": -8,
+    "integralMax": 8
+  },
+  "steps": 400,
+  "sampleEvery": 20,
+  "seeds": [
+    601,
+    602,
+    603,
+    604,
+    605,
+    606,
+    607,
+    608,
+    609,
+    610
+  ],
+  "grid": {
+    "kCoupling": [
+      0.06,
+      0.08,
+      0.1
+    ],
+    "resetPeriod": [
+      6,
+      10
+    ],
+    "ki": [
+      0,
+      0.002,
+      0.008
+    ],
+    "kd": [
+      0,
+      0.05,
+      0.15
+    ]
+  }
+}

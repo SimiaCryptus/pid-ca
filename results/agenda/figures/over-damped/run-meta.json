@@ -1,0 +1,12 @@
+{
+  "runId": "over-damped",
+  "gitSha": "c34e7b3269fedbac94802d7cd214f8e1f59667de",
+  "gitDirty": true,
+  "nodeVersion": "v22.23.4",
+  "playwrightVersion": null,
+  "timestamp": "2026-12-01T22:19:22.521Z",
+  "command": "/home/andrew/code/Math/ca/pid-ca/tools/cli.mjs render --preset Over-damped glassy creep --seed 42 --steps 200 --out ca/pid-ca/results/agenda/figures/over-damped",
+  "wallClockMs": 450.77,
+  "totalRuns": 1,
+  "configErrors": []
+}

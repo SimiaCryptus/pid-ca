@@ -45,13 +45,33 @@ export function fontStack(name) {
   return FONT_STACKS[name] || FONT_STACKS.sans;
 }
 
+let _canvasFactory = null;
 let _probeCtx = null;
-function probeContext() {
+
+/**
+ * Optional canvas factory injection for headless environments (e.g. Node.js
+ * `canvas` package). Pass `null` to revert to `document.createElement`.
+ */
+export function setCanvasFactory(fn) {
+  _canvasFactory = typeof fn === 'function' ? fn : null;
+  _probeCtx = null;
+}
+
+function makeCanvas(w, h, factory) {
+  const fn = typeof factory === 'function' ? factory : _canvasFactory;
+  if (fn) return fn(w, h);
+  const canvas = document.createElement('canvas');
+  canvas.width = w;
+  canvas.height = h;
+  return canvas;
+}
+
+function probeContext(factory) {
+  if (typeof factory === 'function') {
+    return factory(8, 8).getContext('2d');
+  }
   if (!_probeCtx) {
-    const canvas = document.createElement('canvas');
-    canvas.width = 8;
-    canvas.height = 8;
-    _probeCtx = canvas.getContext('2d');
+    _probeCtx = makeCanvas(8, 8).getContext('2d');
   }
   return _probeCtx;
 }
@@ -76,7 +96,7 @@ export function splitLines(text) {
 /** Metric-only measurement of a multi-line block at a given font size. */
 export function measureTextBlock(text, fontSize, options = {}) {
   const size = Math.max(1, Math.round(fontSize) || 1);
-  const ctx = probeContext();
+  const ctx = probeContext(options.createCanvas);
   ctx.font = fontString(size, options);
   const lines = splitLines(text);
   let w = 0;
@@ -102,9 +122,7 @@ export function rasterizeTextBlock(text, fontSize, options = {}) {
   const w = Math.max(1, metrics.width + pad * 2);
   const h = Math.max(1, Math.ceil(metrics.lineHeight * lines.length) + pad * 2);
 
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
+  const canvas = makeCanvas(w, h, options.createCanvas);
   const ctx = canvas.getContext('2d');
   ctx.font = fontString(size, options);
   ctx.textBaseline = 'middle';

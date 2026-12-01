@@ -1,0 +1,164 @@
+[
+  {
+    "method": "nearest",
+    "palette": "bw-2",
+    "gradient": "diagonal",
+    "psnr": 9.287250860553282,
+    "ssim": 0.5893756724235123,
+    "globalDelta": 0.00016037512914233233,
+    "anisotropy": 0.8798283261802575
+  },
+  {
+    "method": "floyd-steinberg",
+    "palette": "bw-2",
+    "gradient": "diagonal",
+    "psnr": 23.32251776378324,
+    "ssim": 0.9491194855807614,
+    "globalDelta": 0.0022452509924810998,
+    "anisotropy": 1.5429813664596272
+  },
+  {
+    "method": "dither-ca",
+    "palette": "bw-2",
+    "gradient": "diagonal",
+    "psnr": 16.401934742854785,
+    "ssim": 0.7389209684289018,
+    "globalDelta": 0.0016679007667854153,
+    "anisotropy": 0.6446748114568279
+  },
+  {
+    "method": "nearest",
+    "palette": "bw-2",
+    "gradient": "radial",
+    "psnr": 9.666690971458502,
+    "ssim": 0.6151681361135926,
+    "globalDelta": 0.09312203249492021,
+    "anisotropy": 0.7047619047619048
+  },
+  {
+    "method": "floyd-steinberg",
+    "palette": "bw-2",
+    "gradient": "radial",
+    "psnr": 23.363684240383815,
+    "ssim": 0.95092171621007,
+    "globalDelta": 0.00395349092007805,
+    "anisotropy": 1.527565945743218
+  },
+  {
+    "method": "dither-ca",
+    "palette": "bw-2",
+    "gradient": "radial",
+    "psnr": 16.44565134529868,
+    "ssim": 0.7476391480873893,
+    "globalDelta": 0.02032729540084121,
+    "anisotropy": 0.6546676531465698
+  },
+  {
+    "method": "nearest",
+    "palette": "gray-4",
+    "gradient": "diagonal",
+    "psnr": 20.65162397974738,
+    "ssim": 0.9098496586350782,
+    "globalDelta": 0.000053435567971388745,
+    "anisotropy": 0.8759689928032435
+  },
+  {
+    "method": "floyd-steinberg",
+    "palette": "gray-4",
+    "gradient": "diagonal",
+    "psnr": 32.931666127320305,
+    "ssim": 0.9941036050255713,
+    "globalDelta": 0.00032077208589046064,
+    "anisotropy": 1.4417344163546044
+  },
+  {
+    "method": "dither-ca",
+    "palette": "gray-4",
+    "gradient": "diagonal",
+    "psnr": 19.874884386431464,
+    "ssim": 0.8828001778765098,
+    "globalDelta": 0.001176086510713729,
+    "anisotropy": 0.5687641367567375
+  },
+  {
+    "method": "nearest",
+    "palette": "gray-4",
+    "gradient": "radial",
+    "psnr": 21.165584711746945,
+    "ssim": 0.9196656613666035,
+    "globalDelta": 0.0018199876637695572,
+    "anisotropy": 0.7277486874625166
+  },
+  {
+    "method": "floyd-steinberg",
+    "palette": "gray-4",
+    "gradient": "radial",
+    "psnr": 32.84318435463852,
+    "ssim": 0.9941355531020833,
+    "globalDelta": 0.0003718036467171092,
+    "anisotropy": 1.3852871520555472
+  },
+  {
+    "method": "dither-ca",
+    "palette": "gray-4",
+    "gradient": "radial",
+    "psnr": 19.813532296548594,
+    "ssim": 0.8834605914825169,
+    "globalDelta": 0.00830984365263342,
+    "anisotropy": 0.5675667454548686
+  },
+  {
+    "method": "nearest",
+    "palette": "risograph-4",
+    "gradient": "diagonal",
+    "psnr": 11.581878882598735,
+    "ssim": 0.7283305602968332,
+    "globalDelta": 0.22470933736515217,
+    "anisotropy": 0.8705359785960805
+  },
+  {
+    "method": "floyd-steinberg",
+    "palette": "risograph-4",
+    "gradient": "diagonal",
+    "psnr": 16.46967307896004,
+    "ssim": 0.6184777693701573,
+    "globalDelta": 0.19374743077358642,
+    "anisotropy": 1.529240847839423
+  },
+  {
+    "method": "dither-ca",
+    "palette": "risograph-4",
+    "gradient": "diagonal",
+    "psnr": 15.475483201673907,
+    "ssim": 0.7018693707163781,
+    "globalDelta": 0.19261494822565411,
+    "anisotropy": 0.6310263926875803
+  },
+  {
+    "method": "nearest",
+    "palette": "risograph-4",
+    "gradient": "radial",
+    "psnr": 12.15289782927174,
+    "ssim": 0.7103619691554836,
+    "globalDelta": 0.22283038025812918,
+    "anisotropy": 0.7906733415247547
+  },
+  {
+    "method": "floyd-steinberg",
+    "palette": "risograph-4",
+    "gradient": "radial",
+    "psnr": 17.46894296933443,
+    "ssim": 0.745115440161989,
+    "globalDelta": 0.16399506662215643,
+    "anisotropy": 1.418190265772742
+  },
+  {
+    "method": "dither-ca",
+    "palette": "risograph-4",
+    "gradient": "radial",
+    "psnr": 15.956729664026962,
+    "ssim": 0.7344704168786755,
+    "globalDelta": 0.1676954492528937,
+    "anisotropy": 0.6348149270342616
+  }
+]

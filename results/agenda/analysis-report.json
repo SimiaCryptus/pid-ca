@@ -1,0 +1,2446 @@
+{
+  "s1": {
+    "totalPresets": 31,
+    "allFinite": true,
+    "byMode": {
+      "pid": 18,
+      "membrane-only": 6,
+      "pid-homeostat": 1,
+      "dither": 6
+    }
+  },
+  "s2a": {
+    "totalRuns": 1000,
+    "kps": [
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.25,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "kds": [
+      0,
+      0.1,
+      0.25,
+      0.5,
+      0.75,
+      1,
+      1.5,
+      2,
+      2.5,
+      3
+    ],
+    "phaseCounts": {
+      "oscillatory": 98,
+      "complex": 1,
+      "frozen": 1
+    },
+    "bestEnergyCell": {
+      "kp": 0.1,
+      "kd": 0,
+      "ratio": 0,
+      "activityMed": 0.0019,
+      "energyPerCellMed": 3.1483,
+      "activeMeanMed": 0.4997,
+      "convFrac": 0.1,
+      "phase": "frozen"
+    },
+    "phaseGrid": [
+      {
+        "kp": 0.1,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.0019,
+        "energyPerCellMed": 3.1483,
+        "activeMeanMed": 0.4997,
+        "convFrac": 0.1,
+        "phase": "frozen"
+      },
+      {
+        "kp": 0.1,
+        "kd": 0.1,
+        "ratio": 1,
+        "activityMed": 0.9542,
+        "energyPerCellMed": 15.3128,
+        "activeMeanMed": 0.0231,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 0.25,
+        "ratio": 2.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 0.5,
+        "ratio": 5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 0.75,
+        "ratio": 7.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 1,
+        "ratio": 10,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 1.5,
+        "ratio": 15,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 2,
+        "ratio": 20,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 2.5,
+        "ratio": 25,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.1,
+        "kd": 3,
+        "ratio": 30,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.1473,
+        "energyPerCellMed": 4.6729,
+        "activeMeanMed": 0.4276,
+        "convFrac": 0,
+        "phase": "complex"
+      },
+      {
+        "kp": 0.25,
+        "kd": 0.1,
+        "ratio": 0.4,
+        "activityMed": 0.9715,
+        "energyPerCellMed": 15.557,
+        "activeMeanMed": 0.0144,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 0.25,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 0.5,
+        "ratio": 2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 0.75,
+        "ratio": 3,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 1,
+        "ratio": 4,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 1.5,
+        "ratio": 6,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 2,
+        "ratio": 8,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 2.5,
+        "ratio": 10,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.25,
+        "kd": 3,
+        "ratio": 12,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.5594,
+        "energyPerCellMed": 9.2968,
+        "activeMeanMed": 0.2222,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 0.1,
+        "ratio": 0.2,
+        "activityMed": 0.9821,
+        "energyPerCellMed": 15.6967,
+        "activeMeanMed": 0.0094,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 0.25,
+        "ratio": 0.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 0.5,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 0.75,
+        "ratio": 1.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 1,
+        "ratio": 2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 1.5,
+        "ratio": 3,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 2,
+        "ratio": 4,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 2.5,
+        "ratio": 5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.5,
+        "kd": 3,
+        "ratio": 6,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.727,
+        "energyPerCellMed": 11.4191,
+        "activeMeanMed": 0.1423,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 0.1,
+        "ratio": 0.1333,
+        "activityMed": 0.9869,
+        "energyPerCellMed": 15.7575,
+        "activeMeanMed": 0.0076,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 0.25,
+        "ratio": 0.3333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 0.5,
+        "ratio": 0.6667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 0.75,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 1,
+        "ratio": 1.3333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 1.5,
+        "ratio": 2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 2,
+        "ratio": 2.6667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 2.5,
+        "ratio": 3.3333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 0.75,
+        "kd": 3,
+        "ratio": 4,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.798,
+        "energyPerCellMed": 12.3757,
+        "activeMeanMed": 0.1126,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 0.1,
+        "ratio": 0.1,
+        "activityMed": 0.9903,
+        "energyPerCellMed": 15.7964,
+        "activeMeanMed": 0.007,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 0.25,
+        "ratio": 0.25,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 0.5,
+        "ratio": 0.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 0.75,
+        "ratio": 0.75,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 1,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 1.5,
+        "ratio": 1.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 2,
+        "ratio": 2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 2.5,
+        "ratio": 2.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1,
+        "kd": 3,
+        "ratio": 3,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.8425,
+        "energyPerCellMed": 12.9511,
+        "activeMeanMed": 0.0998,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 0.1,
+        "ratio": 0.08,
+        "activityMed": 0.9923,
+        "energyPerCellMed": 15.8176,
+        "activeMeanMed": 0.007,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 0.25,
+        "ratio": 0.2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 0.5,
+        "ratio": 0.4,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 0.75,
+        "ratio": 0.6,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 1,
+        "ratio": 0.8,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 1.5,
+        "ratio": 1.2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 2,
+        "ratio": 1.6,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 2.5,
+        "ratio": 2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.25,
+        "kd": 3,
+        "ratio": 2.4,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.8705,
+        "energyPerCellMed": 13.2614,
+        "activeMeanMed": 0.0942,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 0.1,
+        "ratio": 0.0667,
+        "activityMed": 0.9935,
+        "energyPerCellMed": 15.8283,
+        "activeMeanMed": 0.0071,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 0.25,
+        "ratio": 0.1667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 0.5,
+        "ratio": 0.3333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 0.75,
+        "ratio": 0.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 1,
+        "ratio": 0.6667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 1.5,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 2,
+        "ratio": 1.3333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 2.5,
+        "ratio": 1.6667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 1.5,
+        "kd": 3,
+        "ratio": 2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.8996,
+        "energyPerCellMed": 13.4684,
+        "activeMeanMed": 0.0945,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 0.1,
+        "ratio": 0.05,
+        "activityMed": 0.9948,
+        "energyPerCellMed": 15.8372,
+        "activeMeanMed": 0.0074,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 0.25,
+        "ratio": 0.125,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 0.5,
+        "ratio": 0.25,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 0.75,
+        "ratio": 0.375,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 1,
+        "ratio": 0.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 1.5,
+        "ratio": 0.75,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 2,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 2.5,
+        "ratio": 1.25,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2,
+        "kd": 3,
+        "ratio": 1.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.9123,
+        "energyPerCellMed": 13.5309,
+        "activeMeanMed": 0.0971,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 0.1,
+        "ratio": 0.04,
+        "activityMed": 0.9952,
+        "energyPerCellMed": 15.8383,
+        "activeMeanMed": 0.0076,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 0.25,
+        "ratio": 0.1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 0.5,
+        "ratio": 0.2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 0.75,
+        "ratio": 0.3,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 1,
+        "ratio": 0.4,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 1.5,
+        "ratio": 0.6,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 2,
+        "ratio": 0.8,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 2.5,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 2.5,
+        "kd": 3,
+        "ratio": 1.2,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 0,
+        "ratio": 0,
+        "activityMed": 0.9211,
+        "energyPerCellMed": 13.5534,
+        "activeMeanMed": 0.0998,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 0.1,
+        "ratio": 0.0333,
+        "activityMed": 0.9955,
+        "energyPerCellMed": 15.8387,
+        "activeMeanMed": 0.0077,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 0.25,
+        "ratio": 0.0833,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 0.5,
+        "ratio": 0.1667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 0.75,
+        "ratio": 0.25,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 1,
+        "ratio": 0.3333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 1.5,
+        "ratio": 0.5,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 2,
+        "ratio": 0.6667,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 2.5,
+        "ratio": 0.8333,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      },
+      {
+        "kp": 3,
+        "kd": 3,
+        "ratio": 1,
+        "activityMed": 1,
+        "energyPerCellMed": 16,
+        "activeMeanMed": 0,
+        "convFrac": 0,
+        "phase": "oscillatory"
+      }
+    ]
+  },
+  "s2b": {
+    "totalRuns": 500,
+    "byTarget": [
+      {
+        "target": 2,
+        "ki0_epc": 36,
+        "ki002_clamp_epc": 36,
+        "ki002_unclamp_epc": 7.8275,
+        "ki02_clamp_epc": 2.3511,
+        "ki02_unclamp_epc": 2.1215
+      },
+      {
+        "target": 3,
+        "ki0_epc": 13.8617,
+        "ki002_clamp_epc": 13.2244,
+        "ki002_unclamp_epc": 13.2244,
+        "ki02_clamp_epc": 3.7494,
+        "ki02_unclamp_epc": 3.0801
+      },
+      {
+        "target": 4,
+        "ki0_epc": 16,
+        "ki002_clamp_epc": 16,
+        "ki002_unclamp_epc": 16,
+        "ki02_clamp_epc": 15.3028,
+        "ki02_unclamp_epc": 15.2654
+      },
+      {
+        "target": 5,
+        "ki0_epc": 25,
+        "ki002_clamp_epc": 25,
+        "ki002_unclamp_epc": 25,
+        "ki02_clamp_epc": 25,
+        "ki02_unclamp_epc": 3.1348
+      },
+      {
+        "target": 6,
+        "ki0_epc": 36,
+        "ki002_clamp_epc": 36,
+        "ki002_unclamp_epc": 7.1918,
+        "ki02_clamp_epc": 36,
+        "ki02_unclamp_epc": 2.0452
+      }
+    ],
+    "tests": [
+      {
+        "label": "T=2:PID(0.02) vs Ki=0",
+        "p": 0.030570454796724857,
+        "idx": 0,
+        "pAdj": 0.18342272878034915
+      },
+      {
+        "label": "T=2:Ki=0.2 clamp vs unclamp",
+        "p": 0.00015615799544108132,
+        "idx": 1,
+        "pAdj": 0.0012492639635286506
+      },
+      {
+        "label": "T=3:PID(0.02) vs Ki=0",
+        "p": 0.36434613287791806,
+        "idx": 2,
+        "pAdj": 1
+      },
+      {
+        "label": "T=3:Ki=0.2 clamp vs unclamp",
+        "p": 0.0001570522980624583,
+        "idx": 3,
+        "pAdj": 0.0012492639635286506
+      },
+      {
+        "label": "T=4:PID(0.02) vs Ki=0",
+        "p": 1,
+        "idx": 4,
+        "pAdj": 1
+      },
+      {
+        "label": "T=4:Ki=0.2 clamp vs unclamp",
+        "p": 0.5953142108914689,
+        "idx": 5,
+        "pAdj": 1
+      },
+      {
+        "label": "T=5:PID(0.02) vs Ki=0",
+        "p": 1,
+        "idx": 6,
+        "pAdj": 1
+      },
+      {
+        "label": "T=5:Ki=0.2 clamp vs unclamp",
+        "p": 0.000053807423795664694,
+        "idx": 7,
+        "pAdj": 0.0005380742379566469
+      },
+      {
+        "label": "T=6:PID(0.02) vs Ki=0",
+        "p": 1,
+        "idx": 8,
+        "pAdj": 1
+      },
+      {
+        "label": "T=6:Ki=0.2 clamp vs unclamp",
+        "p": 0.000053807423795664694,
+        "idx": 9,
+        "pAdj": 0.0005380742379566469
+      }
+    ]
+  },
+  "s3": {
+    "totalRuns": 192,
+    "sizeScaling": [
+      {
+        "regime": "under-damped",
+        "L": 32,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "under-damped",
+        "L": 64,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "under-damped",
+        "L": 128,
+        "energyPerCell": 15.9164,
+        "energyCI": [
+          15.8654,
+          15.9598
+        ],
+        "activity": 0.9979
+      },
+      {
+        "regime": "critically-damped",
+        "L": 32,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "critically-damped",
+        "L": 64,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "critically-damped",
+        "L": 128,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "over-damped",
+        "L": 32,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "over-damped",
+        "L": 64,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "regime": "over-damped",
+        "L": 128,
+        "energyPerCell": 16,
+        "energyCI": [
+          16,
+          16
+        ],
+        "activity": 1
+      }
+    ],
+    "boundaryComparison": [
+      {
+        "regime": "under-damped",
+        "boundary": "toroidal",
+        "energyPerCell": 16,
+        "activity": 1
+      },
+      {
+        "regime": "under-damped",
+        "boundary": "fixed",
+        "energyPerCell": 14.3774,
+        "activity": 0.9233
+      },
+      {
+        "regime": "under-damped",
+        "boundary": "reflective",
+        "energyPerCell": 15.9563,
+        "activity": 0.9988
+      },
+      {
+        "regime": "critically-damped",
+        "boundary": "toroidal",
+        "energyPerCell": 16,
+        "activity": 1
+      },
+      {
+        "regime": "critically-damped",
+        "boundary": "fixed",
+        "energyPerCell": 14.6563,
+        "activity": 0.9487
+      },
+      {
+        "regime": "critically-damped",
+        "boundary": "reflective",
+        "energyPerCell": 16,
+        "activity": 1
+      },
+      {
+        "regime": "over-damped",
+        "boundary": "toroidal",
+        "energyPerCell": 16,
+        "activity": 1
+      },
+      {
+        "regime": "over-damped",
+        "boundary": "fixed",
+        "energyPerCell": 16,
+        "activity": 1
+      },
+      {
+        "regime": "over-damped",
+        "boundary": "reflective",
+        "energyPerCell": 16,
+        "activity": 1
+      }
+    ]
+  },
+  "s4a": {
+    "totalRuns": 400,
+    "table": [
+      {
+        "targetMode": "constant",
+        "controller": "P-only",
+        "energyPerCell": 15.875,
+        "ci95": [
+          15.875,
+          16
+        ],
+        "activity": 0.9973
+      },
+      {
+        "targetMode": "constant",
+        "controller": "PI",
+        "energyPerCell": 12.5143,
+        "ci95": [
+          11.9793,
+          12.9364
+        ],
+        "activity": 0.7987
+      },
+      {
+        "targetMode": "constant",
+        "controller": "PD",
+        "energyPerCell": 16,
+        "ci95": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "targetMode": "constant",
+        "controller": "PID-clamped",
+        "energyPerCell": 16,
+        "ci95": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "targetMode": "constant",
+        "controller": "PID-unclamped",
+        "energyPerCell": 16,
+        "ci95": [
+          16,
+          16
+        ],
+        "activity": 1
+      },
+      {
+        "targetMode": "radial",
+        "controller": "P-only",
+        "energyPerCell": 15.6931,
+        "ci95": [
+          15.4421,
+          15.9516
+        ],
+        "activity": 0.9867
+      },
+      {
+        "targetMode": "radial",
+        "controller": "PI",
+        "energyPerCell": 9.4667,
+        "ci95": [
+          9.4212,
+          9.5163
+        ],
+        "activity": 0.5688
+      },
+      {
+        "targetMode": "radial",
+        "controller": "PD",
+        "energyPerCell": 15.455,
+        "ci95": [
+          15.3183,
+          15.8587
+        ],
+        "activity": 0.9983
+      },
+      {
+        "targetMode": "radial",
+        "controller": "PID-clamped",
+        "energyPerCell": 15.386,
+        "ci95": [
+          15.2698,
+          15.4941
+        ],
+        "activity": 0.9748
+      },
+      {
+        "targetMode": "radial",
+        "controller": "PID-unclamped",
+        "energyPerCell": 14.4655,
+        "ci95": [
+          14.4301,
+          14.4955
+        ],
+        "activity": 0.9259
+      },
+      {
+        "targetMode": "gradientX",
+        "controller": "P-only",
+        "energyPerCell": 18.1386,
+        "ci95": [
+          17.9986,
+          18.585
+        ],
+        "activity": 0.9702
+      },
+      {
+        "targetMode": "gradientX",
+        "controller": "PI",
+        "energyPerCell": 8.1259,
+        "ci95": [
+          8.0683,
+          8.1754
+        ],
+        "activity": 0.379
+      },
+      {
+        "targetMode": "gradientX",
+        "controller": "PD",
+        "energyPerCell": 18.069,
+        "ci95": [
+          17.6645,
+          18.7748
+        ],
+        "activity": 0.9952
+      },
+      {
+        "targetMode": "gradientX",
+        "controller": "PID-clamped",
+        "energyPerCell": 14.9944,
+        "ci95": [
+          14.4545,
+          16.1327
+        ],
+        "activity": 0.8258
+      },
+      {
+        "targetMode": "gradientX",
+        "controller": "PID-unclamped",
+        "energyPerCell": 13.8137,
+        "ci95": [
+          13.4261,
+          14.475
+        ],
+        "activity": 0.8082
+      },
+      {
+        "targetMode": "oscillating",
+        "controller": "P-only",
+        "energyPerCell": 16.0654,
+        "ci95": [
+          16.0654,
+          16.0654
+        ],
+        "activity": 1
+      },
+      {
+        "targetMode": "oscillating",
+        "controller": "PI",
+        "energyPerCell": 15.8937,
+        "ci95": [
+          15.6037,
+          16.0654
+        ],
+        "activity": 0.99
+      },
+      {
+        "targetMode": "oscillating",
+        "controller": "PD",
+        "energyPerCell": 16.0654,
+        "ci95": [
+          16.0654,
+          16.0654
+        ],
+        "activity": 1
+      },
+      {
+        "targetMode": "oscillating",
+        "controller": "PID-clamped",
+        "energyPerCell": 16.0654,
+        "ci95": [
+          16.0654,
+          16.0654
+        ],
+        "activity": 1
+      },
+      {
+        "targetMode": "oscillating",
+        "controller": "PID-unclamped",
+        "energyPerCell": 16.0654,
+        "ci95": [
+          16.0654,
+          16.0654
+        ],
+        "activity": 1
+      }
+    ],
+    "testsVsP": [
+      {
+        "label": "constant:PI vs P-only",
+        "p": 5.0431103305255977e-8,
+        "idx": 0,
+        "pAdj": 8.068976528840956e-7
+      },
+      {
+        "label": "constant:PD vs P-only",
+        "p": 0.0001496793074891748,
+        "idx": 1,
+        "pAdj": 0.001496793074891748
+      },
+      {
+        "label": "constant:PID-clamped vs P-only",
+        "p": 0.0001496793074891748,
+        "idx": 2,
+        "pAdj": 0.001496793074891748
+      },
+      {
+        "label": "constant:PID-unclamped vs P-only",
+        "p": 0.0001496793074891748,
+        "idx": 3,
+        "pAdj": 0.001496793074891748
+      },
+      {
+        "label": "radial:PI vs P-only",
+        "p": 6.301847903149375e-8,
+        "idx": 4,
+        "pAdj": 9.452771854724063e-7
+      },
+      {
+        "label": "radial:PD vs P-only",
+        "p": 0.2845126986125918,
+        "idx": 5,
+        "pAdj": 0.5690253972251836
+      },
+      {
+        "label": "radial:PID-clamped vs P-only",
+        "p": 0.005750110789162698,
+        "idx": 6,
+        "pAdj": 0.03450066473497619
+      },
+      {
+        "label": "radial:PID-unclamped vs P-only",
+        "p": 6.301847903149375e-8,
+        "idx": 7,
+        "pAdj": 9.452771854724063e-7
+      },
+      {
+        "label": "gradientX:PI vs P-only",
+        "p": 6.301847903149375e-8,
+        "idx": 8,
+        "pAdj": 9.452771854724063e-7
+      },
+      {
+        "label": "gradientX:PD vs P-only",
+        "p": 0.5698186726997363,
+        "idx": 9,
+        "pAdj": 0.5698186726997363
+      },
+      {
+        "label": "gradientX:PID-clamped vs P-only",
+        "p": 4.207631669037434e-7,
+        "idx": 10,
+        "pAdj": 0.000004628394835941178
+      },
+      {
+        "label": "gradientX:PID-unclamped vs P-only",
+        "p": 6.301847903149375e-8,
+        "idx": 11,
+        "pAdj": 9.452771854724063e-7
+      },
+      {
+        "label": "oscillating:PI vs P-only",
+        "p": 0.0004187434132968131,
+        "idx": 12,
+        "pAdj": 0.002931203893077692
+      },
+      {
+        "label": "oscillating:PD vs P-only",
+        "p": 0.0756263210312984,
+        "idx": 13,
+        "pAdj": 0.378131605156492
+      },
+      {
+        "label": "oscillating:PID-clamped vs P-only",
+        "p": 0.0756263210312984,
+        "idx": 14,
+        "pAdj": 0.378131605156492
+      },
+      {
+        "label": "oscillating:PID-unclamped vs P-only",
+        "p": 0.0756263210312984,
+        "idx": 15,
+        "pAdj": 0.378131605156492
+      }
+    ]
+  },
+  "s4b": {
+    "totalRuns": 600,
+    "table": [
+      {
+        "targetMode": "constant",
+        "radius": 5,
+        "controller": "P-only",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 0.95
+      },
+      {
+        "targetMode": "constant",
+        "radius": 5,
+        "controller": "PI",
+        "preMAE": 3.4938,
+        "postMAE": 3.1049,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 5,
+        "controller": "PD",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 5,
+        "controller": "PID-clamped",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 5,
+        "controller": "PID-unclamped",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 10,
+        "controller": "P-only",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 0.85
+      },
+      {
+        "targetMode": "constant",
+        "radius": 10,
+        "controller": "PI",
+        "preMAE": 3.5158,
+        "postMAE": 3.1278,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 10,
+        "controller": "PD",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 10,
+        "controller": "PID-clamped",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 10,
+        "controller": "PID-unclamped",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 20,
+        "controller": "P-only",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 0.7
+      },
+      {
+        "targetMode": "constant",
+        "radius": 20,
+        "controller": "PI",
+        "preMAE": 3.5342,
+        "postMAE": 3.1798,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 20,
+        "controller": "PD",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 20,
+        "controller": "PID-clamped",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "constant",
+        "radius": 20,
+        "controller": "PID-unclamped",
+        "preMAE": 4,
+        "postMAE": 4,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 5,
+        "controller": "P-only",
+        "preMAE": 6.1507,
+        "postMAE": 6.1507,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 5,
+        "controller": "PI",
+        "preMAE": 1.2549,
+        "postMAE": 1.1753,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 5,
+        "controller": "PD",
+        "preMAE": 6.1507,
+        "postMAE": 6.1507,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 5,
+        "controller": "PID-clamped",
+        "preMAE": 6.1507,
+        "postMAE": 6.1507,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 5,
+        "controller": "PID-unclamped",
+        "preMAE": 1.8493,
+        "postMAE": 2.0821,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 10,
+        "controller": "P-only",
+        "preMAE": 5.818,
+        "postMAE": 5.818,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 10,
+        "controller": "PI",
+        "preMAE": 1.5419,
+        "postMAE": 1.5322,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 10,
+        "controller": "PD",
+        "preMAE": 5.818,
+        "postMAE": 5.818,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 10,
+        "controller": "PID-clamped",
+        "preMAE": 5.818,
+        "postMAE": 5.818,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 10,
+        "controller": "PID-unclamped",
+        "preMAE": 2.443,
+        "postMAE": 4.4264,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 20,
+        "controller": "P-only",
+        "preMAE": 5.1462,
+        "postMAE": 5.1462,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 20,
+        "controller": "PI",
+        "preMAE": 2.5564,
+        "postMAE": 1.813,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 20,
+        "controller": "PD",
+        "preMAE": 5.1462,
+        "postMAE": 5.1462,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 20,
+        "controller": "PID-clamped",
+        "preMAE": 5.1462,
+        "postMAE": 5.1462,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      },
+      {
+        "targetMode": "radial",
+        "radius": 20,
+        "controller": "PID-unclamped",
+        "preMAE": 4.2935,
+        "postMAE": 3.3682,
+        "tauHalfMed": 1,
+        "recoveredFrac": 1
+      }
+    ]
+  },
+  "s5": {
+    "totalRuns": 240,
+    "top5": [
+      {
+        "hysteresis": 0,
+        "updateRate": 0.7,
+        "temperature": 0.05,
+        "psnrMed": 21.3216,
+        "ssimMed": 0.9164,
+        "activityMed": 0.1491
+      },
+      {
+        "hysteresis": 0,
+        "updateRate": 0.7,
+        "temperature": 0.01,
+        "psnrMed": 21.0987,
+        "ssimMed": 0.9118,
+        "activityMed": 0.13
+      },
+      {
+        "hysteresis": 0,
+        "updateRate": 0.7,
+        "temperature": 0,
+        "psnrMed": 20.8788,
+        "ssimMed": 0.9085,
+        "activityMed": 0.1223
+      },
+      {
+        "hysteresis": 0.02,
+        "updateRate": 0.7,
+        "temperature": 0.05,
+        "psnrMed": 20.822,
+        "ssimMed": 0.9063,
+        "activityMed": 0.1144
+      },
+      {
+        "hysteresis": 0.02,
+        "updateRate": 0.7,
+        "temperature": 0.01,
+        "psnrMed": 20.5589,
+        "ssimMed": 0.9008,
+        "activityMed": 0.0882
+      }
+    ],
+    "bottom3": [
+      {
+        "hysteresis": 0.02,
+        "updateRate": 1,
+        "temperature": 0.05,
+        "psnrMed": 9.0232,
+        "ssimMed": 0.0268,
+        "activityMed": 0.9585
+      },
+      {
+        "hysteresis": 0.1,
+        "updateRate": 1,
+        "temperature": 0,
+        "psnrMed": 8.9671,
+        "ssimMed": 0.0389,
+        "activityMed": 0.9399
+      },
+      {
+        "hysteresis": 0,
+        "updateRate": 1,
+        "temperature": 0.01,
+        "psnrMed": 8.9236,
+        "ssimMed": -0.0048,
+        "activityMed": 0.9567
+      }
+    ],
+    "baselines": [
+      {
+        "method": "nearest",
+        "palette": "bw-2",
+        "gradient": "diagonal",
+        "psnr": 9.2873,
+        "ssim": 0.5894,
+        "globalDelta": 0.0002,
+        "anisotropy": 0.8798
+      },
+      {
+        "method": "floyd-steinberg",
+        "palette": "bw-2",
+        "gradient": "diagonal",
+        "psnr": 23.3225,
+        "ssim": 0.9491,
+        "globalDelta": 0.0022,
+        "anisotropy": 1.543
+      },
+      {
+        "method": "dither-ca",
+        "palette": "bw-2",
+        "gradient": "diagonal",
+        "psnr": 16.4019,
+        "ssim": 0.7389,
+        "globalDelta": 0.0017,
+        "anisotropy": 0.6447
+      },
+      {
+        "method": "nearest",
+        "palette": "bw-2",
+        "gradient": "radial",
+        "psnr": 9.6667,
+        "ssim": 0.6152,
+        "globalDelta": 0.0931,
+        "anisotropy": 0.7048
+      },
+      {
+        "method": "floyd-steinberg",
+        "palette": "bw-2",
+        "gradient": "radial",
+        "psnr": 23.3637,
+        "ssim": 0.9509,
+        "globalDelta": 0.004,
+        "anisotropy": 1.5276
+      },
+      {
+        "method": "dither-ca",
+        "palette": "bw-2",
+        "gradient": "radial",
+        "psnr": 16.4457,
+        "ssim": 0.7476,
+        "globalDelta": 0.0203,
+        "anisotropy": 0.6547
+      },
+      {
+        "method": "nearest",
+        "palette": "gray-4",
+        "gradient": "diagonal",
+        "psnr": 20.6516,
+        "ssim": 0.9098,
+        "globalDelta": 0.0001,
+        "anisotropy": 0.876
+      },
+      {
+        "method": "floyd-steinberg",
+        "palette": "gray-4",
+        "gradient": "diagonal",
+        "psnr": 32.9317,
+        "ssim": 0.9941,
+        "globalDelta": 0.0003,
+        "anisotropy": 1.4417
+      },
+      {
+        "method": "dither-ca",
+        "palette": "gray-4",
+        "gradient": "diagonal",
+        "psnr": 19.8749,
+        "ssim": 0.8828,
+        "globalDelta": 0.0012,
+        "anisotropy": 0.5688
+      },
+      {
+        "method": "nearest",
+        "palette": "gray-4",
+        "gradient": "radial",
+        "psnr": 21.1656,
+        "ssim": 0.9197,
+        "globalDelta": 0.0018,
+        "anisotropy": 0.7277
+      },
+      {
+        "method": "floyd-steinberg",
+        "palette": "gray-4",
+        "gradient": "radial",
+        "psnr": 32.8432,
+        "ssim": 0.9941,
+        "globalDelta": 0.0004,
+        "anisotropy": 1.3853
+      },
+      {
+        "method": "dither-ca",
+        "palette": "gray-4",
+        "gradient": "radial",
+        "psnr": 19.8135,
+        "ssim": 0.8835,
+        "globalDelta": 0.0083,
+        "anisotropy": 0.5676
+      },
+      {
+        "method": "nearest",
+        "palette": "risograph-4",
+        "gradient": "diagonal",
+        "psnr": 11.5819,
+        "ssim": 0.7283,
+        "globalDelta": 0.2247,
+        "anisotropy": 0.8705
+      },
+      {
+        "method": "floyd-steinberg",
+        "palette": "risograph-4",
+        "gradient": "diagonal",
+        "psnr": 16.4697,
+        "ssim": 0.6185,
+        "globalDelta": 0.1937,
+        "anisotropy": 1.5292
+      },
+      {
+        "method": "dither-ca",
+        "palette": "risograph-4",
+        "gradient": "diagonal",
+        "psnr": 15.4755,
+        "ssim": 0.7019,
+        "globalDelta": 0.1926,
+        "anisotropy": 0.631
+      },
+      {
+        "method": "nearest",
+        "palette": "risograph-4",
+        "gradient": "radial",
+        "psnr": 12.1529,
+        "ssim": 0.7104,
+        "globalDelta": 0.2228,
+        "anisotropy": 0.7907
+      },
+      {
+        "method": "floyd-steinberg",
+        "palette": "risograph-4",
+        "gradient": "radial",
+        "psnr": 17.4689,
+        "ssim": 0.7451,
+        "globalDelta": 0.164,
+        "anisotropy": 1.4182
+      },
+      {
+        "method": "dither-ca",
+        "palette": "risograph-4",
+        "gradient": "radial",
+        "psnr": 15.9567,
+        "ssim": 0.7345,
+        "globalDelta": 0.1677,
+        "anisotropy": 0.6348
+      }
+    ]
+  },
+  "s6": {
+    "totalRuns": 540,
+    "spiralByKiKd": [
+      {
+        "ki": 0,
+        "kd": 0,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0,
+        "kd": 0.05,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0,
+        "kd": 0.15,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0.002,
+        "kd": 0,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0.002,
+        "kd": 0.05,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0.002,
+        "kd": 0.15,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0.008,
+        "kd": 0,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0.008,
+        "kd": 0.05,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      },
+      {
+        "ki": 0.008,
+        "kd": 0.15,
+        "firingMeanMed": 0,
+        "ci95": [
+          0,
+          0
+        ],
+        "activityMed": 0
+      }
+    ],
+    "accommodation": [
+      {
+        "model": "membrane-only",
+        "rampTicks": 1,
+        "thresholdStimulus": 15
+      },
+      {
+        "model": "membrane-only",
+        "rampTicks": 3,
+        "thresholdStimulus": 7.808
+      },
+      {
+        "model": "membrane-only",
+        "rampTicks": 6,
+        "thresholdStimulus": 4.731
+      },
+      {
+        "model": "membrane-only",
+        "rampTicks": 12,
+        "thresholdStimulus": 2.85
+      },
+      {
+        "model": "membrane-only",
+        "rampTicks": 24,
+        "thresholdStimulus": 1.818
+      },
+      {
+        "model": "membrane-only",
+        "rampTicks": 48,
+        "thresholdStimulus": 1.304
+      },
+      {
+        "model": "homeostat-P",
+        "rampTicks": 1,
+        "thresholdStimulus": 15
+      },
+      {
+        "model": "homeostat-P",
+        "rampTicks": 3,
+        "thresholdStimulus": 7.808
+      },
+      {
+        "model": "homeostat-P",
+        "rampTicks": 6,
+        "thresholdStimulus": 4.731
+      },
+      {
+        "model": "homeostat-P",
+        "rampTicks": 12,
+        "thresholdStimulus": 2.85
+      },
+      {
+        "model": "homeostat-P",
+        "rampTicks": 24,
+        "thresholdStimulus": 1.818
+      },
+      {
+        "model": "homeostat-P",
+        "rampTicks": 48,
+        "thresholdStimulus": 1.304
+      },
+      {
+        "model": "homeostat-PI",
+        "rampTicks": 1,
+        "thresholdStimulus": 15
+      },
+      {
+        "model": "homeostat-PI",
+        "rampTicks": 3,
+        "thresholdStimulus": 7.861
+      },
+      {
+        "model": "homeostat-PI",
+        "rampTicks": 6,
+        "thresholdStimulus": 4.86
+      },
+      {
+        "model": "homeostat-PI",
+        "rampTicks": 12,
+        "thresholdStimulus": 3.153
+      },
+      {
+        "model": "homeostat-PI",
+        "rampTicks": 24,
+        "thresholdStimulus": 2.65
+      },
+      {
+        "model": "homeostat-PI",
+        "rampTicks": 48,
+        "thresholdStimulus": 4.361
+      },
+      {
+        "model": "homeostat-PD",
+        "rampTicks": 1,
+        "thresholdStimulus": 15
+      },
+      {
+        "model": "homeostat-PD",
+        "rampTicks": 3,
+        "thresholdStimulus": 8.405
+      },
+      {
+        "model": "homeostat-PD",
+        "rampTicks": 6,
+        "thresholdStimulus": 5.209
+      },
+      {
+        "model": "homeostat-PD",
+        "rampTicks": 12,
+        "thresholdStimulus": 3.15
+      },
+      {
+        "model": "homeostat-PD",
+        "rampTicks": 24,
+        "thresholdStimulus": 1.981
+      },
+      {
+        "model": "homeostat-PD",
+        "rampTicks": 48,
+        "thresholdStimulus": 1.383
+      },
+      {
+        "model": "homeostat-PID",
+        "rampTicks": 1,
+        "thresholdStimulus": 15
+      },
+      {
+        "model": "homeostat-PID",
+        "rampTicks": 3,
+        "thresholdStimulus": 8.463
+      },
+      {
+        "model": "homeostat-PID",
+        "rampTicks": 6,
+        "thresholdStimulus": 5.343
+      },
+      {
+        "model": "homeostat-PID",
+        "rampTicks": 12,
+        "thresholdStimulus": 3.455
+      },
+      {
+        "model": "homeostat-PID",
+        "rampTicks": 24,
+        "thresholdStimulus": 2.778
+      },
+      {
+        "model": "homeostat-PID",
+        "rampTicks": 48,
+        "thresholdStimulus": 4.284
+      }
+    ],
+    "waveSpeed": [
+      {
+        "model": "membrane-only",
+        "kCoupling": 0.06,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "pid-homeostat",
+        "kCoupling": 0.06,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "membrane-only",
+        "kCoupling": 0.08,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "pid-homeostat",
+        "kCoupling": 0.08,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "membrane-only",
+        "kCoupling": 0.09,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "pid-homeostat",
+        "kCoupling": 0.09,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "membrane-only",
+        "kCoupling": 0.1,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "pid-homeostat",
+        "kCoupling": 0.1,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "membrane-only",
+        "kCoupling": 0.11,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      },
+      {
+        "model": "pid-homeostat",
+        "kCoupling": 0.11,
+        "t10": null,
+        "t35": null,
+        "waveSpeedCellsPerTick": 0
+      }
+    ]
+  }
+}

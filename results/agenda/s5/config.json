@@ -1,0 +1,53 @@
+{
+  "name": "s5-dither-sweep",
+  "baseConfig": {
+    "mode": "dither",
+    "gridWidth": 120,
+    "gridHeight": 90,
+    "boundary": "fixed",
+    "neighborhood": "moore",
+    "radius": 1,
+    "ditherSource": "gradient",
+    "ditherColorA": "#000000",
+    "ditherColorB": "#ffffff",
+    "ditherGradient": "diagonal",
+    "ditherPalette": "#000000,#555555,#aaaaaa,#ffffff",
+    "ditherMetric": "perceptual",
+    "ditherIncludeSelf": true,
+    "ditherInit": "random",
+    "kp": 1,
+    "ki": 0.04,
+    "kd": 0.2,
+    "integralClamp": true,
+    "integralMin": -2,
+    "integralMax": 2
+  },
+  "steps": 200,
+  "sampleEvery": 20,
+  "seeds": [
+    501,
+    502,
+    503,
+    504,
+    505
+  ],
+  "grid": {
+    "ditherHysteresis": [
+      0,
+      0.02,
+      0.05,
+      0.1
+    ],
+    "ditherUpdateRate": [
+      0.3,
+      0.5,
+      0.7,
+      1
+    ],
+    "ditherTemperature": [
+      0,
+      0.01,
+      0.05
+    ]
+  }
+}

@@ -1,0 +1,281 @@
+[
+  {
+    "name": "Default — binary threshold",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 153600,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 287.2
+  },
+  {
+    "name": "Under-damped ripples",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.14489583333333333,
+    "finalPostCommitEnergy": 137630,
+    "sha256": "7d106b3f6416",
+    "elapsedMs": 304.9
+  },
+  {
+    "name": "Critically-damped blobs",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 153600,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 280.7
+  },
+  {
+    "name": "Over-damped glassy creep",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.3421875,
+    "finalPostCommitEnergy": 133196,
+    "sha256": "2a03366a511d",
+    "elapsedMs": 297.8
+  },
+  {
+    "name": "Frustration vortices (I-field)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.4713541666666667,
+    "finalPostCommitEnergy": 29014,
+    "sha256": "687015025b25",
+    "elapsedMs": 316
+  },
+  {
+    "name": "Semantic regulatory modes (3-state)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 153600,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 314.6
+  },
+  {
+    "name": "Quantised bands (3-state)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 153600,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 322.6
+  },
+  {
+    "name": "Stochastic annealing",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.00020833333333333335,
+    "finalPostCommitEnergy": 153488,
+    "sha256": "5d570d7e07cb",
+    "elapsedMs": 373.7
+  },
+  {
+    "name": "Programmable morphogenesis (radial T)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.09321428571428571,
+    "finalPostCommitEnergy": 171275.28482561404,
+    "sha256": "0c89db16086d",
+    "elapsedMs": 713.4
+  },
+  {
+    "name": "Breathing target (oscillating T)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 38400,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 361.8
+  },
+  {
+    "name": "Painted target field (draw the setpoint)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.001590909090909091,
+    "finalPostCommitEnergy": 69966,
+    "sha256": "d518def5e2b7",
+    "elapsedMs": 643.9
+  },
+  {
+    "name": "Text target field (auto-fit, multi-line)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.1755,
+    "finalPostCommitEnergy": 16398,
+    "sha256": "76b05033006e",
+    "elapsedMs": 514
+  },
+  {
+    "name": "Self-healing texture (paint to damage)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.055,
+    "finalPostCommitEnergy": 78482,
+    "sha256": "e1f383706ee0",
+    "elapsedMs": 117.8
+  },
+  {
+    "name": "Wide von Neumann radius 3",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 1,
+    "finalPostCommitEnergy": 2774400,
+    "sha256": "9c82e57a4690",
+    "elapsedMs": 776
+  },
+  {
+    "name": "Custom link table — knight moves",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.4171875,
+    "finalPostCommitEnergy": 130294,
+    "sha256": "8b09006cf21c",
+    "elapsedMs": 334.6
+  },
+  {
+    "name": "Custom link table — anisotropic cross",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.223125,
+    "finalPostCommitEnergy": 31244,
+    "sha256": "6c0ffeb33571",
+    "elapsedMs": 201.4
+  },
+  {
+    "name": "Bipolar domains (signed ±3)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.39916666666666667,
+    "finalPostCommitEnergy": 4741794,
+    "sha256": "052fd6c33ec3",
+    "elapsedMs": 338.2
+  },
+  {
+    "name": "Signed level field (−6 … +6)",
+    "mode": "pid",
+    "finite": true,
+    "finalActiveFraction": 0.438125,
+    "finalPostCommitEnergy": 19290908,
+    "sha256": "d4f9ca4775b5",
+    "elapsedMs": 330.5
+  },
+  {
+    "name": "Membrane — quiescence (baseline)",
+    "mode": "membrane-only",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 159.9
+  },
+  {
+    "name": "Membrane — single propagating wavefront",
+    "mode": "membrane-only",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "7f8cf1f94529",
+    "elapsedMs": 221.1
+  },
+  {
+    "name": "Membrane — spiral waves / reentry",
+    "mode": "membrane-only",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "3bec67ce4072",
+    "elapsedMs": 524.7
+  },
+  {
+    "name": "Membrane — pacemaker train",
+    "mode": "membrane-only",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "1ed4a7b45859",
+    "elapsedMs": 214.5
+  },
+  {
+    "name": "Membrane — timed pulse generator",
+    "mode": "membrane-only",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "7f8cf1f94529",
+    "elapsedMs": 200
+  },
+  {
+    "name": "Membrane — chatter (deliberate failure mode)",
+    "mode": "membrane-only",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "e9a15a094703",
+    "elapsedMs": 141.7
+  },
+  {
+    "name": "Membrane — PID homeostat (accommodation)",
+    "mode": "pid-homeostat",
+    "finite": true,
+    "finalActiveFraction": 0,
+    "finalPostCommitEnergy": 0,
+    "sha256": "7f8cf1f94529",
+    "elapsedMs": 270.3
+  },
+  {
+    "name": "Dither-CA — monochrome gradient",
+    "mode": "dither",
+    "finite": true,
+    "finalActiveFraction": 0.5174431818181818,
+    "finalPostCommitEnergy": 6719.694183264451,
+    "sha256": "b29e864f5343",
+    "elapsedMs": 592.9
+  },
+  {
+    "name": "Dither-CA — Game Boy sunrise (radial)",
+    "mode": "dither",
+    "finite": true,
+    "finalActiveFraction": 0.8988715277777778,
+    "finalPostCommitEnergy": 2770.3459032992905,
+    "sha256": "1fa9c7d67c58",
+    "elapsedMs": 759.8
+  },
+  {
+    "name": "Dither-CA — PICO-8 rainbow, radius 2",
+    "mode": "dither",
+    "finite": true,
+    "finalActiveFraction": 0.9757070707070707,
+    "finalPostCommitEnergy": 388.45859952899696,
+    "sha256": "4e05105da5bd",
+    "elapsedMs": 2719
+  },
+  {
+    "name": "Dither-CA — annealing greys (stochastic)",
+    "mode": "dither",
+    "finite": true,
+    "finalActiveFraction": 0.8307857142857142,
+    "finalPostCommitEnergy": 72.2273723966235,
+    "sha256": "e6efb459c9cb",
+    "elapsedMs": 499.3
+  },
+  {
+    "name": "Dither-CA — shimmering (no hysteresis, hot D)",
+    "mode": "dither",
+    "finite": true,
+    "finalActiveFraction": 1,
+    "finalPostCommitEnergy": 7768.5202500453815,
+    "sha256": "52633356f1eb",
+    "elapsedMs": 594.9
+  },
+  {
+    "name": "Dither-CA — your picture (upload or URL)",
+    "mode": "dither",
+    "finite": true,
+    "finalActiveFraction": 0.4065,
+    "finalPostCommitEnergy": 1579.8755680934985,
+    "sha256": "5c08ff0d8b7e",
+    "elapsedMs": 883.4
+  }
+]

@@ -1,0 +1,54 @@
+{
+  "name": "s2b-ki-clamp-target",
+  "baseConfig": {
+    "mode": "pid",
+    "gridWidth": 80,
+    "gridHeight": 60,
+    "boundary": "toroidal",
+    "neighborhood": "moore",
+    "radius": 1,
+    "targetMode": "constant",
+    "kp": 0.9,
+    "kd": 0.85,
+    "integralMin": -8,
+    "integralMax": 8,
+    "expression": "threshold",
+    "theta": 0,
+    "initialCondition": "random",
+    "initialDensity": 0.35
+  },
+  "steps": 400,
+  "sampleEvery": 20,
+  "seeds": [
+    201,
+    202,
+    203,
+    204,
+    205,
+    206,
+    207,
+    208,
+    209,
+    210
+  ],
+  "grid": {
+    "ki": [
+      0,
+      0.005,
+      0.02,
+      0.08,
+      0.2
+    ],
+    "integralClamp": [
+      true,
+      false
+    ],
+    "target": [
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  }
+}

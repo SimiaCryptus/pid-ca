@@ -1,0 +1,226 @@
+{
+  "accommodation": [
+    {
+      "model": "membrane-only",
+      "rampTicks": 1,
+      "thresholdStimulus": 15
+    },
+    {
+      "model": "membrane-only",
+      "rampTicks": 3,
+      "thresholdStimulus": 7.808
+    },
+    {
+      "model": "membrane-only",
+      "rampTicks": 6,
+      "thresholdStimulus": 4.731
+    },
+    {
+      "model": "membrane-only",
+      "rampTicks": 12,
+      "thresholdStimulus": 2.85
+    },
+    {
+      "model": "membrane-only",
+      "rampTicks": 24,
+      "thresholdStimulus": 1.818
+    },
+    {
+      "model": "membrane-only",
+      "rampTicks": 48,
+      "thresholdStimulus": 1.304
+    },
+    {
+      "model": "homeostat-P",
+      "rampTicks": 1,
+      "thresholdStimulus": 15
+    },
+    {
+      "model": "homeostat-P",
+      "rampTicks": 3,
+      "thresholdStimulus": 7.808
+    },
+    {
+      "model": "homeostat-P",
+      "rampTicks": 6,
+      "thresholdStimulus": 4.731
+    },
+    {
+      "model": "homeostat-P",
+      "rampTicks": 12,
+      "thresholdStimulus": 2.85
+    },
+    {
+      "model": "homeostat-P",
+      "rampTicks": 24,
+      "thresholdStimulus": 1.818
+    },
+    {
+      "model": "homeostat-P",
+      "rampTicks": 48,
+      "thresholdStimulus": 1.304
+    },
+    {
+      "model": "homeostat-PI",
+      "rampTicks": 1,
+      "thresholdStimulus": 15
+    },
+    {
+      "model": "homeostat-PI",
+      "rampTicks": 3,
+      "thresholdStimulus": 7.861
+    },
+    {
+      "model": "homeostat-PI",
+      "rampTicks": 6,
+      "thresholdStimulus": 4.86
+    },
+    {
+      "model": "homeostat-PI",
+      "rampTicks": 12,
+      "thresholdStimulus": 3.153
+    },
+    {
+      "model": "homeostat-PI",
+      "rampTicks": 24,
+      "thresholdStimulus": 2.65
+    },
+    {
+      "model": "homeostat-PI",
+      "rampTicks": 48,
+      "thresholdStimulus": 4.361
+    },
+    {
+      "model": "homeostat-PD",
+      "rampTicks": 1,
+      "thresholdStimulus": 15
+    },
+    {
+      "model": "homeostat-PD",
+      "rampTicks": 3,
+      "thresholdStimulus": 8.405
+    },
+    {
+      "model": "homeostat-PD",
+      "rampTicks": 6,
+      "thresholdStimulus": 5.209
+    },
+    {
+      "model": "homeostat-PD",
+      "rampTicks": 12,
+      "thresholdStimulus": 3.15
+    },
+    {
+      "model": "homeostat-PD",
+      "rampTicks": 24,
+      "thresholdStimulus": 1.981
+    },
+    {
+      "model": "homeostat-PD",
+      "rampTicks": 48,
+      "thresholdStimulus": 1.383
+    },
+    {
+      "model": "homeostat-PID",
+      "rampTicks": 1,
+      "thresholdStimulus": 15
+    },
+    {
+      "model": "homeostat-PID",
+      "rampTicks": 3,
+      "thresholdStimulus": 8.463
+    },
+    {
+      "model": "homeostat-PID",
+      "rampTicks": 6,
+      "thresholdStimulus": 5.343
+    },
+    {
+      "model": "homeostat-PID",
+      "rampTicks": 12,
+      "thresholdStimulus": 3.455
+    },
+    {
+      "model": "homeostat-PID",
+      "rampTicks": 24,
+      "thresholdStimulus": 2.778
+    },
+    {
+      "model": "homeostat-PID",
+      "rampTicks": 48,
+      "thresholdStimulus": 4.284
+    }
+  ],
+  "waveSpeed": [
+    {
+      "model": "membrane-only",
+      "kCoupling": 0.06,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "pid-homeostat",
+      "kCoupling": 0.06,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "membrane-only",
+      "kCoupling": 0.08,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "pid-homeostat",
+      "kCoupling": 0.08,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "membrane-only",
+      "kCoupling": 0.09,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "pid-homeostat",
+      "kCoupling": 0.09,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "membrane-only",
+      "kCoupling": 0.1,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "pid-homeostat",
+      "kCoupling": 0.1,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "membrane-only",
+      "kCoupling": 0.11,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    },
+    {
+      "model": "pid-homeostat",
+      "kCoupling": 0.11,
+      "t10": null,
+      "t35": null,
+      "waveSpeedCellsPerTick": 0
+    }
+  ]
+}

@@ -177,20 +177,36 @@ export function fillGradientField(out, w, h, a, b, kind) {
   return out;
 }
 
+let _canvasFactory = null;
+
+/**
+ * Optional canvas factory injection for headless environments (e.g. Node.js
+ * `canvas` package). Pass `null` to revert to `document.createElement`.
+ */
+export function setDitherCanvasFactory(fn) {
+  _canvasFactory = typeof fn === 'function' ? fn : null;
+}
+
 /**
  * Resample an image (HTMLImageElement / ImageBitmap / canvas / video frame)
  * into a w×h cell-resolution RGB field (Float32Array, 0..1).
  * fit: 'cover' | 'contain' | 'stretch'. Letterbox area is `background`.
  * Returns null if the image has no size or the canvas is tainted (CORS).
  */
-export function sampleImageToField(image, w, h, fit, background) {
-  if (!image || typeof document === 'undefined') return null;
+export function sampleImageToField(image, w, h, fit, background, createCanvas) {
+  const factory = typeof createCanvas === 'function' ? createCanvas : _canvasFactory;
+  if (!image || (!factory && typeof document === 'undefined')) return null;
   const iw = image.naturalWidth || image.videoWidth || image.width;
   const ih = image.naturalHeight || image.videoHeight || image.height;
   if (!iw || !ih) return null;
-  const canvas = document.createElement('canvas');
-  canvas.width = w;
-  canvas.height = h;
+  let canvas;
+  if (factory) {
+    canvas = factory(w, h);
+  } else {
+    canvas = document.createElement('canvas');
+    canvas.width = w;
+    canvas.height = h;
+  }
   const ctx = canvas.getContext('2d');
   ctx.fillStyle = background || '#000000';
   ctx.fillRect(0, 0, w, h);

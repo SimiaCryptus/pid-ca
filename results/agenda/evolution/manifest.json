@@ -1,0 +1,108 @@
+[
+  {
+    "id": "pid-frozen-pi",
+    "label": "PI frozen/stable regime (Kp=0.1, Ki=0.02, Kd=0)",
+    "snapshots": [
+      0,
+      5,
+      15,
+      30,
+      60,
+      120
+    ],
+    "filmstrip": "1940x240",
+    "gifFrames": 61,
+    "fps": 12
+  },
+  {
+    "id": "pid-complex-pi",
+    "label": "PI complex regime (Kp=0.25, Ki=0.02, Kd=0)",
+    "snapshots": [
+      0,
+      5,
+      15,
+      30,
+      60,
+      120
+    ],
+    "filmstrip": "1940x240",
+    "gifFrames": 61,
+    "fps": 12
+  },
+  {
+    "id": "pid-oscillatory-pi",
+    "label": "PI oscillatory regime (Kp=1.0, Ki=0.02, Kd=0)",
+    "snapshots": [
+      0,
+      5,
+      15,
+      30,
+      60,
+      120
+    ],
+    "filmstrip": "1940x240",
+    "gifFrames": 61,
+    "fps": 12
+  },
+  {
+    "id": "dither-gameboy",
+    "label": "Dither-CA Game Boy sunrise (updateRate=0.7)",
+    "snapshots": [
+      0,
+      5,
+      15,
+      30,
+      60,
+      120
+    ],
+    "filmstrip": "1820x270",
+    "gifFrames": 61,
+    "fps": 12
+  },
+  {
+    "id": "dither-risograph",
+    "label": "Dither-CA Risograph 4-ink gradient (updateRate=0.7)",
+    "snapshots": [
+      0,
+      5,
+      15,
+      30,
+      60,
+      120
+    ],
+    "filmstrip": "1820x225",
+    "gifFrames": 61,
+    "fps": 12
+  },
+  {
+    "id": "membrane-pacemaker",
+    "label": "Membrane pacemaker train (voltage overlay)",
+    "snapshots": [
+      0,
+      10,
+      25,
+      50,
+      75,
+      100
+    ],
+    "filmstrip": "1940x240",
+    "gifFrames": 51,
+    "fps": 12
+  },
+  {
+    "id": "pid-radial-self-healing",
+    "label": "PI radial morphogenesis + circular lesion at t=60 (R=14)",
+    "snapshots": [
+      0,
+      30,
+      59,
+      60,
+      75,
+      100,
+      140
+    ],
+    "filmstrip": "2264x240",
+    "gifFrames": 72,
+    "fps": 12
+  }
+]

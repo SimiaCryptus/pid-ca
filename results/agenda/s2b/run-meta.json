@@ -1,0 +1,12 @@
+{
+  "runId": "s2b",
+  "gitSha": "c34e7b3269fedbac94802d7cd214f8e1f59667de",
+  "gitDirty": true,
+  "nodeVersion": "v22.23.4",
+  "playwrightVersion": null,
+  "timestamp": "2026-12-01T22:17:49.807Z",
+  "command": "/home/andrew/code/Math/ca/pid-ca/tools/cli.mjs sweep --config ca/pid-ca/tools/experiments/s2b-ki-clamp-target.json --concurrency 16 --no-timeseries --out ca/pid-ca/results/agenda/s2b",
+  "wallClockMs": 29796.14,
+  "totalRuns": 500,
+  "configErrors": []
+}
