@@ -68,6 +68,13 @@ body {
   min-width: 0;
 }
 
+@media (min-width: 961px) {
+  .stage {
+    position: sticky;
+    top: 16px;
+  }
+}
+
 .toolbar {
   display: flex;
   flex-wrap: wrap;
@@ -106,6 +113,7 @@ button.primary {
 
 canvas {
   display: block;
+  margin: 0 auto;
   max-width: 100%;
   height: auto;
   image-rendering: pixelated;

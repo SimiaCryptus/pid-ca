@@ -78,6 +78,55 @@ export class UI {
     this.syncFromConfig();
     this._updatePlayButton();
     this.updateStatus();
+
+    this._autoFitCanvas = true;
+    this.fitCanvasToSpace();
+    if (typeof window !== 'undefined') {
+      window.addEventListener('resize', () => {
+        if (this._autoFitCanvas) this.fitCanvasToSpace();
+      });
+    }
+  }
+
+  /**
+   * Measure the available stage space in the viewport and resize the canvas
+   * (both backing cellSize and CSS display width) to fill it while keeping
+   * the grid's aspect ratio intact.
+   */
+  fitCanvasToSpace() {
+    const wrap = this.canvas.parentElement;
+    if (!wrap || typeof window === 'undefined') return;
+    const wrapStyle = window.getComputedStyle(wrap);
+    const padX =
+      (parseFloat(wrapStyle.paddingLeft) || 0) +
+      (parseFloat(wrapStyle.paddingRight) || 0) +
+      (parseFloat(wrapStyle.borderLeftWidth) || 0) +
+      (parseFloat(wrapStyle.borderRightWidth) || 0);
+    const padY =
+      (parseFloat(wrapStyle.paddingTop) || 0) +
+      (parseFloat(wrapStyle.paddingBottom) || 0) +
+      (parseFloat(wrapStyle.borderTopWidth) || 0) +
+      (parseFloat(wrapStyle.borderBottomWidth) || 0);
+
+    const wrapRect = wrap.getBoundingClientRect();
+    const availW = Math.max(240, wrap.clientWidth - padX);
+    const statusH = this.statusRoot ? this.statusRoot.getBoundingClientRect().height : 28;
+    const legendH = this.legendRoot ? this.legendRoot.getBoundingClientRect().height : 24;
+    const bottomReserve = Math.max(72, statusH + legendH + 36);
+    const topOffset = Math.max(0, wrapRect.top);
+    const availH = Math.max(240, window.innerHeight - topOffset - padY - bottomReserve);
+
+    const gw = Math.max(1, this.config.get('gridWidth') | 0);
+    const gh = Math.max(1, this.config.get('gridHeight') | 0);
+    const scale = Math.min(availW / gw, availH / gh);
+    if (!Number.isFinite(scale) || scale <= 0) return;
+
+    const fitCellSize = Math.max(1, Math.min(24, Math.floor(scale)));
+    const displayWidth = Math.max(gw, Math.floor(gw * scale));
+    this.renderer.setDisplayWidth(displayWidth);
+    if (this.config.get('cellSize') !== fitCellSize) {
+      this.config.set('cellSize', fitCellSize);
+    }
   }
 
   // -------------------------------------------------------------- toolbar
@@ -429,6 +478,8 @@ export class UI {
       }
       this.config.patch(patch);
       this.sim.reset();
+      this._autoFitCanvas = true;
+      this.fitCanvasToSpace();
     });
 
     const shareBtn = el('button', null, 'Copy share link');
@@ -940,7 +991,14 @@ export class UI {
 
   _push(key, value) {
     if (this._applying || value === undefined) return;
+    if (key === 'cellSize') {
+      this._autoFitCanvas = false;
+      this.renderer.setDisplayWidth(null);
+    }
     this.config.set(key, value);
+    if ((key === 'gridWidth' || key === 'gridHeight') && this._autoFitCanvas) {
+      this.fitCanvasToSpace();
+    }
     this._showErrors(this.config.errors);
   }
 

@@ -152,6 +152,14 @@ export class Renderer {
     this._palette = STATE_COLORS;
     this._themeKey = null;
     this._theme = DEFAULT_THEME;
+    this._displayWidth = null;
+  }
+
+  /** Set an explicit CSS display width (px) for responsive auto-fit, or null to match backing width. */
+  setDisplayWidth(px) {
+    this._displayWidth = Number.isFinite(px) && px > 0 ? Math.round(px) : null;
+    const target = this._displayWidth || this.canvas.width;
+    if (target > 0) this.canvas.style.width = target + 'px';
   }
   /** Cached theme; rebuilding it also invalidates the state palette. */
   _themeFor(cfg) {
@@ -193,7 +201,10 @@ export class Renderer {
     if (this.canvas.width !== cw || this.canvas.height !== ch) {
       this.canvas.width = cw;
       this.canvas.height = ch;
-      this.canvas.style.width = cw + 'px';
+    }
+    const targetCssWidth = (this._displayWidth || cw) + 'px';
+    if (this.canvas.style.width !== targetCssWidth) {
+      this.canvas.style.width = targetCssWidth;
     }
   }
 

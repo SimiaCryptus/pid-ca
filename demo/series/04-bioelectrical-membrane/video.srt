@@ -1,0 +1,24 @@
+1
+00:00:02,675 --> 00:00:13,075
+PID-CA also hosts a bioelectrical membrane domain modeling excitable media, complete with voltage thresholds, hysteresis gates, and refractory recovery.
+
+2
+00:00:13,540 --> 00:00:23,220
+In Membrane mode, cells cross threshold to fire bright white spikes, then fall into red refractory recovery wakes that shape ongoing spatial waves.
+
+3
+00:00:23,684 --> 00:00:31,924
+Switch on the voltage overlay and click the canvas to inject fresh depolarizing stimulus pulses that perturb the surrounding excitable sheet.
+
+4
+00:00:32,381 --> 00:00:41,581
+In Membrane — pacemaker train, a clamped center cell breaks symmetry and radiates periodic concentric target rings across the voltage field.
+
+5
+00:00:42,046 --> 00:00:54,686
+Finally, Membrane — PID homeostat replaces passive membrane leak with a per-cell PID controller, uniting excitable spiking with integral adaptation and vivid voltage clusters.
+
+6
+00:00:55,154 --> 00:01:03,714
+Switch between membrane-only and PID-homeostat modes to study excitable wave dynamics and adaptive voltage regulation side by side.
+

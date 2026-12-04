@@ -1,0 +1,26 @@
+WEBVTT
+
+1
+00:00:02.677 --> 00:00:12.917
+In Dither-CA mode, cell states are discrete palette colors. Each cell runs a PID controller to steer its neighborhood's mean color toward a continuous target picture.
+
+2
+00:00:13.378 --> 00:00:22.098
+Load Game Boy sunrise to watch a four-green handheld palette approximate a warm radial gradient through self-organizing geometric dither patterns.
+
+3
+00:00:22.560 --> 00:00:29.600
+Toggle Show target in the Dither panel to overlay the underlying color field and compare it against the emergent pixel texture.
+
+4
+00:00:30.253 --> 00:00:40.173
+Switch to PICO-8 rainbow with a radius-two neighborhood. Sixteen colors continuously weave across a horizontal gradient the palette cannot represent directly.
+
+5
+00:00:46.062 --> 00:00:55.982
+When you find a configuration you like, expand Embed widget or click Export JSON to copy a zero-build HTML snippet or shareable configuration.
+
+6
+00:01:19.420 --> 00:01:27.980
+That wraps up the PID-CA demo series — from feedback damping and morphogenesis to excitable membranes and self-organizing dithering.
+

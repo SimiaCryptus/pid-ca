@@ -10,31 +10,31 @@ This document specifies an actionable architecture for running `ca/pid-ca` headl
 
 A complete audit of `ca/pid-ca/js/` shows an unusually clean separation between simulation math and browser UI:
 
-| File | Browser Dependencies | Node.js Importable Today? | Notes |
-| :--- | :--- | :--- | :--- |
-| `js/config.js` | None | **Yes** | Pure ES6; uses standard `URLSearchParams` (global in Node >= 20). |
-| `js/grid.js` | None | **Yes** | Pure typed arrays + Mulberry32 PRNG (`createRng`) + Box-Muller (`makeGaussianSampler`). |
-| `js/controller.js` | None | **Yes** | Pure scalar PID math (`pidStep`, `clampIntegral`). |
-| `js/membrane.js` | None | **Yes** | Pure bioelectrical membrane transition (`membraneStep`). |
-| `js/stateExpression.js` | None | **Yes** | Pure discretization strategies (`expressState`, `expressBioelectrical`). |
-| `js/presets.js` | None | **Yes** | Pure configuration objects. |
-| `js/dither.js` | `document.createElement('canvas')` in `sampleImageToField()` (line 191), guarded by `typeof document === 'undefined'` | **Yes** (solid/gradient/k-means); image sampling returns `null` without canvas | All color math, gradient fields, and k-means palette extraction are pure JS. |
-| `js/simulation.js` | `performance.now()` (global in Node >= 16); `new Image()` guarded by `typeof Image !== 'function'` (line 401); `requestAnimationFrame` / `cancelAnimationFrame` only in `play()` / `pause()` / `_tick()` | **Yes** (except `targetMode === 'text'` and `play()`) | `new Simulation(config)`, `reset()`, and `step()` run natively in Node.js with zero polyfills. |
-| `js/raster.js` | `document.createElement('canvas')` in `probeContext()` (line 51) and `rasterizeTextBlock()` (line 105) | Partial (`forEachLineCell`, `splitLines` pure; text rasterization needs canvas) | Only called when `targetMode === 'text'` or `stampTargetText()`. |
-| `js/renderer.js` | `document.createElement('canvas')` in `Renderer` constructor (line 147) | Helpers pure (`themeFromConfig`, `hexToRgb`); `Renderer` needs Canvas 2D | Draws to `ImageData` and upscales via Canvas 2D. |
-| `js/ui.js`, `js/main.js`, `js/embed.js` | Full DOM, `window`, `location`, `Math.random()` (UI-only) | **No** (browser UI layer) | `main.js` exposes `window.PIDCA = { config, simulation, renderer, ui }`. |
+| File                                    | Browser Dependencies                                                                                                                                                                                     | Node.js Importable Today?                                                       | Notes                                                                                          |
+| :-------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------------------------------------------------------------------ | :--------------------------------------------------------------------------------------------- |
+| `js/config.js`                          | None                                                                                                                                                                                                     | **Yes**                                                                         | Pure ES6; uses standard `URLSearchParams` (global in Node >= 20).                              |
+| `js/grid.js`                            | None                                                                                                                                                                                                     | **Yes**                                                                         | Pure typed arrays + Mulberry32 PRNG (`createRng`) + Box-Muller (`makeGaussianSampler`).        |
+| `js/controller.js`                      | None                                                                                                                                                                                                     | **Yes**                                                                         | Pure scalar PID math (`pidStep`, `clampIntegral`).                                             |
+| `js/membrane.js`                        | None                                                                                                                                                                                                     | **Yes**                                                                         | Pure bioelectrical membrane transition (`membraneStep`).                                       |
+| `js/stateExpression.js`                 | None                                                                                                                                                                                                     | **Yes**                                                                         | Pure discretization strategies (`expressState`, `expressBioelectrical`).                       |
+| `js/presets.js`                         | None                                                                                                                                                                                                     | **Yes**                                                                         | Pure configuration objects.                                                                    |
+| `js/dither.js`                          | `document.createElement('canvas')` in `sampleImageToField()` (line 191), guarded by `typeof document === 'undefined'`                                                                                    | **Yes** (solid/gradient/k-means); image sampling returns `null` without canvas  | All color math, gradient fields, and k-means palette extraction are pure JS.                   |
+| `js/simulation.js`                      | `performance.now()` (global in Node >= 16); `new Image()` guarded by `typeof Image !== 'function'` (line 401); `requestAnimationFrame` / `cancelAnimationFrame` only in `play()` / `pause()` / `_tick()` | **Yes** (except `targetMode === 'text'` and `play()`)                           | `new Simulation(config)`, `reset()`, and `step()` run natively in Node.js with zero polyfills. |
+| `js/raster.js`                          | `document.createElement('canvas')` in `probeContext()` (line 51) and `rasterizeTextBlock()` (line 105)                                                                                                   | Partial (`forEachLineCell`, `splitLines` pure; text rasterization needs canvas) | Only called when `targetMode === 'text'` or `stampTargetText()`.                               |
+| `js/renderer.js`                        | `document.createElement('canvas')` in `Renderer` constructor (line 147)                                                                                                                                  | Helpers pure (`themeFromConfig`, `hexToRgb`); `Renderer` needs Canvas 2D        | Draws to `ImageData` and upscales via Canvas 2D.                                               |
+| `js/ui.js`, `js/main.js`, `js/embed.js` | Full DOM, `window`, `location`, `Math.random()` (UI-only)                                                                                                                                                | **No** (browser UI layer)                                                       | `main.js` exposes `window.PIDCA = { config, simulation, renderer, ui }`.                       |
 
 ### 1.2 Recommended Strategy: Hybrid (Pure Node.js Engine + Playwright Verifier/Renderer)
 
 - **Primary engine (Pure Node.js with `worker_threads`):** Directly imports `js/config.js`, `js/simulation.js`, and `js/presets.js` to run high-throughput single simulations and multi-seed parameter sweeps (thousands of runs per minute across CPU cores) with zero browser overhead. For `ditherSource: 'image'` or PNG frame export in Node, use the repo's already-installed `sharp` (`^0.35.4`) and `canvas` (`^3.2.3`) packages (see root `package.json`).
 - **Secondary verifier/renderer (Playwright headless Chromium):** Used for (a) automated bit-for-bit parity checks between Node.js and `index.html` via `window.PIDCA`, (b) pixel-exact rendering of `targetMode: 'text'` (which depends on browser font shaping), and (c) high-resolution PNG/WebM figure capture of the live canvas + overlays.
 
-| Criterion | Pure Node.js | Playwright Only | **Hybrid (Recommended)** |
-| :--- | :--- | :--- | :--- |
-| **Throughput (120×80, 1k steps)** | ~50–100 ms/run (multi-core) | ~1–3 s/run (browser + IPC) | **~50–100 ms/run** for sweeps |
-| **Refactoring Effort** | Minimal (2 small seams) | Zero | **Minimal** (2 small seams) |
-| **Text/Image/UI Parity** | Font mismatch risk for `text` mode | 100% exact | **100% verified** via Playwright |
-| **Figure/Video Capture** | Via `sharp` / `node-canvas` | Native canvas screenshots | **Both** (fast raw PNGs + exact UI captures) |
+| Criterion                         | Pure Node.js                       | Playwright Only            | **Hybrid (Recommended)**                     |
+| :-------------------------------- | :--------------------------------- | :------------------------- | :------------------------------------------- |
+| **Throughput (120×80, 1k steps)** | ~50–100 ms/run (multi-core)        | ~1–3 s/run (browser + IPC) | **~50–100 ms/run** for sweeps                |
+| **Refactoring Effort**            | Minimal (2 small seams)            | Zero                       | **Minimal** (2 small seams)                  |
+| **Text/Image/UI Parity**          | Font mismatch risk for `text` mode | 100% exact                 | **100% verified** via Playwright             |
+| **Figure/Video Capture**          | Via `sharp` / `node-canvas`        | Native canvas screenshots  | **Both** (fast raw PNGs + exact UI captures) |
 
 ---
 
@@ -70,58 +70,58 @@ The interactive web app (`index.html`, `js/main.js`, `js/ui.js`) stays 100% inta
 node ca/pid-ca/tools/cli.mjs <subcommand> [options]
 ```
 
-| Subcommand | Purpose | Engine |
-| :--- | :--- | :--- |
-| `run` | Execute a single `(config, seed)` trajectory for `--steps` ticks; emit time-series + summary metrics and optional final state dump. | Node.js |
-| `sweep` | Run a Cartesian grid, preset list, or Latin-hypercube batch defined in a JSON sweep manifest across multiple seeds using `worker_threads` (`--concurrency`). | Node.js |
-| `render` | Capture deterministic PNG snapshots (at specified steps) or frame sequences from a run; uses `sharp` in Node or `--browser` (Playwright) for exact canvas + overlay rendering. | Node.js / Playwright |
-| `verify` | Run determinism checks (same seed = identical hash), invariant checks (e.g., membrane $k_{\text{coup}} Z \le 1$, clamp bounds), and Node-vs-Playwright parity checks across all 4 modes. | Node.js + Playwright |
+| Subcommand | Purpose                                                                                                                                                                                  | Engine               |
+| :--------- | :--------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- | :------------------- |
+| `run`      | Execute a single `(config, seed)` trajectory for `--steps` ticks; emit time-series + summary metrics and optional final state dump.                                                      | Node.js              |
+| `sweep`    | Run a Cartesian grid, preset list, or Latin-hypercube batch defined in a JSON sweep manifest across multiple seeds using `worker_threads` (`--concurrency`).                             | Node.js              |
+| `render`   | Capture deterministic PNG snapshots (at specified steps) or frame sequences from a run; uses `sharp` in Node or `--browser` (Playwright) for exact canvas + overlay rendering.           | Node.js / Playwright |
+| `verify`   | Run determinism checks (same seed = identical hash), invariant checks (e.g., membrane $k_{\text{coup}} Z \le 1$, clamp bounds), and Node-vs-Playwright parity checks across all 4 modes. | Node.js + Playwright |
 
 ### 3.2 Flag Reference
 
 Flags map 1-to-1 to the parameters in `docs/algorithm-and-math.md` §2 (`js/config.js:SCHEMA`):
 
-| CLI Flag | Config Key (`js/config.js`) | Default | Description |
-| :--- | :--- | :--- | :--- |
-| `--preset <name>` | *(from `js/presets.js`)* | none | Base preset name (case-insensitive substring match) |
-| `--config <path>` | *(JSON override file)* | none | Path to JSON config patch (applied over preset) |
-| `--mode <enum>` | `mode` | `'pid'` | `pid` \| `membrane-only` \| `pid-homeostat` \| `dither` |
-| `--width <int>`, `--height <int>` | `gridWidth`, `gridHeight` | `120`, `80` | Lattice dimensions $W, H \in [8, 400]$ |
-| `--boundary <enum>` | `boundary` | `'toroidal'` | `toroidal` \| `fixed` \| `reflective` |
-| `--neighborhood <enum>` | `neighborhood` | `'moore'` | `moore` \| `vonNeumann` \| `custom` |
-| `--radius <int>` | `radius` | `1` | Neighborhood radius $r \in [1, 6]$ |
-| `--mask <bits>` | `neighborhoodMask` | `''` | Binary link string of length $(2r+1)^2$ |
-| `--neighbor-metric <enum>` | `neighborMetric` | `'count'` | `count` \| `sum` |
-| `--active-predicate <enum>` | `activePredicate` | `'gt0'` | `gt0` \| `nonzero` \| `ge2` \| `lt0` \| `eqMax` \| `eqMin` |
-| `--target-mode <enum>` | `targetMode` | `'constant'` | `constant` \| `gradientX` \| `radial` \| `oscillating` \| `painted` \| `text` |
-| `--target <float>` | `target` | `4` | Base target $T_0$ |
-| `--target-amplitude <float>` | `targetAmplitude` | `2` | Modulation amplitude $A_T$ |
-| `--target-period <int>` | `targetPeriod` | `160` | Oscillation period $P_T$ |
-| `--kp <float>`, `--ki <float>`, `--kd <float>` | `kp`, `ki`, `kd` | `1`, `0.02`, `0.4` | PID gains $K_p, K_i, K_d$ |
-| `--no-integral-clamp` | `integralClamp` | `true` | Disable anti-windup clamping |
-| `--integral-min <float>`, `--integral-max <float>` | `integralMin`, `integralMax` | `-8`, `8` | Integral bounds $I_{\min}, I_{\max}$ |
-| `--state-min <int>`, `--state-max <int>` | `stateMin`, `stateMax` | `0`, `1` | Signed state interval $[s_{\min}, s_{\max}]$ |
-| `--expression <enum>` | `expression` | `'threshold'` | `threshold` \| `quantize` \| `semantic` \| `probabilistic` \| `signed` \| `levels` |
-| `--theta <float>` | `theta` | `0` | Threshold / dead-zone $\theta$ |
-| `--band-a <float>`, `--band-b <float>` | `bandA`, `bandB` | `-0.5`, `0.5` | Ternary quantization edges $a < b$ |
-| `--sigmoid-scale <float>` | `sigmoidScale` | `1` | Probabilistic steepness $\beta$ |
-| `--level-gain <float>` | `levelGain` | `1` | Signed levels gain $\gamma$ |
-| `--init <enum>` | `initialCondition` / `membraneInit` / `ditherInit` | mode default | Initial condition selector |
-| `--density <float>` | `initialDensity` | `0.35` | Initial random density $\rho_0$ |
-| `--perturb-init <enum>`, `--perturb-sigma <float>` | `perturbInit`, `perturbSigma` | `'none'`, `0.1` | Initial controller-memory Gaussian noise |
-| `--k-leak`, `--k-coupling`, `--k-release` | `kLeak`, `kCoupling`, `kRelease` | `0.05`, `0.08`, `0.6` | Membrane rate constants |
-| `--min-open-ticks`, `--reset-period` | `minOpenTicks`, `resetPeriod` | `1`, `6` | Membrane timing parameters |
-| `--v-target`, `--noise-amplitude` | `vTarget`, `noiseAmplitude` | `-70`, `0` | Homeostat setpoint and voltage noise $\sigma_V$ |
-| `--dither-palette`, `--dither-hysteresis`, `--dither-temp`, `--dither-rate` | `ditherPalette`, `ditherHysteresis`, `ditherTemperature`, `ditherUpdateRate` | see §2.5 | Dither-CA parameters |
-| `--seed <int>` | `seed` | `1234` | Mulberry32 PRNG seed |
-| `--steps <int>` | *(CLI)* | `500` | Number of synchronous steps to execute |
-| `--sample-every <int>` | *(CLI)* | `1` | Emit a time-series row every $k$ steps |
-| `--out <dir>` | *(CLI)* | `./results/<run-id>` | Output directory |
-| `--format <enum>` | *(CLI)* | `'jsonl'` | `jsonl` \| `csv` \| `json` |
-| `--concurrency <int>` | *(CLI)* | `os.cpus().length` | Worker thread count for `sweep` |
-| `--headless` / `--browser` | *(CLI)* | `true` / `false` | Use headless Chromium via Playwright (`render` / `verify`) |
-| `--timeout <ms>` | *(CLI)* | `30000` | Per-run timeout for Playwright commands |
-| `--quiet` | *(CLI)* | `false` | Suppress progress logs on stderr |
+| CLI Flag                                                                    | Config Key (`js/config.js`)                                                  | Default               | Description                                                                        |
+| :-------------------------------------------------------------------------- | :--------------------------------------------------------------------------- | :-------------------- | :--------------------------------------------------------------------------------- |
+| `--preset <name>`                                                           | _(from `js/presets.js`)_                                                     | none                  | Base preset name (case-insensitive substring match)                                |
+| `--config <path>`                                                           | _(JSON override file)_                                                       | none                  | Path to JSON config patch (applied over preset)                                    |
+| `--mode <enum>`                                                             | `mode`                                                                       | `'pid'`               | `pid` \| `membrane-only` \| `pid-homeostat` \| `dither`                            |
+| `--width <int>`, `--height <int>`                                           | `gridWidth`, `gridHeight`                                                    | `120`, `80`           | Lattice dimensions $W, H \in [8, 400]$                                             |
+| `--boundary <enum>`                                                         | `boundary`                                                                   | `'toroidal'`          | `toroidal` \| `fixed` \| `reflective`                                              |
+| `--neighborhood <enum>`                                                     | `neighborhood`                                                               | `'moore'`             | `moore` \| `vonNeumann` \| `custom`                                                |
+| `--radius <int>`                                                            | `radius`                                                                     | `1`                   | Neighborhood radius $r \in [1, 6]$                                                 |
+| `--mask <bits>`                                                             | `neighborhoodMask`                                                           | `''`                  | Binary link string of length $(2r+1)^2$                                            |
+| `--neighbor-metric <enum>`                                                  | `neighborMetric`                                                             | `'count'`             | `count` \| `sum`                                                                   |
+| `--active-predicate <enum>`                                                 | `activePredicate`                                                            | `'gt0'`               | `gt0` \| `nonzero` \| `ge2` \| `lt0` \| `eqMax` \| `eqMin`                         |
+| `--target-mode <enum>`                                                      | `targetMode`                                                                 | `'constant'`          | `constant` \| `gradientX` \| `radial` \| `oscillating` \| `painted` \| `text`      |
+| `--target <float>`                                                          | `target`                                                                     | `4`                   | Base target $T_0$                                                                  |
+| `--target-amplitude <float>`                                                | `targetAmplitude`                                                            | `2`                   | Modulation amplitude $A_T$                                                         |
+| `--target-period <int>`                                                     | `targetPeriod`                                                               | `160`                 | Oscillation period $P_T$                                                           |
+| `--kp <float>`, `--ki <float>`, `--kd <float>`                              | `kp`, `ki`, `kd`                                                             | `1`, `0.02`, `0.4`    | PID gains $K_p, K_i, K_d$                                                          |
+| `--no-integral-clamp`                                                       | `integralClamp`                                                              | `true`                | Disable anti-windup clamping                                                       |
+| `--integral-min <float>`, `--integral-max <float>`                          | `integralMin`, `integralMax`                                                 | `-8`, `8`             | Integral bounds $I_{\min}, I_{\max}$                                               |
+| `--state-min <int>`, `--state-max <int>`                                    | `stateMin`, `stateMax`                                                       | `0`, `1`              | Signed state interval $[s_{\min}, s_{\max}]$                                       |
+| `--expression <enum>`                                                       | `expression`                                                                 | `'threshold'`         | `threshold` \| `quantize` \| `semantic` \| `probabilistic` \| `signed` \| `levels` |
+| `--theta <float>`                                                           | `theta`                                                                      | `0`                   | Threshold / dead-zone $\theta$                                                     |
+| `--band-a <float>`, `--band-b <float>`                                      | `bandA`, `bandB`                                                             | `-0.5`, `0.5`         | Ternary quantization edges $a < b$                                                 |
+| `--sigmoid-scale <float>`                                                   | `sigmoidScale`                                                               | `1`                   | Probabilistic steepness $\beta$                                                    |
+| `--level-gain <float>`                                                      | `levelGain`                                                                  | `1`                   | Signed levels gain $\gamma$                                                        |
+| `--init <enum>`                                                             | `initialCondition` / `membraneInit` / `ditherInit`                           | mode default          | Initial condition selector                                                         |
+| `--density <float>`                                                         | `initialDensity`                                                             | `0.35`                | Initial random density $\rho_0$                                                    |
+| `--perturb-init <enum>`, `--perturb-sigma <float>`                          | `perturbInit`, `perturbSigma`                                                | `'none'`, `0.1`       | Initial controller-memory Gaussian noise                                           |
+| `--k-leak`, `--k-coupling`, `--k-release`                                   | `kLeak`, `kCoupling`, `kRelease`                                             | `0.05`, `0.08`, `0.6` | Membrane rate constants                                                            |
+| `--min-open-ticks`, `--reset-period`                                        | `minOpenTicks`, `resetPeriod`                                                | `1`, `6`              | Membrane timing parameters                                                         |
+| `--v-target`, `--noise-amplitude`                                           | `vTarget`, `noiseAmplitude`                                                  | `-70`, `0`            | Homeostat setpoint and voltage noise $\sigma_V$                                    |
+| `--dither-palette`, `--dither-hysteresis`, `--dither-temp`, `--dither-rate` | `ditherPalette`, `ditherHysteresis`, `ditherTemperature`, `ditherUpdateRate` | see §2.5              | Dither-CA parameters                                                               |
+| `--seed <int>`                                                              | `seed`                                                                       | `1234`                | Mulberry32 PRNG seed                                                               |
+| `--steps <int>`                                                             | _(CLI)_                                                                      | `500`                 | Number of synchronous steps to execute                                             |
+| `--sample-every <int>`                                                      | _(CLI)_                                                                      | `1`                   | Emit a time-series row every $k$ steps                                             |
+| `--out <dir>`                                                               | _(CLI)_                                                                      | `./results/<run-id>`  | Output directory                                                                   |
+| `--format <enum>`                                                           | _(CLI)_                                                                      | `'jsonl'`             | `jsonl` \| `csv` \| `json`                                                         |
+| `--concurrency <int>`                                                       | _(CLI)_                                                                      | `os.cpus().length`    | Worker thread count for `sweep`                                                    |
+| `--headless` / `--browser`                                                  | _(CLI)_                                                                      | `true` / `false`      | Use headless Chromium via Playwright (`render` / `verify`)                         |
+| `--timeout <ms>`                                                            | _(CLI)_                                                                      | `30000`               | Per-run timeout for Playwright commands                                            |
+| `--quiet`                                                                   | _(CLI)_                                                                      | `false`               | Suppress progress logs on stderr                                                   |
 
 ### 3.3 Sweep Manifest Schema (`sweep.json`)
 
@@ -153,12 +153,12 @@ Flags map 1-to-1 to the parameters in `docs/algorithm-and-math.md` §2 (`js/conf
 
 ### 3.4 Standard Exit Codes
 
-| Code | Meaning |
-| :--- | :--- |
-| `0` | Success (all runs / verifications passed) |
-| `1` | Runtime or I/O error |
-| `2` | Invalid CLI arguments or config validation failure (strict mode) |
-| `3` | Verification / parity / invariant assertion failure (`verify` subcommand) |
+| Code | Meaning                                                                   |
+| :--- | :------------------------------------------------------------------------ |
+| `0`  | Success (all runs / verifications passed)                                 |
+| `1`  | Runtime or I/O error                                                      |
+| `2`  | Invalid CLI arguments or config validation failure (strict mode)          |
+| `3`  | Verification / parity / invariant assertion failure (`verify` subcommand) |
 
 ---
 
@@ -202,21 +202,21 @@ ca/pid-ca/results/                 # Git-ignored (add `ca/pid-ca/results/` to .g
 
 ### 5.2 Time-Series Row Schema (`timeseries.jsonl` / `.csv`)
 
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `runIndex` | int | Run identifier within a sweep (`0` for single `run`) |
-| `seed` | int | PRNG seed |
-| `step` | int | Timestep $t$ |
-| `activeFraction` | float | $\rho_t = \frac{1}{N}\sum \mathbf{1}_A(s_t)$ (or firing fraction in membrane mode) |
-| `meanAbsError` | float | Mean absolute error reported by `_measure()` |
-| `energy` | float | Pre-commit quadratic error $\sum e_{t-1}^2$ from `_measure()` |
-| `postCommitEnergy` | float | Synchronized quadratic error $\sum (T_t(c) - N_t(c))^2$ computed on $s_t$ |
-| `meanIntegral` | float | Spatial mean $\frac{1}{N}\sum I_t(c)$ |
-| `integralSaturationFrac` | float | Fraction of cells with $I_t(c) \in \{I_{\min}, I_{\max}\}$ |
-| `hammingActivity` | float | Fraction of cells whose expressed state changed: $\frac{1}{N}\sum \mathbf{1}[s_t(c) \neq s_{t-1}(c)]$ |
-| `shannonEntropy` | float | Single-cell state distribution entropy $H(s_t)$ (bits) |
-| `firingFraction`, `refractoryFraction`, `meanV` | float | Membrane-mode observables (`null` in `pid` / `dither`) |
-| `globalDelta`, `psnr`, `ssim` | float | Dither-mode color accuracy metrics (`null` in `pid` / `membrane`) |
+| Field                                           | Type  | Description                                                                                           |
+| :---------------------------------------------- | :---- | :---------------------------------------------------------------------------------------------------- |
+| `runIndex`                                      | int   | Run identifier within a sweep (`0` for single `run`)                                                  |
+| `seed`                                          | int   | PRNG seed                                                                                             |
+| `step`                                          | int   | Timestep $t$                                                                                          |
+| `activeFraction`                                | float | $\rho_t = \frac{1}{N}\sum \mathbf{1}_A(s_t)$ (or firing fraction in membrane mode)                    |
+| `meanAbsError`                                  | float | Mean absolute error reported by `_measure()`                                                          |
+| `energy`                                        | float | Pre-commit quadratic error $\sum e_{t-1}^2$ from `_measure()`                                         |
+| `postCommitEnergy`                              | float | Synchronized quadratic error $\sum (T_t(c) - N_t(c))^2$ computed on $s_t$                             |
+| `meanIntegral`                                  | float | Spatial mean $\frac{1}{N}\sum I_t(c)$                                                                 |
+| `integralSaturationFrac`                        | float | Fraction of cells with $I_t(c) \in \{I_{\min}, I_{\max}\}$                                            |
+| `hammingActivity`                               | float | Fraction of cells whose expressed state changed: $\frac{1}{N}\sum \mathbf{1}[s_t(c) \neq s_{t-1}(c)]$ |
+| `shannonEntropy`                                | float | Single-cell state distribution entropy $H(s_t)$ (bits)                                                |
+| `firingFraction`, `refractoryFraction`, `meanV` | float | Membrane-mode observables (`null` in `pid` / `dither`)                                                |
+| `globalDelta`, `psnr`, `ssim`                   | float | Dither-mode color accuracy metrics (`null` in `pid` / `membrane`)                                     |
 
 ### 5.3 Summary Row Schema (`summary.jsonl` / `.csv`)
 

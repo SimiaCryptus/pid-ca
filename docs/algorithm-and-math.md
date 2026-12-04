@@ -46,77 +46,77 @@ All parameters are declared in `SCHEMA` (`js/config.js:115-1237`) and validated 
 
 ### 2.1 Grid, Topology & Domain Parameters
 
-| Symbol | Code Identifier | Source Location | Domain / Type | Default | UI Bounds | Interpretation |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| $\text{mode}$ | `mode` | `js/config.js:117` | Enum (`pid`, `membrane-only`, `pid-homeostat`, `dither`) | `'pid'` | 4 options | Active dynamical mechanism (structural) |
-| $W, H$ | `gridWidth`, `gridHeight` | `js/config.js:134,144` | $\mathbb{Z}^+$ | `120`, `80` | `[8, 400]` | Lattice dimensions ($N = W \cdot H$ cells; structural) |
-| $\partial \Lambda$ | `boundary` | `js/config.js:154` | Enum (`toroidal`, `fixed`, `reflective`) | `'toroidal'` | 3 options | Spatial boundary condition |
-| $\mathcal{N}$ | `neighborhood` | `js/config.js:166` | Enum (`moore`, `vonNeumann`, `custom`) | `'moore'` | 3 options | Neighborhood geometry |
-| $r$ | `radius` | `js/config.js:178` | $\mathbb{Z}^+$ | `1` | `[1, 6]` | Neighborhood radius ($L_\infty$ for Moore, $L_1$ for von Neumann) |
-| $M$ | `neighborhoodMask` | `js/config.js:187` | Binary string of length $(2r+1)^2$ | `''` (all 1s except center) | Interactive bit grid | Custom binary link table (`js/grid.js:91`) |
-| $\mu$ | `neighborMetric` | `js/config.js:195` | Enum (`count`, `sum`) | `'count'` | 2 options | Neighbor aggregation mode (`pid` mode only) |
-| $\mathbf{1}_A$ | `activePredicate` | `js/config.js:208` | Enum (`gt0`, `nonzero`, `ge2`, `lt0`, `eqMax`, `eqMin`) | `'gt0'` | 6 options | Predicate defining an active neighbor when $\mu = \text{count}$ |
-| $Z$ | `this.maxNeighbors` | `js/simulation.js:145` | $\mathbb{Z}_{\ge 0}$ | $8$ | Derived | Neighborhood coordination number $\lvert \mathcal{N}(c) \rvert$ |
+| Symbol             | Code Identifier           | Source Location        | Domain / Type                                            | Default                     | UI Bounds            | Interpretation                                                    |
+| :----------------- | :------------------------ | :--------------------- | :------------------------------------------------------- | :-------------------------- | :------------------- | :---------------------------------------------------------------- |
+| $\text{mode}$      | `mode`                    | `js/config.js:117`     | Enum (`pid`, `membrane-only`, `pid-homeostat`, `dither`) | `'pid'`                     | 4 options            | Active dynamical mechanism (structural)                           |
+| $W, H$             | `gridWidth`, `gridHeight` | `js/config.js:134,144` | $\mathbb{Z}^+$                                           | `120`, `80`                 | `[8, 400]`           | Lattice dimensions ($N = W \cdot H$ cells; structural)            |
+| $\partial \Lambda$ | `boundary`                | `js/config.js:154`     | Enum (`toroidal`, `fixed`, `reflective`)                 | `'toroidal'`                | 3 options            | Spatial boundary condition                                        |
+| $\mathcal{N}$      | `neighborhood`            | `js/config.js:166`     | Enum (`moore`, `vonNeumann`, `custom`)                   | `'moore'`                   | 3 options            | Neighborhood geometry                                             |
+| $r$                | `radius`                  | `js/config.js:178`     | $\mathbb{Z}^+$                                           | `1`                         | `[1, 6]`             | Neighborhood radius ($L_\infty$ for Moore, $L_1$ for von Neumann) |
+| $M$                | `neighborhoodMask`        | `js/config.js:187`     | Binary string of length $(2r+1)^2$                       | `''` (all 1s except center) | Interactive bit grid | Custom binary link table (`js/grid.js:91`)                        |
+| $\mu$              | `neighborMetric`          | `js/config.js:195`     | Enum (`count`, `sum`)                                    | `'count'`                   | 2 options            | Neighbor aggregation mode (`pid` mode only)                       |
+| $\mathbf{1}_A$     | `activePredicate`         | `js/config.js:208`     | Enum (`gt0`, `nonzero`, `ge2`, `lt0`, `eqMax`, `eqMin`)  | `'gt0'`                     | 6 options            | Predicate defining an active neighbor when $\mu = \text{count}$   |
+| $Z$                | `this.maxNeighbors`       | `js/simulation.js:145` | $\mathbb{Z}_{\ge 0}$                                     | $8$                         | Derived              | Neighborhood coordination number $\lvert \mathcal{N}(c) \rvert$   |
 
 ### 2.2 Target Field Parameters (`mode: 'pid'`)
 
-| Symbol | Code Identifier | Source Location | Domain / Type | Default | UI Bounds | Interpretation |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| — | `targetMode` | `js/config.js:227` | Enum (`constant`, `gradientX`, `radial`, `oscillating`, `painted`, `text`) | `'constant'` | 6 options | Target field generator $T(c, t)$ |
-| $T_0$ | `target` | `js/config.js:243` | $\mathbb{R}$ | `4` | `[0, 24]` | Base scalar target (and background value for painted/text fields) |
-| $A_T$ | `targetAmplitude` | `js/config.js:253` | $\mathbb{R}$ | `2` | `[-8, 8]` | Spatial/temporal modulation amplitude |
-| $P_T$ | `targetPeriod` | `js/config.js:266` | $\mathbb{Z}^+$ | `160` | `[2, 2000]` | Temporal oscillation period (steps) |
-| $T_{\text{ink}}$ | `textFieldValue` | `js/config.js:297` | $\mathbb{R}$ | `6` | `[-24, 24]` | Target value written inside rasterized text glyphs |
-| — | `textFieldFit` | `js/config.js:286` | $\mathbb{R}^+$ (%) | `80` | `[5, 100]` | Max fraction of grid width/height occupied by auto-fitted text |
+| Symbol           | Code Identifier   | Source Location    | Domain / Type                                                              | Default      | UI Bounds   | Interpretation                                                    |
+| :--------------- | :---------------- | :----------------- | :------------------------------------------------------------------------- | :----------- | :---------- | :---------------------------------------------------------------- |
+| —                | `targetMode`      | `js/config.js:227` | Enum (`constant`, `gradientX`, `radial`, `oscillating`, `painted`, `text`) | `'constant'` | 6 options   | Target field generator $T(c, t)$                                  |
+| $T_0$            | `target`          | `js/config.js:243` | $\mathbb{R}$                                                               | `4`          | `[0, 24]`   | Base scalar target (and background value for painted/text fields) |
+| $A_T$            | `targetAmplitude` | `js/config.js:253` | $\mathbb{R}$                                                               | `2`          | `[-8, 8]`   | Spatial/temporal modulation amplitude                             |
+| $P_T$            | `targetPeriod`    | `js/config.js:266` | $\mathbb{Z}^+$                                                             | `160`        | `[2, 2000]` | Temporal oscillation period (steps)                               |
+| $T_{\text{ink}}$ | `textFieldValue`  | `js/config.js:297` | $\mathbb{R}$                                                               | `6`          | `[-24, 24]` | Target value written inside rasterized text glyphs                |
+| —                | `textFieldFit`    | `js/config.js:286` | $\mathbb{R}^+$ (%)                                                         | `80`         | `[5, 100]`  | Max fraction of grid width/height occupied by auto-fitted text    |
 
 ### 2.3 PID Controller & State Expression Parameters
 
-| Symbol | Code Identifier | Source Location | Domain / Type | Default | UI Bounds | Interpretation |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| $K_p$ | `kp` | `js/config.js:373` | $\mathbb{R}$ | `1` | `[-4, 4]` | Proportional gain |
-| $K_i$ | `ki` | `js/config.js:382` | $\mathbb{R}$ | `0.02` | `[-1, 1]` | Integral gain |
-| $K_d$ | `kd` | `js/config.js:391` | $\mathbb{R}$ | `0.4` | `[-4, 4]` | Derivative gain |
-| — | `integralClamp` | `js/config.js:400` | Boolean | `true` | `true`/`false` | Enable anti-windup clamping on $I_t$ |
-| $I_{\min}, I_{\max}$ | `integralMin`, `integralMax` | `js/config.js:406,416` | $\mathbb{R}$, $I_{\min} < I_{\max}$ | `-8`, `8` | `[-50, 0]`, `[0, 50]` | Lower and upper integral accumulator bounds |
-| $s_{\min}, s_{\max}$ | `stateMin`, `stateMax` | `js/config.js:428,438` | $\mathbb{Z}$, $s_{\min} \le 0 < s_{\max}$ | `0`, `1` | `[-16, 0]`, `[1, 16]` | Expressed integer state interval $[s_{\min}, s_{\max}]$ |
-| $f$ | `expression` | `js/config.js:447` | Enum (`threshold`, `quantize`, `semantic`, `probabilistic`, `signed`, `levels`) | `'threshold'` | 6 options | Discretization strategy $u_t \mapsto s_{t+1}$ |
-| $\theta$ | `theta` | `js/config.js:462` | $\mathbb{R}$ | `0` | `[-10, 10]` | Threshold / dead-zone / offset parameter |
-| $a, b$ | `bandA`, `bandB` | `js/config.js:472,482` | $\mathbb{R}$, $a < b$ | `-0.5`, `0.5` | `[-10, 10]` | Ternary quantization band edges |
-| $\beta$ | `sigmoidScale` | `js/config.js:493` | $\mathbb{R}^+$ | `1` | `[0.1, 10]` | Logistic steepness for probabilistic expression |
-| $\gamma$ | `levelGain` | `js/config.js:503` | $\mathbb{R}^+$ | `1` | `[0.05, 8]` | Linear quantization gain for `levels` expression |
-| $\rho_0$ | `initialDensity` | `js/config.js:531` | $[0, 1]$ | `0.35` | `[0, 1]` | Initial non-zero cell probability (`random` / `center`) |
-| $\text{seed}$ | `seed` | `js/config.js:542` | $\mathbb{Z}_{\ge 0}$ | `1234` | `[0, 999999]` | Deterministic Mulberry32 PRNG seed |
-| $\sigma_{\text{init}}$ | `perturbSigma` | `js/config.js:562` | $\mathbb{R}_{\ge 0}$ | `0.1` | `[0, 5]` | Std. dev. of initial controller-memory Gaussian noise when `perturbInit === 'normal'` |
+| Symbol                 | Code Identifier              | Source Location        | Domain / Type                                                                   | Default       | UI Bounds             | Interpretation                                                                        |
+| :--------------------- | :--------------------------- | :--------------------- | :------------------------------------------------------------------------------ | :------------ | :-------------------- | :------------------------------------------------------------------------------------ |
+| $K_p$                  | `kp`                         | `js/config.js:373`     | $\mathbb{R}$                                                                    | `1`           | `[-4, 4]`             | Proportional gain                                                                     |
+| $K_i$                  | `ki`                         | `js/config.js:382`     | $\mathbb{R}$                                                                    | `0.02`        | `[-1, 1]`             | Integral gain                                                                         |
+| $K_d$                  | `kd`                         | `js/config.js:391`     | $\mathbb{R}$                                                                    | `0.4`         | `[-4, 4]`             | Derivative gain                                                                       |
+| —                      | `integralClamp`              | `js/config.js:400`     | Boolean                                                                         | `true`        | `true`/`false`        | Enable anti-windup clamping on $I_t$                                                  |
+| $I_{\min}, I_{\max}$   | `integralMin`, `integralMax` | `js/config.js:406,416` | $\mathbb{R}$, $I_{\min} < I_{\max}$                                             | `-8`, `8`     | `[-50, 0]`, `[0, 50]` | Lower and upper integral accumulator bounds                                           |
+| $s_{\min}, s_{\max}$   | `stateMin`, `stateMax`       | `js/config.js:428,438` | $\mathbb{Z}$, $s_{\min} \le 0 < s_{\max}$                                       | `0`, `1`      | `[-16, 0]`, `[1, 16]` | Expressed integer state interval $[s_{\min}, s_{\max}]$                               |
+| $f$                    | `expression`                 | `js/config.js:447`     | Enum (`threshold`, `quantize`, `semantic`, `probabilistic`, `signed`, `levels`) | `'threshold'` | 6 options             | Discretization strategy $u_t \mapsto s_{t+1}$                                         |
+| $\theta$               | `theta`                      | `js/config.js:462`     | $\mathbb{R}$                                                                    | `0`           | `[-10, 10]`           | Threshold / dead-zone / offset parameter                                              |
+| $a, b$                 | `bandA`, `bandB`             | `js/config.js:472,482` | $\mathbb{R}$, $a < b$                                                           | `-0.5`, `0.5` | `[-10, 10]`           | Ternary quantization band edges                                                       |
+| $\beta$                | `sigmoidScale`               | `js/config.js:493`     | $\mathbb{R}^+$                                                                  | `1`           | `[0.1, 10]`           | Logistic steepness for probabilistic expression                                       |
+| $\gamma$               | `levelGain`                  | `js/config.js:503`     | $\mathbb{R}^+$                                                                  | `1`           | `[0.05, 8]`           | Linear quantization gain for `levels` expression                                      |
+| $\rho_0$               | `initialDensity`             | `js/config.js:531`     | $[0, 1]$                                                                        | `0.35`        | `[0, 1]`              | Initial non-zero cell probability (`random` / `center`)                               |
+| $\text{seed}$          | `seed`                       | `js/config.js:542`     | $\mathbb{Z}_{\ge 0}$                                                            | `1234`        | `[0, 999999]`         | Deterministic Mulberry32 PRNG seed                                                    |
+| $\sigma_{\text{init}}$ | `perturbSigma`               | `js/config.js:562`     | $\mathbb{R}_{\ge 0}$                                                            | `0.1`         | `[0, 5]`              | Std. dev. of initial controller-memory Gaussian noise when `perturbInit === 'normal'` |
 
 ### 2.4 Bioelectrical Membrane Parameters (`mode: 'membrane-only' | 'pid-homeostat'`)
 
-| Symbol | Code Identifier | Source Location | Domain / Type | Default | UI Bounds | Interpretation |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| $V_{\text{rest}}$ | `vRest` | `js/config.js:587` | $\mathbb{R}$ (mV-like) | `-70` | `[-100, 20]` | Resting potential / leak target |
-| $V_{\text{th}}$ | `vThreshold` | `js/config.js:597` | $\mathbb{R}$ | `-55` | `[-100, 40]` | Gate trigger threshold |
-| $V_{\text{close}}$ | `vClose` | `js/config.js:607` | $\mathbb{R}$ | `-60` | `[-120, 40]` | Hysteresis close threshold |
-| $V_{\text{rel}}$ | `vRelease` | `js/config.js:618` | $\mathbb{R}$ | `-90` | `[-150, 40]` | Open-gate reversal/release target |
-| $V_{\min}, V_{\max}$ | `vMin`, `vMax` | `js/config.js:628,638` | $\mathbb{R}$ | `-100`, `40` | `[-200, 0]`, `[-40, 120]` | Hard clamp bounds on $V_t(c)$ |
-| $k_{\text{leak}}$ | `kLeak` | `js/config.js:648` | $[0, 1]$ | `0.05` | `[0, 1]` | Per-tick relaxation rate toward $V_{\text{rest}}$ |
-| $k_{\text{coup}}$ | `kCoupling` | `js/config.js:659` | $[0, 1/Z]$ | `0.08` | `[0, 1]` | Per-neighbor gap-junction diffusion coefficient |
-| $k_{\text{rel}}$ | `kRelease` | `js/config.js:670` | $[0, 1]$ | `0.6` | `[0, 1]` | Per-tick release rate toward $V_{\text{rel}}$ while `OPEN` |
-| — | `polarity` | `js/config.js:681` | Enum (`depolarizing`, `hyperpolarizing`) | `'depolarizing'` | 2 options | Comparator sign convention |
-| — | `closeMode` | `js/config.js:693` | Enum (`hysteresis`, `timed`) | `'hysteresis'` | 2 options | Gate closing criterion |
-| $\tau_{\text{open}}$ | `minOpenTicks` | `js/config.js:702` | $\mathbb{Z}_{\ge 0}$ | `1` | `[0, 60]` | Minimum open duration (ticks) |
-| $\tau_{\text{ref}}$ | `resetPeriod` | `js/config.js:712` | $\mathbb{Z}_{\ge 0}$ | `6` | `[0, 200]` | Refractory duration (ticks); `0` disables refractoriness |
-| $V_{\text{target}}$ | `vTarget` | `js/config.js:723` | $\mathbb{R}$ | `-70` | `[-120, 40]` | PID homeostat setpoint (`pid-homeostat` mode) |
-| $\sigma_V$ | `noiseAmplitude` | `js/config.js:734` | $\mathbb{R}_{\ge 0}$ | `0` | `[0, 5]` | Per-tick Gaussian noise amplitude added to $\Delta V$ |
+| Symbol               | Code Identifier  | Source Location        | Domain / Type                            | Default          | UI Bounds                 | Interpretation                                             |
+| :------------------- | :--------------- | :--------------------- | :--------------------------------------- | :--------------- | :------------------------ | :--------------------------------------------------------- |
+| $V_{\text{rest}}$    | `vRest`          | `js/config.js:587`     | $\mathbb{R}$ (mV-like)                   | `-70`            | `[-100, 20]`              | Resting potential / leak target                            |
+| $V_{\text{th}}$      | `vThreshold`     | `js/config.js:597`     | $\mathbb{R}$                             | `-55`            | `[-100, 40]`              | Gate trigger threshold                                     |
+| $V_{\text{close}}$   | `vClose`         | `js/config.js:607`     | $\mathbb{R}$                             | `-60`            | `[-120, 40]`              | Hysteresis close threshold                                 |
+| $V_{\text{rel}}$     | `vRelease`       | `js/config.js:618`     | $\mathbb{R}$                             | `-90`            | `[-150, 40]`              | Open-gate reversal/release target                          |
+| $V_{\min}, V_{\max}$ | `vMin`, `vMax`   | `js/config.js:628,638` | $\mathbb{R}$                             | `-100`, `40`     | `[-200, 0]`, `[-40, 120]` | Hard clamp bounds on $V_t(c)$                              |
+| $k_{\text{leak}}$    | `kLeak`          | `js/config.js:648`     | $[0, 1]$                                 | `0.05`           | `[0, 1]`                  | Per-tick relaxation rate toward $V_{\text{rest}}$          |
+| $k_{\text{coup}}$    | `kCoupling`      | `js/config.js:659`     | $[0, 1/Z]$                               | `0.08`           | `[0, 1]`                  | Per-neighbor gap-junction diffusion coefficient            |
+| $k_{\text{rel}}$     | `kRelease`       | `js/config.js:670`     | $[0, 1]$                                 | `0.6`            | `[0, 1]`                  | Per-tick release rate toward $V_{\text{rel}}$ while `OPEN` |
+| —                    | `polarity`       | `js/config.js:681`     | Enum (`depolarizing`, `hyperpolarizing`) | `'depolarizing'` | 2 options                 | Comparator sign convention                                 |
+| —                    | `closeMode`      | `js/config.js:693`     | Enum (`hysteresis`, `timed`)             | `'hysteresis'`   | 2 options                 | Gate closing criterion                                     |
+| $\tau_{\text{open}}$ | `minOpenTicks`   | `js/config.js:702`     | $\mathbb{Z}_{\ge 0}$                     | `1`              | `[0, 60]`                 | Minimum open duration (ticks)                              |
+| $\tau_{\text{ref}}$  | `resetPeriod`    | `js/config.js:712`     | $\mathbb{Z}_{\ge 0}$                     | `6`              | `[0, 200]`                | Refractory duration (ticks); `0` disables refractoriness   |
+| $V_{\text{target}}$  | `vTarget`        | `js/config.js:723`     | $\mathbb{R}$                             | `-70`            | `[-120, 40]`              | PID homeostat setpoint (`pid-homeostat` mode)              |
+| $\sigma_V$           | `noiseAmplitude` | `js/config.js:734`     | $\mathbb{R}_{\ge 0}$                     | `0`              | `[0, 5]`                  | Per-tick Gaussian noise amplitude added to $\Delta V$      |
 
 ### 2.5 Dither-CA Parameters (`mode: 'dither'`)
 
-| Symbol | Code Identifier | Source Location | Domain / Type | Default | UI Bounds | Interpretation |
-| :--- | :--- | :--- | :--- | :--- | :--- | :--- |
-| $\mathcal{P}$ | `ditherPalette` | `js/config.js:830` | List of $K \in [2, 32]$ hex colors | `#000000,#ffffff` | 2–32 swatches | Expressible palette colors $\mathbf{p}_k \in [0, 1]^3$ |
-| $\mathbf{w}$ | `ditherMetric` | `js/config.js:840` | Enum (`rgb`, `perceptual`) | `'rgb'` | 2 options | Distance weights: $(1,1,1)$ vs. $(0.897, 1.761, 0.342)$ (`js/dither.js:118`) |
-| — | `ditherIncludeSelf` | `js/config.js:848` | Boolean | `true` | `true`/`false` | Include cell $c$'s own color in its neighborhood mean |
-| $h$ | `ditherHysteresis` | `js/config.js:855` | $[0, 0.5]$ | `0.03` | `[0, 0.5]` | Distance bonus subtracted for staying in current state $s_t(c)$ |
-| $\tau$ | `ditherTemperature` | `js/config.js:865` | $[0, 0.5]$ | `0` | `[0, 0.5]` | Softmin sampling temperature (`0` = deterministic argmin) |
-| $p_{\text{upd}}$ | `ditherUpdateRate` | `js/config.js:875` | $[0.01, 1]$ | `1` | `[0.01, 1]` | Per-cell state-update probability per tick |
+| Symbol           | Code Identifier     | Source Location    | Domain / Type                      | Default           | UI Bounds      | Interpretation                                                               |
+| :--------------- | :------------------ | :----------------- | :--------------------------------- | :---------------- | :------------- | :--------------------------------------------------------------------------- |
+| $\mathcal{P}$    | `ditherPalette`     | `js/config.js:830` | List of $K \in [2, 32]$ hex colors | `#000000,#ffffff` | 2–32 swatches  | Expressible palette colors $\mathbf{p}_k \in [0, 1]^3$                       |
+| $\mathbf{w}$     | `ditherMetric`      | `js/config.js:840` | Enum (`rgb`, `perceptual`)         | `'rgb'`           | 2 options      | Distance weights: $(1,1,1)$ vs. $(0.897, 1.761, 0.342)$ (`js/dither.js:118`) |
+| —                | `ditherIncludeSelf` | `js/config.js:848` | Boolean                            | `true`            | `true`/`false` | Include cell $c$'s own color in its neighborhood mean                        |
+| $h$              | `ditherHysteresis`  | `js/config.js:855` | $[0, 0.5]$                         | `0.03`            | `[0, 0.5]`     | Distance bonus subtracted for staying in current state $s_t(c)$              |
+| $\tau$           | `ditherTemperature` | `js/config.js:865` | $[0, 0.5]$                         | `0`               | `[0, 0.5]`     | Softmin sampling temperature (`0` = deterministic argmin)                    |
+| $p_{\text{upd}}$ | `ditherUpdateRate`  | `js/config.js:875` | $[0.01, 1]$                        | `1`               | `[0.01, 1]`    | Per-cell state-update probability per tick                                   |
 
 ---
 
@@ -351,15 +351,15 @@ In `Simulation._tick()` (`js/simulation.js:994-1011`), continuous playback accum
 
 Let $N = W \cdot H$ be the cell count, $Z = |\Delta|$ be the neighborhood size ($Z \le (2r+1)^2 - 1 \le 168$ for $r \le 6$), and $K = |\mathcal{P}| \le 32$ be the Dither-CA palette size.
 
-| Operation | Time Complexity | Space Complexity | Source |
-| :--- | :--- | :--- | :--- |
-| `step()` (`pid`, `membrane-*`) | $\mathcal{O}(N \cdot Z)$ | $\mathcal{O}(N)$ | `js/simulation.js:594,781` |
-| `step()` (`dither`) | $\mathcal{O}(N \cdot (Z + K))$ | $\mathcal{O}(N)$ | `js/simulation.js:657` |
-| `Grid.commit()` | $\mathcal{O}(1)$ (pointer swaps) | $\mathcal{O}(1)$ | `js/grid.js:389` |
-| `_measure()` | $\mathcal{O}(N)$ | $\mathcal{O}(1)$ | `js/simulation.js:840` |
-| `Grid.resize(W, H)` | $\mathcal{O}(N)$ | $54N$ bytes base ($+84N$ bytes in `dither`) | `js/grid.js:298-357` |
-| `quantizePalette()` (k-means) | $\mathcal{O}(\min(N, 4096) \cdot K \cdot 16)$ | $\mathcal{O}(\min(N, 4096))$ | `js/dither.js:236` |
-| `Renderer.draw()` | $\mathcal{O}(N)$ (`ImageData` + upscale) | $\mathcal{O}(N)$ | `js/renderer.js` |
+| Operation                      | Time Complexity                               | Space Complexity                            | Source                     |
+| :----------------------------- | :-------------------------------------------- | :------------------------------------------ | :------------------------- |
+| `step()` (`pid`, `membrane-*`) | $\mathcal{O}(N \cdot Z)$                      | $\mathcal{O}(N)$                            | `js/simulation.js:594,781` |
+| `step()` (`dither`)            | $\mathcal{O}(N \cdot (Z + K))$                | $\mathcal{O}(N)$                            | `js/simulation.js:657`     |
+| `Grid.commit()`                | $\mathcal{O}(1)$ (pointer swaps)              | $\mathcal{O}(1)$                            | `js/grid.js:389`           |
+| `_measure()`                   | $\mathcal{O}(N)$                              | $\mathcal{O}(1)$                            | `js/simulation.js:840`     |
+| `Grid.resize(W, H)`            | $\mathcal{O}(N)$                              | $54N$ bytes base ($+84N$ bytes in `dither`) | `js/grid.js:298-357`       |
+| `quantizePalette()` (k-means)  | $\mathcal{O}(\min(N, 4096) \cdot K \cdot 16)$ | $\mathcal{O}(\min(N, 4096))$                | `js/dither.js:236`         |
+| `Renderer.draw()`              | $\mathcal{O}(N)$ (`ImageData` + upscale)      | $\mathcal{O}(N)$                            | `js/renderer.js`           |
 
 At the default $120 \times 80$ grid ($N = 9{,}600$, Moore $r=1$, $Z=8$), each step evaluates $\approx 7.68 \times 10^4$ neighbor lookups and uses $\approx 0.52\text{ MB}$ of typed-array memory (or $\approx 1.32\text{ MB}$ in `dither` mode), with zero per-cell heap allocations in hot loops (`_out`, `_mIn`, `_mOut`, `_colorAcc`, `_want`, `_distScratch` are pre-allocated on `Simulation`).
 
@@ -373,7 +373,7 @@ At the default $120 \times 80$ grid ($N = 9{,}600$, Moore $r=1$, $Z=8$), each st
 ### 5.3 Precision & Determinism
 
 - **Floating-point precision:** All per-cell continuous buffers (`prevError`, `integral`, `u`, `error`, `V`, `targetField`, `targetRGB`, `prevErrorRGB`, `integralRGB`, `uRGB`, `errorRGB`) are stored as IEEE-754 **32-bit `Float32Array`**, while intermediate arithmetic inside `pidStep`, `membraneStep`, and `_stepDither` executes in JavaScript's 64-bit `number` (IEEE-754 `float64`) and rounds to `float32` upon storing into typed arrays. Any external re-implementation seeking bit-for-bit parity must replicate `Math.fround()` truncation at buffer write-back.
-- **PRNG & Determinism:** All simulation randomness uses a deterministic 32-bit **Mulberry32** generator (`createRng(seed)`, `js/grid.js:13-22`) and a polar **Box-Muller** Gaussian sampler (`makeGaussianSampler(rng)`, `js/grid.js:28-48`). `Math.random()` is never called inside the simulation engine (it appears only in `js/ui.js` for UI-only actions). Because cells are iterated in deterministic row-major order `(y, x)` and buffers swap atomically, all four modes — including `probabilistic`, `ditherTemperature > 0`, `ditherUpdateRate < 1`, and `noiseAmplitude > 0` — are **bit-identical** for a fixed `(config, seed)` on the same JS engine, *except* when `targetMode === 'text'` (whose rasterization depends on host OS/browser font rendering) or `ditherSource === 'image'` with asynchronous image loading.
+- **PRNG & Determinism:** All simulation randomness uses a deterministic 32-bit **Mulberry32** generator (`createRng(seed)`, `js/grid.js:13-22`) and a polar **Box-Muller** Gaussian sampler (`makeGaussianSampler(rng)`, `js/grid.js:28-48`). `Math.random()` is never called inside the simulation engine (it appears only in `js/ui.js` for UI-only actions). Because cells are iterated in deterministic row-major order `(y, x)` and buffers swap atomically, all four modes — including `probabilistic`, `ditherTemperature > 0`, `ditherUpdateRate < 1`, and `noiseAmplitude > 0` — are **bit-identical** for a fixed `(config, seed)` on the same JS engine, _except_ when `targetMode === 'text'` (whose rasterization depends on host OS/browser font rendering) or `ditherSource === 'image'` with asynchronous image loading.
 
 ---
 

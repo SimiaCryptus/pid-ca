@@ -1,0 +1,24 @@
+1
+00:00:02,651 --> 00:00:10,571
+Because every cell tracks a local target T of c, you can sculpt living patterns by shaping the setpoint field across space.
+
+2
+00:00:11,036 --> 00:00:20,716
+In Programmable morphogenesis, a radial target field demands a dense core and a sparse rim, guiding growth outward into rich layered structures.
+
+3
+00:00:21,177 --> 00:00:31,577
+Target mode can even rasterize multi-line text directly into the setpoint field. Random noise quickly self-organizes to spell out PID CA.
+
+4
+00:00:32,040 --> 00:00:38,760
+Update the text box in the Target section and the automaton immediately reshapes its density to match the new glyphs.
+
+5
+00:00:39,225 --> 00:00:49,065
+Finally, load Self-healing texture and shift-drag across the canvas to erase a scar. Local PID feedback rapidly regrows the damaged region.
+
+6
+00:00:49,530 --> 00:00:56,650
+Spatial targets and interactive painting turn a simple local controller into a programmable, self-repairing medium.
+
