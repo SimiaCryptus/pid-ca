@@ -1,0 +1,73 @@
+{
+  "projectName": "PID-Regulated Cellular Automaton",
+  "tagline": "Every cell runs a local PID controller — spanning rippling clusters, programmable morphogenesis, excitable membranes, and self-organizing dithering.",
+  "repoUrl": "math.cognotik.com/experiments/pid-ca/",
+  "outputPath": "../demo.mp4",
+  "width": 1920,
+  "height": 1080,
+  "fps": 30,
+  "theme": {
+    "canvas": "#0b0f14",
+    "surface": "#121821",
+    "brand": "#4ec9b0",
+    "accent": "#f0a24a",
+    "text": "#d8e2ef",
+    "textMuted": "#8b9ab0"
+  },
+  "intro": {
+    "durationSec": 3.2,
+    "eyebrow": "Cognotik Math",
+    "title": "PID-Regulated Cellular Automaton",
+    "subtitle": "Per-cell PID feedback for morphogenesis, excitable membranes, and dithering.",
+    "badges": ["PID Feedback", "Morphogenesis", "Excitable Media", "Dither-CA"]
+  },
+  "outro": {
+    "durationSec": 3.8,
+    "heading": "Explore PID-CA",
+    "subtitle": "Interactive control-theoretic cellular automaton — zero installs in your browser.",
+    "url": "math.cognotik.com/experiments/pid-ca/",
+    "cta": "Launch Lab"
+  },
+  "defaults": {
+    "trimMode": "gameplay",
+    "maxDurationSec": 15,
+    "playbackRate": 1.0,
+    "hasAudio": true,
+    "showChapterBanner": true,
+    "chapterBannerDurationSec": 3.0,
+    "showCallouts": true,
+    "maxCalloutsPerClip": 2
+  },
+  "clips": [
+    {
+      "slug": "01-pid-damping-regimes",
+      "label": "Under-Damped Ripples & Gain Tuning",
+      "startSec": 27.05,
+      "endSec": 38.10
+    },
+    {
+      "slug": "02-morphogenesis-and-targets",
+      "label": "Programmable Text Morphogenesis",
+      "startSec": 21.35,
+      "endSec": 31.75
+    },
+    {
+      "slug": "03-custom-topologies-and-signed-states",
+      "label": "Semantic Regulatory Modes",
+      "startSec": 12.50,
+      "endSec": 25.05
+    },
+    {
+      "slug": "04-bioelectrical-membrane",
+      "label": "Bioelectrical Pacemaker Waves",
+      "startSec": 31.85,
+      "endSec": 41.40
+    },
+    {
+      "slug": "05-dither-ca-and-sharing",
+      "label": "Self-Organizing PICO-8 Dither-CA",
+      "startSec": 30.20,
+      "endSec": 40.65
+    }
+  ]
+}

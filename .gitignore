@@ -1,6 +1,8 @@
 e2e/node_modules/
 e2e/.tts-cache/
 e2e/test-results/
+demo/main-video/assets/clips/
+demo/main-video/.hyperframes/
 results/
 *.mp*
 

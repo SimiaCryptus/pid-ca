@@ -1,0 +1,51 @@
+<template>
+  <style>
+    #root {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      font-family: Inter, sans-serif;
+    }
+    .banner-pill {
+      position: absolute;
+      left: 112px;
+      bottom: 112px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: color-mix(in oklch, var(--bgSurface, #121821) 90%, transparent);
+      border-left: 5px solid var(--brandColor, #4ec9b0);
+      color: var(--textColor, #d8e2ef);
+    }
+    .banner-eyebrow {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--brandColor, #4ec9b0);
+      margin-bottom: 6px;
+    }
+    .banner-title {
+      font-size: 36px;
+      font-weight: 800;
+      margin: 0;
+    }
+  </style>
+  <div id="root" data-composition-id="banner-4" data-width="1920" data-height="1080">
+    <div class="banner-pill">
+      <div class="banner-eyebrow">04 · PID-Regulated Cellular Automaton</div>
+      <div class="banner-title">Bioelectrical Pacemaker Waves</div>
+    </div>
+  </div>
+  <script>
+    const hostRoot = document.currentScript.parentElement.querySelector('#root');
+    const pill = hostRoot.querySelector('.banner-pill');
+    const tl = gsap.timeline({ paused: true });
+    tl.fromTo(
+      pill,
+      { opacity: 0, x: -36 },
+      { opacity: 1, x: 0, duration: 0.32, ease: 'power3.out' },
+      0.05
+    ).to(pill, { opacity: 0, x: -24, duration: 0.28, ease: 'power2.in' }, 2.55);
+    window.__timelines["banner-4"] = tl;
+  </script>
+</template>

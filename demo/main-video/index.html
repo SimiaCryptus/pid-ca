@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en" data-composition-variables='[{"id":"bgCanvas","type":"color","label":"Canvas","default":"#0b0f14"},{"id":"bgSurface","type":"color","label":"Surface","default":"#121821"},{"id":"brandColor","type":"color","label":"Brand","default":"#4ec9b0"},{"id":"accentColor","type":"color","label":"Accent","default":"#f0a24a"},{"id":"textColor","type":"color","label":"Text","default":"#d8e2ef"},{"id":"textMuted","type":"color","label":"Muted","default":"#8b9ab0"}]'>
+<head>
+  <meta charset="utf-8" />
+  <title>PID-Regulated Cellular Automaton — Main Demo Video</title>
+  <script src="assets/gsap.min.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body { margin: 0; padding: 0; background: var(--bgCanvas, #0b0f14); overflow: hidden; }
+    #root { position: relative; width: 1920px; height: 1080px; overflow: hidden; }
+    .backdrop { position: absolute; inset: 0; background: var(--bgCanvas, #0b0f14); z-index: 0; }
+  </style>
+</head>
+<body>
+  <div id="root" data-composition-id="main" data-start="0" data-duration="61" data-width="1920" data-height="1080">
+    <div class="backdrop"></div>
+    <div id="intro" class="clip" data-composition-id="intro" data-composition-src="compositions/intro.html" data-variable-values="{&quot;durationSec&quot;:3.2,&quot;eyebrow&quot;:&quot;Cognotik Math&quot;,&quot;title&quot;:&quot;PID-Regulated Cellular Automaton&quot;,&quot;subtitle&quot;:&quot;Per-cell PID feedback for morphogenesis, excitable membranes, and dithering.&quot;,&quot;badges&quot;:[&quot;PID Feedback&quot;,&quot;Morphogenesis&quot;,&quot;Excitable Media&quot;,&quot;Dither-CA&quot;]}" data-start="0" data-duration="3.2" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:20;"></div>
+      <video id="clip-1" class="clip" src="assets/clips/01-pid-damping-regimes.mp4" data-start="3.2" data-duration="11.05" data-media-start="27.05" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:10;"></video>
+      <video id="clip-2" class="clip" src="assets/clips/02-morphogenesis-and-targets.mp4" data-start="14.25" data-duration="10.4" data-media-start="21.35" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:11;"></video>
+      <video id="clip-3" class="clip" src="assets/clips/03-custom-topologies-and-signed-states.mp4" data-start="24.65" data-duration="12.55" data-media-start="12.5" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:12;"></video>
+      <video id="clip-4" class="clip" src="assets/clips/04-bioelectrical-membrane.mp4" data-start="37.2" data-duration="9.55" data-media-start="31.85" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:13;"></video>
+      <video id="clip-5" class="clip" src="assets/clips/05-dither-ca-and-sharing.mp4" data-start="46.75" data-duration="10.45" data-media-start="30.2" data-playback-rate="1" data-track-index="1" playsinline data-has-audio="true" style="position:absolute;left:0;top:0;width:1920px;height:1080px;object-fit:contain;z-index:14;"></video>
+      <div id="banner-1" class="clip" data-composition-id="banner-1" data-composition-src="compositions/generated/banner-1.html" data-variable-values="{&quot;eyebrow&quot;:&quot;01 · PID-Regulated Cellular Automaton&quot;,&quot;title&quot;:&quot;Under-Damped Ripples &amp; Gain Tuning&quot;}" data-start="3.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:30;"></div>
+      <div id="banner-2" class="clip" data-composition-id="banner-2" data-composition-src="compositions/generated/banner-2.html" data-variable-values="{&quot;eyebrow&quot;:&quot;02 · PID-Regulated Cellular Automaton&quot;,&quot;title&quot;:&quot;Programmable Text Morphogenesis&quot;}" data-start="14.4" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:31;"></div>
+      <div id="banner-3" class="clip" data-composition-id="banner-3" data-composition-src="compositions/generated/banner-3.html" data-variable-values="{&quot;eyebrow&quot;:&quot;03 · PID-Regulated Cellular Automaton&quot;,&quot;title&quot;:&quot;Semantic Regulatory Modes&quot;}" data-start="24.8" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:32;"></div>
+      <div id="banner-4" class="clip" data-composition-id="banner-4" data-composition-src="compositions/generated/banner-4.html" data-variable-values="{&quot;eyebrow&quot;:&quot;04 · PID-Regulated Cellular Automaton&quot;,&quot;title&quot;:&quot;Bioelectrical Pacemaker Waves&quot;}" data-start="37.35" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:33;"></div>
+      <div id="banner-5" class="clip" data-composition-id="banner-5" data-composition-src="compositions/generated/banner-5.html" data-variable-values="{&quot;eyebrow&quot;:&quot;05 · PID-Regulated Cellular Automaton&quot;,&quot;title&quot;:&quot;Self-Organizing PICO-8 Dither-CA&quot;}" data-start="46.9" data-duration="3" data-track-index="2" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:34;"></div>
+    <div id="outro" class="clip" data-composition-id="outro" data-composition-src="compositions/outro.html" data-variable-values="{&quot;durationSec&quot;:3.8,&quot;heading&quot;:&quot;Explore PID-CA&quot;,&quot;subtitle&quot;:&quot;Interactive control-theoretic cellular automaton — zero installs in your browser.&quot;,&quot;url&quot;:&quot;math.cognotik.com/experiments/pid-ca/&quot;,&quot;cta&quot;:&quot;Launch Lab&quot;}" data-start="57.2" data-duration="3.8" data-track-index="1" data-track-kind="graphics" data-width="1920" data-height="1080" style="position:absolute;inset:0;z-index:80;"></div>
+  </div>
+  <script>
+    window.__timelines = window.__timelines || {};
+    window.__timelines["main"] = gsap.timeline({ paused: true });
+  </script>
+</body>
+</html>
