@@ -132,7 +132,7 @@ In both S6a (spiral sweep from `noisy-rest`) and S6b (`seeded-spike` wave speed 
 
 ## 7. Evolutionary Snapshots, Filmstrips & Animated GIFs
 
-Evolutionary multi-step PNG series, horizontal filmstrips (`filmstrip.png`), and looping animated GIFs (`evolution.gif`, 12 FPS) were captured via `node ca/pid-ca/tools/experiments/capture-evolution.mjs` (4.5 s total) into `ca/pid-ca/results/agenda/evolution/`:
+Evolutionary multi-step PNG series, horizontal filmstrips (`filmstrip.webp`), and looping animated GIFs (`evolution.gif`, 12 FPS) were captured via `node ca/pid-ca/tools/experiments/capture-evolution.mjs` (4.5 s total) into `ca/pid-ca/results/agenda/evolution/`:
 
 | Capture ID                | Regime / Description                                  | Snapshot Steps                | Filmstrip  | Animated GIF                |
 | :------------------------ | :---------------------------------------------------- | :---------------------------- | :--------- | :-------------------------- |

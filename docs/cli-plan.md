@@ -197,7 +197,7 @@ ca/pid-ca/results/                 # Git-ignored (add `ca/pid-ca/results/` to .g
     config.json                    # Resolved full config (or sweep manifest)
     summary.jsonl                  # One JSON row per (parameter point, seed)
     timeseries.jsonl               # Sampled per-step rows (or per-run gzipped files)
-    frames/                        # Optional PNG snapshots (step-0000.png, ...)
+    frames/                        # Optional PNG snapshots (step-0000.webp, ...)
 ```
 
 ### 5.2 Time-Series Row Schema (`timeseries.jsonl` / `.csv`)

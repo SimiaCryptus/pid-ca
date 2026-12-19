@@ -160,15 +160,15 @@ Table 1 summarizes median steady-state Hamming activity $A_\infty$ and post-comm
 
 **H1 is refuted for $K_d > 0$ and confirmed along the PI axis ($K_d = 0$).** Exactly confirming Proposition 1, **98/100** grid points fall in the oscillatory phase: every single cell with $K_d \ge 0.25$ locks into global period-2 blinking ($A_\infty = 1.000$, $\varepsilon_\infty = 16.00$), and even $K_d = 0.1$ drives $A_\infty \ge 0.954$ ($\varepsilon_\infty \ge 15.31$). By contrast, disabling the derivative term ($K_d = 0$) reveals the genuine three-phase progression controlled by $K_p$: a **frozen** glassy texture at $K_p = 0.10$ ($A_\infty = 0.0019$, $\varepsilon_\infty = 3.15$), a **complex** spatiotemporal regime at $K_p = 0.25$ ($A_\infty = 0.147$, $\varepsilon_\infty = 4.67$), and a high-activity **oscillatory** phase for $K_p \ge 0.50$ ($A_\infty = 0.559 \to 0.921$). Figures 1–3 show the evolutionary filmstrips across these three PI regimes.
 
-![Figure 1: PI Frozen Regime (Kp=0.1, Ki=0.02, Kd=0)](../results/agenda/evolution/pid-frozen-pi/filmstrip.png)
+![Figure 1: PI Frozen Regime (Kp=0.1, Ki=0.02, Kd=0)](../results/agenda/evolution/pid-frozen-pi/filmstrip.webp)
 
 _Figure 1: Evolutionary filmstrip (`steps 0, 5, 15, 30, 60, 120`) for the PI frozen/stable regime ($K_p = 0.1, K_i = 0.02, K_d = 0$, $A_\infty = 0.0019$, $\varepsilon_\infty = 3.15$). Animated 61-frame GIF in [results/agenda/report.html](../results/agenda/report.html)._
 
-![Figure 2: PI Complex Regime (Kp=0.25, Ki=0.02, Kd=0)](../results/agenda/evolution/pid-complex-pi/filmstrip.png)
+![Figure 2: PI Complex Regime (Kp=0.25, Ki=0.02, Kd=0)](../results/agenda/evolution/pid-complex-pi/filmstrip.webp)
 
 _Figure 2: Evolutionary filmstrip (`steps 0, 5, 15, 30, 60, 120`) for the PI complex regime ($K_p = 0.25, K_i = 0.02, K_d = 0$, $A_\infty = 0.147$, $\varepsilon_\infty = 4.67$), exhibiting persistent localized structures and meandering boundaries._
 
-![Figure 3: PI Oscillatory Regime (Kp=1.0, Ki=0.02, Kd=0)](../results/agenda/evolution/pid-oscillatory-pi/filmstrip.png)
+![Figure 3: PI Oscillatory Regime (Kp=1.0, Ki=0.02, Kd=0)](../results/agenda/evolution/pid-oscillatory-pi/filmstrip.webp)
 
 _Figure 3: Evolutionary filmstrip (`steps 0, 5, 15, 30, 60, 120`) for the PI oscillatory regime ($K_p = 1.0, K_i = 0.02, K_d = 0$, $A_\infty = 0.798$, $\varepsilon_\infty = 12.38$)._
 
@@ -239,7 +239,7 @@ At $t = 200$, all cells inside a centered disk of radius $R \in \{5, 10, 20\}$ a
 
 **H3 is confirmed for `PI` (and refuted for positive-$K_d$ `PID-clamped`).** On `constant` targets, `P-only` recovery drops from $95\%$ ($R=5$) to $70\%$ ($R=20$), whereas `PI` achieves $100\%$ recovery across all radii with lower post-recovery MAE (`3.10–3.18` vs. `4.00`). On `radial` morphogenesis, `PI` achieves a **$5.2\times$** error reduction at $R = 5$ (`1.18` vs. `6.15`), **$3.8\times$** at $R = 10$ (`1.53` vs. `5.82`), and **$2.8\times$** at $R = 20$ (`1.81` vs. `5.15`). Figure 4 visualizes a live circular lesion ($R = 14$ at $t = 60$) healing cleanly back into the concentric radial density pattern.
 
-![Figure 4: PI Radial Morphogenesis and Circular Lesion Self-Healing](../results/agenda/evolution/pid-radial-self-healing/filmstrip.png)
+![Figure 4: PI Radial Morphogenesis and Circular Lesion Self-Healing](../results/agenda/evolution/pid-radial-self-healing/filmstrip.webp)
 
 _Figure 4: Evolutionary filmstrip (`steps 0, 30, 59, 60, 75, 100, 140`) showing PI morphogenesis on a `radial` target field, circular zeroing lesion ($R = 14$) applied at $t = 60$, and autonomous structural regeneration by $t = 140$._
 
@@ -279,11 +279,11 @@ Sweeping `ditherUpdateRate` ($p_{\text{upd}}$), `ditherHysteresis` ($h$), and `d
 
 **H4 is confirmed for asynchronous updates and non-uniform color palettes (and partial on grayscale PSNR).** On grayscale (`bw-2`, `gray-4`), sequential Floyd–Steinberg retains a clear PSNR advantage (`23.3–32.9 dB`), while `dither-ca` cuts directional axis/diagonal anisotropy below `1.0` (`0.57–0.65` vs. Floyd–Steinberg's `1.39–1.54`, which reflects scanline worm artifacts). On the non-uniform 4-ink **Risograph** color palette, however, `dither-ca` outperforms Floyd–Steinberg on SSIM (`0.702` vs. `0.619` diagonal) and global color accuracy (`globalDelta = 0.1926` vs. `0.1937`) while remaining within `1.0–1.5 dB` PSNR. Figures 5 and 6 show evolutionary convergence for the Game Boy and Risograph presets.
 
-![Figure 5: Dither-CA Game Boy Sunrise (updateRate=0.7)](../results/agenda/evolution/dither-gameboy/filmstrip.png)
+![Figure 5: Dither-CA Game Boy Sunrise (updateRate=0.7)](../results/agenda/evolution/dither-gameboy/filmstrip.webp)
 
 _Figure 5: Evolutionary filmstrip (`steps 0, 5, 15, 30, 60, 120`) for `Dither-CA — Game Boy sunrise` (`ditherUpdateRate = 0.7`), showing rapid convergence from random initialization to an isotropic 4-tone dithered sky._
 
-![Figure 6: Dither-CA Risograph 4-Ink Gradient (updateRate=0.7)](../results/agenda/evolution/dither-risograph/filmstrip.png)
+![Figure 6: Dither-CA Risograph 4-Ink Gradient (updateRate=0.7)](../results/agenda/evolution/dither-risograph/filmstrip.webp)
 
 _Figure 6: Evolutionary filmstrip (`steps 0, 5, 15, 30, 60, 120`) for `Dither-CA — Risograph 4-ink gradient` (`ditherUpdateRate = 0.7`), achieving higher SSIM than Floyd–Steinberg without raster-scan worm artifacts._
 
@@ -313,7 +313,7 @@ Applying a linear current ramp over $1$ to $48$ ticks to a single cell and bisec
 
 In both S6a (540 spiral-wave runs initialized from `noisy-rest` across $K_i \in \{0, 0.002, 0.008\} \times K_d \in \{0, 0.05, 0.15\}$) and S6b (`seeded-spike` wave speed across $k_{\text{coup}} \in \{0.06, 0.08, 0.09, 0.10, 0.11\}$), spontaneous activity extinguished (`firingMeanMed = 0`, `waveSpeed = 0`). As proved in Proposition 2, `js/membrane.js:86` drives `OPEN` gates directly downward toward $V_{\text{rel}} = -90 < V_{\text{rest}} = -70$ without an initial depolarizing sodium-like upstroke; firing cells therefore act as voltage sinks rather than sources, so waves can only be sustained by continuous external clamping (as in the pacemaker train of Figure 7).
 
-![Figure 7: Membrane Pacemaker Train (Voltage Overlay)](../results/agenda/evolution/membrane-pacemaker/filmstrip.png)
+![Figure 7: Membrane Pacemaker Train (Voltage Overlay)](../results/agenda/evolution/membrane-pacemaker/filmstrip.webp)
 
 _Figure 7: Evolutionary filmstrip (`steps 0, 10, 25, 50, 75, 100`) of the `membrane-pacemaker` voltage overlay, illustrating radial electrotonic diffusion around a clamped central pacemaker cell._
 
