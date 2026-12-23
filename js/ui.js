@@ -58,6 +58,8 @@ export class UI {
     this._statusFields = {};
     this._statusMode = null;
     this._applying = false;
+    this._expConfig = null;
+    this._presetIds = null;
 
     this._buildToolbar();
     this._buildStatus();
@@ -81,11 +83,25 @@ export class UI {
 
     this._autoFitCanvas = true;
     this.fitCanvasToSpace();
+    if (typeof ResizeObserver !== 'undefined') {
+      const stage = this.canvas.closest('.exp-stage') || this.canvas.parentElement;
+      if (stage) {
+        this._resizeObserver = new ResizeObserver(() => {
+          if (this._autoFitCanvas) this.fitCanvasToSpace();
+        });
+        this._resizeObserver.observe(stage);
+      }
+    }
     if (typeof window !== 'undefined') {
       window.addEventListener('resize', () => {
         if (this._autoFitCanvas) this.fitCanvasToSpace();
       });
     }
+  }
+
+  setExperimentConfig(expConfig, presetIds = null) {
+    this._expConfig = expConfig;
+    this._presetIds = presetIds;
   }
 
   /**
@@ -94,27 +110,51 @@ export class UI {
    * the grid's aspect ratio intact.
    */
   fitCanvasToSpace() {
+    const stage = this.canvas.closest('.exp-stage');
     const wrap = this.canvas.parentElement;
     if (!wrap || typeof window === 'undefined') return;
-    const wrapStyle = window.getComputedStyle(wrap);
-    const padX =
-      (parseFloat(wrapStyle.paddingLeft) || 0) +
-      (parseFloat(wrapStyle.paddingRight) || 0) +
-      (parseFloat(wrapStyle.borderLeftWidth) || 0) +
-      (parseFloat(wrapStyle.borderRightWidth) || 0);
-    const padY =
-      (parseFloat(wrapStyle.paddingTop) || 0) +
-      (parseFloat(wrapStyle.paddingBottom) || 0) +
-      (parseFloat(wrapStyle.borderTopWidth) || 0) +
-      (parseFloat(wrapStyle.borderBottomWidth) || 0);
 
-    const wrapRect = wrap.getBoundingClientRect();
-    const availW = Math.max(240, wrap.clientWidth - padX);
-    const statusH = this.statusRoot ? this.statusRoot.getBoundingClientRect().height : 28;
-    const legendH = this.legendRoot ? this.legendRoot.getBoundingClientRect().height : 24;
-    const bottomReserve = Math.max(72, statusH + legendH + 36);
-    const topOffset = Math.max(0, wrapRect.top);
-    const availH = Math.max(240, window.innerHeight - topOffset - padY - bottomReserve);
+    let availW;
+    let availH;
+    if (stage) {
+      const stageStyle = window.getComputedStyle(stage);
+      const sPadX =
+        (parseFloat(stageStyle.paddingLeft) || 0) + (parseFloat(stageStyle.paddingRight) || 0);
+      const sPadY =
+        (parseFloat(stageStyle.paddingTop) || 0) + (parseFloat(stageStyle.paddingBottom) || 0);
+      const wrapStyle = window.getComputedStyle(wrap);
+      const wPadX =
+        (parseFloat(wrapStyle.paddingLeft) || 0) +
+        (parseFloat(wrapStyle.paddingRight) || 0) +
+        (parseFloat(wrapStyle.borderLeftWidth) || 0) +
+        (parseFloat(wrapStyle.borderRightWidth) || 0);
+      const wPadY =
+        (parseFloat(wrapStyle.paddingTop) || 0) +
+        (parseFloat(wrapStyle.paddingBottom) || 0) +
+        (parseFloat(wrapStyle.borderTopWidth) || 0) +
+        (parseFloat(wrapStyle.borderBottomWidth) || 0);
+      availW = Math.max(160, stage.clientWidth - sPadX - wPadX);
+      availH = Math.max(160, stage.clientHeight - sPadY - wPadY);
+    } else {
+      const wrapStyle = window.getComputedStyle(wrap);
+      const padX =
+        (parseFloat(wrapStyle.paddingLeft) || 0) +
+        (parseFloat(wrapStyle.paddingRight) || 0) +
+        (parseFloat(wrapStyle.borderLeftWidth) || 0) +
+        (parseFloat(wrapStyle.borderRightWidth) || 0);
+      const padY =
+        (parseFloat(wrapStyle.paddingTop) || 0) +
+        (parseFloat(wrapStyle.paddingBottom) || 0) +
+        (parseFloat(wrapStyle.borderTopWidth) || 0) +
+        (parseFloat(wrapStyle.borderBottomWidth) || 0);
+      const wrapRect = wrap.getBoundingClientRect();
+      availW = Math.max(240, wrap.clientWidth - padX);
+      const statusH = this.statusRoot ? this.statusRoot.getBoundingClientRect().height : 28;
+      const legendH = this.legendRoot ? this.legendRoot.getBoundingClientRect().height : 24;
+      const bottomReserve = Math.max(72, statusH + legendH + 36);
+      const topOffset = Math.max(0, wrapRect.top);
+      availH = Math.max(240, window.innerHeight - topOffset - padY - bottomReserve);
+    }
 
     const gw = Math.max(1, this.config.get('gridWidth') | 0);
     const gh = Math.max(1, this.config.get('gridHeight') | 0);
@@ -130,42 +170,75 @@ export class UI {
   }
 
   // -------------------------------------------------------------- toolbar
+  _hudButton(icon, label, cls, ariaLabel) {
+    const btn = el('button', cls);
+    btn.type = 'button';
+    btn.setAttribute('aria-label', ariaLabel || label);
+    btn.append(document.createTextNode(icon + ' '));
+    btn.appendChild(el('span', 'exp-hide-mobile', label));
+    return btn;
+  }
+
   _buildToolbar() {
     this.toolbar.textContent = '';
 
-    this.playButton = el('button', 'primary', 'Play');
+    this.playButton = this._hudButton(
+      '▶',
+      'Play',
+      'exp-hud-btn exp-btn-primary',
+      'Play or pause simulation'
+    );
     this.playButton.addEventListener('click', () => this.sim.toggle());
 
-    const stepBtn = el('button', null, 'Step');
+    const stepBtn = this._hudButton('⏭', 'Step', 'exp-hud-btn', 'Step forward one tick');
     stepBtn.addEventListener('click', () => {
       this.sim.pause();
       this.sim.step();
     });
 
-    const resetBtn = el('button', null, 'Reset');
+    const resetBtn = this._hudButton('↺', 'Reset', 'exp-hud-btn', 'Reset simulation');
     resetBtn.addEventListener('click', () => this.sim.reset());
 
-    const clearBtn = el('button', null, 'Clear');
+    const clearBtn = this._hudButton(
+      '✕',
+      'Clear',
+      'exp-hud-btn exp-hide-mobile',
+      'Clear grid'
+    );
     clearBtn.addEventListener('click', () => this.sim.clear());
 
-    const reseedBtn = el('button', null, 'Reseed');
+    const reseedBtn = this._hudButton(
+      '🎲',
+      'Reseed',
+      'exp-hud-btn exp-hide-mobile',
+      'Randomize seed and reset'
+    );
     reseedBtn.addEventListener('click', () => {
       this.config.set('seed', Math.floor(Math.random() * 1000000));
       this.sim.reset();
     });
 
-    const fullscreenBtn = el('button', null, 'Fullscreen');
+    const fullscreenBtn = this._hudButton(
+      '⛶',
+      'Fullscreen',
+      'exp-hud-btn exp-hide-mobile',
+      'Toggle fullscreen'
+    );
     fullscreenBtn.addEventListener('click', () => this._toggleFullscreen());
     document.addEventListener('fullscreenchange', () => {
       const active = Boolean(document.fullscreenElement);
-      fullscreenBtn.textContent = active ? 'Exit fullscreen' : 'Fullscreen';
+      const label = fullscreenBtn.querySelector('.exp-hide-mobile');
+      if (label) label.textContent = active ? 'Exit' : 'Fullscreen';
     });
     this.fullscreenButton = fullscreenBtn;
 
     this.toolbar.append(this.playButton, stepBtn, resetBtn, clearBtn, reseedBtn, fullscreenBtn);
   }
   _toggleFullscreen() {
-    const stage = this.canvas.closest('.stage') || this.canvas.parentElement;
+    const stage =
+      this.canvas.closest('.exp-stage') ||
+      this.canvas.closest('.stage') ||
+      this.canvas.parentElement;
     if (!stage) return;
     if (!document.fullscreenElement) {
       const request =
@@ -179,7 +252,11 @@ export class UI {
   }
 
   _updatePlayButton() {
-    this.playButton.textContent = this.sim.running ? 'Pause' : 'Play';
+    const icon = this.sim.running ? '⏸' : '▶';
+    const text = this.sim.running ? 'Pause' : 'Play';
+    this.playButton.textContent = '';
+    this.playButton.append(document.createTextNode(icon + ' '));
+    this.playButton.appendChild(el('span', 'exp-hide-mobile', text));
   }
 
   // --------------------------------------------------------------- status
@@ -262,49 +339,187 @@ export class UI {
   }
 
   // ---------------------------------------------------------------- panel
+  _makeExpSection(title, sectionId, open = false) {
+    const details = el('details', 'exp-section');
+    details.dataset.sectionId = sectionId;
+    if (open) details.open = true;
+    const summary = el('summary', 'exp-section-summary', title);
+    const body = el('div', 'exp-section-body');
+    details.append(summary, body);
+    return { details, body };
+  }
+
+  _tabForGroup(group) {
+    if (group === 'Painting') return 'tools';
+    if (group === 'Display' || group === 'Colours') return 'vis';
+    return 'sim';
+  }
+
+  _sectionIdForGroup(group) {
+    return (
+      'group-' +
+      group
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, '-')
+        .replace(/^-|-$/g, '')
+    );
+  }
+
   _buildPanel() {
-    this.panel.textContent = '';
     this.sections.clear();
-    this.panel.appendChild(this._buildPresetSection());
-    this.panel.appendChild(this._buildEmbedSection());
+
+    const simMount = this.panel.querySelector('#panel-sim');
+    const toolsMount = this.panel.querySelector('#panel-tools');
+    const visMount = this.panel.querySelector('#vis-controls') || this.panel.querySelector('#panel-vis');
+    const embedMount = this.panel.querySelector('#panel-embed');
+    const tabbed = Boolean(simMount && toolsMount && visMount && embedMount);
+
+    const existingFavSection = simMount
+      ? simMount.querySelector('[data-section-id="favorites"]')
+      : null;
+
+    if (tabbed) {
+      simMount.textContent = '';
+      toolsMount.textContent = '';
+      visMount.textContent = '';
+      embedMount.textContent = '';
+    } else {
+      this.panel.textContent = '';
+    }
+
+    const mountTarget = (tab) => {
+      if (!tabbed) return this.panel;
+      if (tab === 'tools') return toolsMount;
+      if (tab === 'vis') return visMount;
+      if (tab === 'embed') return embedMount;
+      return simMount;
+    };
+
+    const { presetSection, shareSection } = this._buildPresetAndShareSections();
+    mountTarget('sim').appendChild(presetSection);
+    if (existingFavSection) mountTarget('sim').appendChild(existingFavSection);
+    mountTarget('embed').appendChild(shareSection);
+    mountTarget('embed').appendChild(this._buildEmbedSection());
+
+    const defaultOpenGroups = new Set(['Model', 'Painting', 'Display']);
 
     for (const group of GROUPS) {
       const keys = Object.keys(SCHEMA).filter((k) => SCHEMA[k].group === group);
       if (!keys.length) continue;
-      const section = el('section', 'group');
-      const header = el('h2', null, group);
-      const body = el('div', 'group-body');
+      const { details, body } = this._makeExpSection(
+        group,
+        this._sectionIdForGroup(group),
+        defaultOpenGroups.has(group)
+      );
       for (const key of keys) body.appendChild(this._buildControl(key, SCHEMA[key]));
       if (group === 'Painting') body.appendChild(this._buildTargetFieldTools());
       if (group === 'Target') body.appendChild(this._buildTextFieldTools());
       if (group === 'Colours') body.appendChild(this._buildColorTools());
       if (group === 'Dither (colour target)') body.appendChild(this._buildDitherTools());
-      section.append(header, body);
-      this._makeCollapsible(section, header);
-      this.sections.set(group, section);
-      this.panel.appendChild(section);
+      this.sections.set(group, details);
+      mountTarget(this._tabForGroup(group)).appendChild(details);
     }
 
-    this.errorBox = el('p', 'errors');
-    this.panel.appendChild(this.errorBox);
+    if (tabbed) {
+      mountTarget('tools').appendChild(this._buildQuickActionsSection());
+    }
+
+    const existingErr = this.panel.querySelector('#pidca-errors');
+    if (existingErr) {
+      this.errorBox = existingErr;
+    } else {
+      this.errorBox = el('p', 'pidca-errors');
+      this.panel.appendChild(this.errorBox);
+    }
+
+    this._bindFooterActions();
+  }
+
+  _buildQuickActionsSection() {
+    const { details, body } = this._makeExpSection('Grid Actions', 'grid-actions', false);
+    const group = el('div', 'exp-btn-group');
+    const clearBtn = el('button', 'exp-btn', '✕ Clear grid');
+    clearBtn.type = 'button';
+    clearBtn.addEventListener('click', () => this.sim.clear());
+    const reseedBtn = el('button', 'exp-btn', '🎲 Reseed');
+    reseedBtn.type = 'button';
+    reseedBtn.addEventListener('click', () => {
+      this.config.set('seed', Math.floor(Math.random() * 1000000));
+      this.sim.reset();
+    });
+    const fsBtn = el('button', 'exp-btn', '⛶ Fullscreen');
+    fsBtn.type = 'button';
+    fsBtn.addEventListener('click', () => this._toggleFullscreen());
+    group.append(clearBtn, reseedBtn, fsBtn);
+    body.appendChild(group);
+    return details;
+  }
+
+  _bindFooterActions() {
+    const resetDefaultsBtn = this.panel.querySelector('#btn-reset-defaults');
+    if (resetDefaultsBtn) {
+      resetDefaultsBtn.addEventListener('click', () => {
+        if (this._expConfig) {
+          this._autoFitCanvas = true;
+          this._expConfig.resetDefaults({ push: true });
+          return;
+        }
+        this.config.loadJSON({});
+        this.sim.reset();
+        this._autoFitCanvas = true;
+        this.fitCanvasToSpace();
+        if (window.ExperimentUI) window.ExperimentUI.toast('Reset to defaults');
+      });
+    }
+    const copyShareBtn = this.panel.querySelector('#btn-copy-share');
+    if (copyShareBtn) {
+      copyShareBtn.addEventListener('click', () => this._copyShareLink(copyShareBtn));
+    }
+  }
+
+  async _copyShareLink(btn) {
+    let url;
+    if (this._expConfig) {
+      url = await this._expConfig.buildShareUrl();
+    } else {
+      const hash = toHashString(this.config.toJSON());
+      history.replaceState(null, '', '#' + hash);
+      url = location.href;
+    }
+    const orig = btn.textContent;
+    try {
+      await navigator.clipboard.writeText(url);
+      btn.textContent = 'Copied!';
+      if (window.ExperimentUI) window.ExperimentUI.toast('Share link copied');
+    } catch (err) {
+      btn.textContent = 'URL updated';
+    }
+    setTimeout(() => {
+      btn.textContent = orig;
+    }, 1400);
   }
   /** Bulk actions for the painted target field (§3.2). */
   _buildTargetFieldTools() {
-    const row = el('div', 'row');
-    const fillT = el('button', null, 'Fill field with T');
+    const row = el('div', 'exp-btn-group');
+    const fillT = el('button', 'exp-btn', 'Fill field with T');
+    fillT.type = 'button';
     fillT.title = 'Reset every cell of the painted target field to the global scalar T';
     fillT.addEventListener('click', () => this.sim.fillTargetField(this.config.get('target')));
-    const fillValue = el('button', null, 'Fill with paint value');
+    const fillValue = el('button', 'exp-btn', 'Fill with paint value');
+    fillValue.type = 'button';
     fillValue.addEventListener('click', () =>
       this.sim.fillTargetField(this.config.get('targetPaintValue'))
     );
-    const clearT = el('button', null, 'Clear T');
+    const clearT = el('button', 'exp-btn', 'Clear T');
+    clearT.type = 'button';
     clearT.title = 'Set target field to 0 everywhere';
     clearT.addEventListener('click', () => this.sim.fillTargetField(0));
-    const use = el('button', null, 'Use painted field');
+    const use = el('button', 'exp-btn', 'Use painted field');
+    use.type = 'button';
     use.title = 'Set Target mode = painted so the drawn field drives the model';
     use.addEventListener('click', () => this.config.set('targetMode', 'painted'));
-    const show = el('button', null, 'Show T overlay');
+    const show = el('button', 'exp-btn', 'Show T overlay');
+    show.type = 'button';
     show.addEventListener('click', () => {
       const isTarget = this.config.get('overlay') === 'target';
       this.config.set('overlay', isTarget ? 'none' : 'target');
@@ -316,22 +531,25 @@ export class UI {
   }
   /** Actions for the text-driven target field (§3.2). */
   _buildTextFieldTools() {
-    const row = el('div', 'row');
-    const rerender = el('button', null, 'Re-render text');
+    const row = el('div', 'exp-btn-group');
+    const rerender = el('button', 'exp-btn', 'Re-render text');
+    rerender.type = 'button';
     rerender.title = 'Rasterise the text block into T(c) again';
     rerender.addEventListener('click', () => this.sim.renderTextField());
-    const show = el('button', null, 'Show T overlay');
+    const show = el('button', 'exp-btn', 'Show T overlay');
+    show.type = 'button';
     show.addEventListener('click', () => {
       const isTarget = this.config.get('overlay') === 'target';
       this.config.set('overlay', isTarget ? 'none' : 'target');
     });
     this._textOverlayBtn = show;
-    const freeze = el('button', null, 'Freeze as painted');
+    const freeze = el('button', 'exp-btn', 'Freeze as painted');
+    freeze.type = 'button';
     freeze.title = 'Keep the rendered glyphs but switch to the painted field so you can edit them';
     freeze.addEventListener('click', () =>
       this.config.patch({ targetMode: 'painted', paintLayer: 'target' })
     );
-    const info = el('span', 'hint', '');
+    const info = el('span', 'exp-note', '');
     this._textInfo = info;
     row.append(rerender, show, freeze, info);
     this._textToolsRow = row;
@@ -342,8 +560,8 @@ export class UI {
    * applied here also travels in share links and in the embed snippet (§7.8).
    */
   _buildColorTools() {
-    const row = el('div', 'row');
-    const select = el('select');
+    const row = el('div', 'exp-btn-group');
+    const select = el('select', 'exp-select');
     select.style.flex = '1 1 150px';
     select.style.width = 'auto';
     COLOR_PRESETS.forEach((preset, index) => {
@@ -352,13 +570,15 @@ export class UI {
       option.textContent = preset.name;
       select.appendChild(option);
     });
-    const apply = el('button', null, 'Apply palette');
+    const apply = el('button', 'exp-btn', 'Apply palette');
+    apply.type = 'button';
     apply.addEventListener('click', () => {
       const preset = COLOR_PRESETS[Number(select.value)];
       if (!preset) return;
       this.config.patch({ ...defaultColors(), ...preset.colors });
     });
-    const reset = el('button', null, 'Reset colours');
+    const reset = el('button', 'exp-btn', 'Reset colours');
+    reset.type = 'button';
     reset.addEventListener('click', () => this.config.patch(defaultColors()));
     row.append(select, apply, reset);
     return row;
@@ -368,7 +588,7 @@ export class UI {
    * URL travels), clear, palette extraction and a target-overlay toggle.
    */
   _buildDitherTools() {
-    const row = el('div', 'row');
+    const row = el('div', 'exp-btn-group');
     const file = el('input');
     file.type = 'file';
     file.accept = 'image/*';
@@ -391,58 +611,43 @@ export class UI {
       img.src = url;
       file.value = '';
     });
-    const upload = el('button', 'primary', 'Upload image…');
+    const upload = el('button', 'exp-btn exp-btn-primary', 'Upload image…');
+    upload.type = 'button';
     upload.title =
       'Use a picture from your computer as the colour target (not stored in share links)';
     upload.addEventListener('click', () => file.click());
-    const clear = el('button', null, 'Clear image');
+    const clear = el('button', 'exp-btn', 'Clear image');
+    clear.type = 'button';
     clear.addEventListener('click', () => {
       this.sim.clearDitherImage();
       this.syncFromConfig();
     });
-    const extract = el('button', null, 'Palette from target');
+    const extract = el('button', 'exp-btn', 'Palette from target');
+    extract.type = 'button';
     extract.title = 'k-means the current colour target into as many colours as the palette has now';
     extract.addEventListener('click', () => {
       const k = parsePalette(this.config.get('ditherPalette')).length;
       const pal = this.sim.extractPalette(k);
       if (pal) this.config.set('ditherPalette', pal.join(','));
     });
-    const show = el('button', null, 'Show target');
+    const show = el('button', 'exp-btn', 'Show target');
+    show.type = 'button';
     show.addEventListener('click', () => {
       const isTarget = this.config.get('overlay') === 'target';
       this.config.set('overlay', isTarget ? 'none' : 'target');
     });
     this._ditherOverlayBtn = show;
-    const info = el('span', 'hint', '');
+    const info = el('span', 'exp-note', '');
     this._ditherInfo = info;
     row.append(file, upload, clear, extract, show, info);
     return row;
   }
-  /** Wire a group header to toggle a `.collapsed` class on its section (§9). */
-  _makeCollapsible(section, header) {
-    header.classList.add('collapsible');
-    header.setAttribute('role', 'button');
-    header.setAttribute('tabindex', '0');
-    header.setAttribute('aria-expanded', 'true');
-    const toggle = () => {
-      const collapsed = section.classList.toggle('collapsed');
-      header.setAttribute('aria-expanded', String(!collapsed));
-    };
-    header.addEventListener('click', toggle);
-    header.addEventListener('keydown', (event) => {
-      if (event.key === 'Enter' || event.key === ' ') {
-        event.preventDefault();
-        toggle();
-      }
-    });
-  }
 
-  _buildPresetSection() {
-    const section = el('section', 'group');
-    const header = el('h2', null, 'Presets & sharing');
-    const body = el('div', 'group-body');
+  _buildPresetAndShareSections() {
+    const { details: presetSection, body } = this._makeExpSection('Presets', 'presets', true);
 
-    const select = el('select');
+    const select = el('select', 'exp-select pidca-ctl-select');
+    select.setAttribute('aria-label', 'Preset');
     this.presets.forEach((preset, index) => {
       const option = el('option');
       option.value = String(index);
@@ -453,7 +658,7 @@ export class UI {
 
     const description = el(
       'p',
-      'hint',
+      'exp-note',
       this.presets.length ? this.presets[0].description || '' : ''
     );
     select.addEventListener('change', () => {
@@ -462,11 +667,18 @@ export class UI {
     });
     body.appendChild(description);
 
-    const row = el('div', 'row');
-    const loadBtn = el('button', 'primary', 'Load preset');
+    const row = el('div', 'exp-btn-group');
+    const loadBtn = el('button', 'exp-btn exp-btn-primary', 'Load preset');
+    loadBtn.type = 'button';
     loadBtn.addEventListener('click', () => {
-      const preset = this.presets[Number(select.value)];
+      const idx = Number(select.value);
+      const preset = this.presets[idx];
       if (!preset) return;
+      if (this._expConfig && this._presetIds && this._presetIds[idx]) {
+        this._autoFitCanvas = true;
+        this._expConfig.applyPreset(this._presetIds[idx], { push: true });
+        return;
+      }
       // Presets that do not name a `mode` are PID-domain presets.
       const patch = { ...preset.config };
       if (patch.mode === undefined) patch.mode = 'pid';
@@ -481,38 +693,41 @@ export class UI {
       this._autoFitCanvas = true;
       this.fitCanvasToSpace();
     });
-
-    const shareBtn = el('button', null, 'Copy share link');
-    shareBtn.addEventListener('click', async () => {
-      const hash = toHashString(this.config.toJSON());
-      history.replaceState(null, '', '#' + hash);
-      const url = location.href;
-      try {
-        await navigator.clipboard.writeText(url);
-        shareBtn.textContent = 'Copied!';
-      } catch (err) {
-        shareBtn.textContent = 'URL updated';
-      }
-      setTimeout(() => {
-        shareBtn.textContent = 'Copy share link';
-      }, 1400);
-    });
-    row.append(loadBtn, shareBtn);
+    row.append(loadBtn);
     body.appendChild(row);
 
-    const textarea = el('textarea');
+    const { details: shareSection, body: shareBody } = this._makeExpSection(
+      'Share & JSON',
+      'share-json',
+      true
+    );
+
+    const shareBtn = el('button', 'exp-btn', 'Copy share link');
+    shareBtn.type = 'button';
+    shareBtn.addEventListener('click', () => this._copyShareLink(shareBtn));
+    shareBody.appendChild(shareBtn);
+
+    const textarea = el('textarea', 'pidca-textarea');
     textarea.rows = 7;
     textarea.spellcheck = false;
     textarea.placeholder = 'Configuration JSON (export / import)';
-    body.appendChild(textarea);
+    shareBody.appendChild(textarea);
 
-    const ioRow = el('div', 'row');
-    const exportBtn = el('button', null, 'Export JSON');
+    const ioRow = el('div', 'exp-btn-group');
+    const exportBtn = el('button', 'exp-btn', 'Export JSON');
+    exportBtn.type = 'button';
     exportBtn.addEventListener('click', () => {
       textarea.value = JSON.stringify(this.config.toJSON(), null, 2);
     });
-    const importBtn = el('button', null, 'Import JSON');
-    importBtn.addEventListener('click', () => {
+    const importBtn = el('button', 'exp-btn', 'Import JSON');
+    importBtn.type = 'button';
+    importBtn.addEventListener('click', async () => {
+      if (this._expConfig) {
+        const res = await this._expConfig.importFromText(textarea.value, { push: true });
+        if (!res.ok) this._showErrors(['could not import: ' + res.error]);
+        else this._showErrors(this.config.errors);
+        return;
+      }
       try {
         const parsed = JSON.parse(textarea.value);
         const errors = this.config.loadJSON(parsed);
@@ -523,11 +738,9 @@ export class UI {
       }
     });
     ioRow.append(exportBtn, importBtn);
-    body.appendChild(ioRow);
+    shareBody.appendChild(ioRow);
 
-    section.append(header, body);
-    this._makeCollapsible(section, header);
-    return section;
+    return { presetSection, shareSection };
   }
   // ---------------------------------------------------------- embed widget
   /** Absolute URL of the embeddable module, resolved against this module. */
@@ -583,13 +796,11 @@ export class UI {
     setTimeout(() => URL.revokeObjectURL(url), 60000);
   }
   _buildEmbedSection() {
-    const section = el('section', 'group');
-    const header = el('h2', null, 'Embed widget');
-    const body = el('div', 'group-body');
+    const { details: section, body } = this._makeExpSection('Embed widget', 'embed-widget', true);
     body.appendChild(
       el(
         'p',
-        'hint',
+        'exp-note',
         'Renders the current configuration on any page — no build step, just an ES module. ' +
           'The snippet updates automatically as you change parameters.'
       )
@@ -603,15 +814,15 @@ export class UI {
       cellSize: 0,
     });
     const ctlRow = (labelText, node, hint) => {
-      const row = el('div', 'ctl');
-      row.appendChild(el('label', 'ctl-label', labelText));
-      const field = el('div', 'ctl-field');
+      const row = el('div', 'exp-field pidca-ctl');
+      row.appendChild(el('label', 'exp-field-label', labelText));
+      const field = el('div', 'pidca-ctl-field');
       field.appendChild(node);
       row.appendChild(field);
-      if (hint) row.appendChild(el('div', 'ctl-hint', hint));
+      if (hint) row.appendChild(el('div', 'pidca-ctl-hint', hint));
       return row;
     };
-    const controlsSel = el('select');
+    const controlsSel = el('select', 'exp-select pidca-ctl-select');
     for (const [value, label] of [
       ['none', 'No controls (display only)'],
       ['minimal', 'Play / step'],
@@ -629,6 +840,8 @@ export class UI {
     });
     body.appendChild(ctlRow('Controls', controlsSel));
     const checkbox = (key, labelText, hint) => {
+      const row = el('label', 'exp-field exp-toggle');
+      row.appendChild(el('span', 'exp-field-label', labelText));
       const box = el('input');
       box.type = 'checkbox';
       box.checked = opts[key];
@@ -636,7 +849,9 @@ export class UI {
         opts[key] = box.checked;
         this._refreshEmbedSnippet();
       });
-      return ctlRow(labelText, box, hint);
+      row.appendChild(box);
+      if (hint) row.title = hint;
+      return row;
     };
     body.append(
       checkbox('autoplay', 'Autoplay'),
@@ -644,7 +859,7 @@ export class UI {
       checkbox('interactive', 'Allow painting'),
       checkbox('status', 'Show status read-out')
     );
-    const cellNum = el('input', 'ctl-num');
+    const cellNum = el('input', 'exp-input pidca-ctl-num');
     cellNum.type = 'number';
     cellNum.min = 0;
     cellNum.max = 24;
@@ -657,13 +872,14 @@ export class UI {
       this._refreshEmbedSnippet();
     });
     body.appendChild(ctlRow('Cell size override (px)', cellNum, '0 = use the value above.'));
-    const textarea = el('textarea');
+    const textarea = el('textarea', 'pidca-textarea');
     textarea.rows = 9;
     textarea.spellcheck = false;
     this._embedSnippetBox = textarea;
     body.appendChild(textarea);
-    const row = el('div', 'row');
-    const copyBtn = el('button', 'primary', 'Copy snippet');
+    const row = el('div', 'exp-btn-group');
+    const copyBtn = el('button', 'exp-btn exp-btn-primary', 'Copy snippet');
+    copyBtn.type = 'button';
     copyBtn.addEventListener('click', async () => {
       this._refreshEmbedSnippet();
       try {
@@ -677,10 +893,12 @@ export class UI {
         copyBtn.textContent = 'Copy snippet';
       }, 1400);
     });
-    const previewBtn = el('button', null, 'Preview in new tab');
+    const previewBtn = el('button', 'exp-btn', 'Preview in new tab');
+    previewBtn.type = 'button';
     previewBtn.title = 'Opens a blank page containing only the generated snippet';
     previewBtn.addEventListener('click', () => this._openEmbedPreview());
-    const urlBtn = el('button', null, 'Copy module URL');
+    const urlBtn = el('button', 'exp-btn', 'Copy module URL');
+    urlBtn.type = 'button';
     urlBtn.addEventListener('click', async () => {
       try {
         await navigator.clipboard.writeText(this._embedModuleUrl());
@@ -694,21 +912,25 @@ export class UI {
     });
     row.append(copyBtn, previewBtn, urlBtn);
     body.appendChild(row);
-    section.append(header, body);
-    this._makeCollapsible(section, header);
-    section.classList.add('collapsed');
-    header.setAttribute('aria-expanded', 'false');
     this._refreshEmbedSnippet();
     return section;
   }
 
   _buildControl(key, spec) {
-    const row = el('div', 'ctl');
-    const label = el('label', 'ctl-label', spec.label);
+    const isBool = spec.type === 'bool';
+    const isSlider = !['bool', 'enum', 'mask', 'palette', 'text', 'color', 'textarea'].includes(
+      spec.type
+    );
+    const row = el(
+      'div',
+      'exp-field pidca-ctl' + (isBool ? ' exp-toggle' : '') + (isSlider ? ' exp-slider-row' : '')
+    );
+    const label = el('label', 'exp-field-label', spec.label);
     label.setAttribute('for', 'ctl-' + key);
+    if (spec.hint) label.dataset.tip = spec.hint;
     row.appendChild(label);
 
-    const field = el('div', 'ctl-field');
+    const field = isBool ? row : el('div', 'pidca-ctl-field');
     let setValue;
 
     if (spec.type === 'bool') {
@@ -721,7 +943,7 @@ export class UI {
         box.checked = Boolean(v);
       };
     } else if (spec.type === 'enum') {
-      const select = el('select');
+      const select = el('select', 'exp-select pidca-ctl-select');
       select.id = 'ctl-' + key;
       for (const option of spec.options) {
         const opt = el('option');
@@ -742,10 +964,7 @@ export class UI {
       // Binary convolution table: one toggle per relational link (§7.2).
       const wrap = el('div', 'mask');
       const table = el('div', 'mask-grid');
-      table.style.display = 'grid';
-      table.style.gap = '2px';
-      table.style.margin = '2px 0 6px';
-      const tools = el('div', 'row mask-tools');
+      const tools = el('div', 'exp-btn-group mask-tools');
       let cells = [];
       let current = '';
       const write = (mask) => {
@@ -793,15 +1012,18 @@ export class UI {
           table.appendChild(cell);
         }
       };
-      const allBtn = el('button', null, 'All');
+      const allBtn = el('button', 'exp-btn', 'All');
+      allBtn.type = 'button';
       allBtn.addEventListener('click', () => {
         const side = Math.round(Math.sqrt(cells.length));
         const c = (side * side - 1) / 2;
         write(Array.from({ length: cells.length }, (_, k) => (k === c ? '0' : '1')).join(''));
       });
-      const noneBtn = el('button', null, 'None');
+      const noneBtn = el('button', 'exp-btn', 'None');
+      noneBtn.type = 'button';
       noneBtn.addEventListener('click', () => write('0'.repeat(cells.length)));
-      const invertBtn = el('button', null, 'Invert');
+      const invertBtn = el('button', 'exp-btn', 'Invert');
+      invertBtn.type = 'button';
       invertBtn.addEventListener('click', () => {
         const side = Math.round(Math.sqrt(cells.length));
         const c = (side * side - 1) / 2;
@@ -826,17 +1048,13 @@ export class UI {
       // Dither-CA palette: one swatch per expressible colour + hex list + presets.
       const wrap = el('div', 'palette');
       const swatches = el('div', 'palette-swatches');
-      swatches.style.display = 'flex';
-      swatches.style.flexWrap = 'wrap';
-      swatches.style.gap = '4px';
-      swatches.style.margin = '2px 0 6px';
-      const text = el('input', 'ctl-text');
+      const text = el('input', 'exp-input pidca-ctl-text');
       text.type = 'text';
       text.id = 'ctl-' + key;
       text.spellcheck = false;
       text.title = 'Comma-separated #rrggbb colours (2–' + MAX_PALETTE + ')';
-      const tools = el('div', 'row palette-tools');
-      const presetSel = el('select');
+      const tools = el('div', 'exp-btn-group palette-tools');
+      const presetSel = el('select', 'exp-select');
       presetSel.style.flex = '1 1 130px';
       presetSel.style.width = 'auto';
       const prompt = el('option');
@@ -856,7 +1074,8 @@ export class UI {
         presetSel.value = '';
         if (preset) write(parsePalette(preset.colors));
       });
-      const addBtn = el('button', null, '+ colour');
+      const addBtn = el('button', 'exp-btn', '+ colour');
+      addBtn.type = 'button';
       addBtn.addEventListener('click', () => {
         if (current.length >= MAX_PALETTE) return;
         const candidates = [
@@ -876,11 +1095,13 @@ export class UI {
               .padStart(6, '0');
         write([...current, fresh]);
       });
-      const removeBtn = el('button', null, '− last');
+      const removeBtn = el('button', 'exp-btn', '− last');
+      removeBtn.type = 'button';
       removeBtn.addEventListener('click', () => {
         if (current.length > 2) write(current.slice(0, -1));
       });
-      const sortBtn = el('button', null, 'Sort by luminance');
+      const sortBtn = el('button', 'exp-btn', 'Sort by luminance');
+      sortBtn.type = 'button';
       sortBtn.addEventListener('click', () => write(sortPaletteByLuminance(current)));
       tools.append(presetSel, addBtn, removeBtn, sortBtn);
       const rebuild = () => {
@@ -890,11 +1111,6 @@ export class UI {
           sw.type = 'color';
           sw.value = hex;
           sw.title = 'state ' + k + ' · ' + hex + ' (click to edit)';
-          sw.style.width = '26px';
-          sw.style.height = '22px';
-          sw.style.padding = '0';
-          sw.style.border = '1px solid rgba(255,255,255,0.15)';
-          sw.style.borderRadius = '3px';
           sw.addEventListener('change', () => {
             const next = current.slice();
             next[k] = sw.value;
@@ -913,7 +1129,7 @@ export class UI {
         rebuild();
       };
     } else if (spec.type === 'text') {
-      const input = el('input', 'ctl-text');
+      const input = el('input', 'exp-input pidca-ctl-text');
       input.type = 'text';
       input.id = 'ctl-' + key;
       input.spellcheck = false;
@@ -925,11 +1141,11 @@ export class UI {
       };
     } else if (spec.type === 'color') {
       // Native swatch + editable hex, so palettes can be pasted in.
-      const swatch = el('input', 'ctl-color');
+      const swatch = el('input', 'pidca-ctl-color');
       swatch.type = 'color';
       swatch.id = 'ctl-' + key;
       swatch.addEventListener('input', () => this._push(key, swatch.value));
-      const hex = el('input', 'ctl-num');
+      const hex = el('input', 'exp-input pidca-ctl-num');
       hex.type = 'text';
       hex.spellcheck = false;
       hex.addEventListener('change', () => this._push(key, hex.value));
@@ -941,11 +1157,10 @@ export class UI {
       };
     } else if (spec.type === 'textarea') {
       // Multi-line text (newlines are part of the value and are shared/embedded).
-      const area = el('textarea', 'ctl-textarea');
+      const area = el('textarea', 'pidca-textarea');
       area.id = 'ctl-' + key;
       area.rows = spec.rows || 3;
       area.spellcheck = false;
-      area.style.width = '100%';
       area.addEventListener('input', () => this._push(key, area.value));
       field.appendChild(area);
       setValue = (v) => {
@@ -953,14 +1168,15 @@ export class UI {
         if (area.value !== s) area.value = s;
       };
     } else {
-      const range = el('input', 'ctl-range');
+      const range = el('input', 'pidca-ctl-range');
       range.type = 'range';
       range.id = 'ctl-' + key;
       range.min = spec.min;
       range.max = spec.max;
       range.step = spec.step || 1;
+      if (spec.default !== undefined) range.dataset.default = String(spec.default);
 
-      const number = el('input', 'ctl-num');
+      const number = el('input', 'exp-input pidca-ctl-num');
       number.type = 'number';
       number.min = spec.min;
       number.max = spec.max;
@@ -982,8 +1198,7 @@ export class UI {
       };
     }
 
-    row.appendChild(field);
-    if (spec.hint) row.appendChild(el('div', 'ctl-hint', spec.hint));
+    if (!isBool) row.appendChild(field);
 
     this.controls.set(key, { row, setValue, spec });
     return row;
@@ -1379,14 +1594,15 @@ export class UI {
   _bindKeys() {
     window.addEventListener('keydown', (event) => {
       const tag = (event.target && event.target.tagName) || '';
-      if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag)) return;
+      if (/^(INPUT|SELECT|TEXTAREA)$/.test(tag) || event.metaKey || event.ctrlKey || event.altKey) {
+        return;
+      }
       switch (event.key) {
         case ' ':
           event.preventDefault();
           this.sim.toggle();
           break;
-        case 's':
-        case 'S':
+        case '.':
           this.sim.pause();
           this.sim.step();
           break;
