@@ -11,17 +11,22 @@
 Because `pid-ca` uses native ES modules, serve it over local HTTP (do not open `index.html` directly via `file://`):
 
 ```bash
-cd ca/pid-ca && python3 -m http.server 8080
+cd Math/experiments/pid-ca && python3 -m http.server 8080
 # Open http://localhost:8080/index.html
 ```
 
 ### Essential Controls
 
-- **Top Playback Toolbar:** `Play` / `Pause` (`Space`), `Step` (`S`), `Reset` (`R`), `Clear` (`C`), `Reseed`, and `Fullscreen`.
-- **Right Control Panel:** Click any section heading (`Presets & sharing`, `PID gains`, `Target`, `Display`, etc.) to expand or collapse it.
-- **Status Bar (below the canvas):** Displays live metrics (`step`, `steps/s`, `active`, `mean |e|`, `Σe²`, `mean I` in PID mode; `firing`, `refractory`, `mean V` in Membrane mode; `global Δ`, `grid mean`, `target mean` in Dither-CA).
-- **Reproducibility:** Open `Initialisation` and set `RNG seed` to `1234` before clicking `Reset` if you want your run to match the exact numbers reported below. Leaving your own random seed still reproduces every qualitative phenomenon cleanly.
-- **Interactive Painting:** Click/drag directly on the canvas to paint active cells (or stimuli/targets depending on mode); **Shift-drag** (or right-drag) erases.
+- **Floating Top HUD Bar:** `▶ Play` / `⏸ Pause` (`Space`), `⏭ Step` (`.`), `↺ Reset` (`R`), `✕ Clear` (`C`), `🎲 Reseed`, and `⛶ Fullscreen` on the left; live telemetry and **`⚙ Settings`** (`S` or `,`) on the right. Press `H` to toggle a clean, hidden HUD.
+- **Centralized `⚙ Settings` Popup (`S` or `,`):** Dockable to the right side (`◧`) and searchable via `Filter settings…`. Organized into five tabs:
+  - **Simulation:** `Presets`, `★ Favorites`, `Model`, `Grid & topology`, `Target`, `PID gains`, `State expression`, `Membrane (bioelectrical)`, `Dither (colour target)`, `Initialisation`, and `Playback`.
+  - **Tools:** `Painting` (brush, target-field drawing tools) and `Grid Actions`.
+  - **Visuals:** `Display` (`Diagnostic overlay`, cell size), `Colours`, and `Color Theme`.
+  - **Embed:** `Share & JSON` (`Copy share link`, JSON import/export) and `Embed widget`.
+  - **About:** Overview, shortcuts, and deep-dive links.
+- **Live Telemetry (top-right HUD):** Displays live metrics (`step`, `steps/s`, `active`, `mean |e|`, `Σe²`, `mean I` in PID mode; `firing`, `refractory`, `mean V` in Membrane mode; `global Δ`, `grid mean`, `target mean` in Dither-CA).
+- **Reproducibility:** Open `Simulation → Initialisation` and set `RNG seed` to `1234` before clicking `Reset` if you want your run to match the exact numbers reported below. Leaving your own random seed still reproduces every qualitative phenomenon cleanly.
+- **Interactive Painting:** Click/drag directly on the canvas to paint active cells (or stimuli/targets depending on mode); **Shift-drag** (or right-drag) erases. Double-click any slider to reset it to its default.
 
 ---
 
@@ -32,8 +37,8 @@ cd ca/pid-ca && python3 -m http.server 8080
 
 ### Starting Setup
 
-1. Expand `Presets & sharing`, select **`Default — binary threshold`**, and click **`Load preset`**.
-1. Expand `PID gains` and set **`Kd (derivative)`** to **`0`**, **`Ki (integral)`** to **`0.02`**, and **`Kp (proportional)`** to **`0.1`**.
+1. Open **`⚙ Settings`** (`S`), expand `Simulation → Presets`, select **`Default — binary threshold`**, and click **`Load preset`**.
+1. Expand `PID gains` (in **Simulation**) and set **`Kd (derivative)`** to **`0`**, **`Ki (integral)`** to **`0.02`**, and **`Kp (proportional)`** to **`0.1`**.
 1. Expand `Initialisation`, confirm **`RNG seed`** is **`1234`**, and click **`Reset`**.
 
 ### Before You Run (Predict)
@@ -43,7 +48,7 @@ cd ca/pid-ca && python3 -m http.server 8080
 
 ### Steps
 
-1. Click **`Play`** and watch for ~5 seconds (~100 steps). Note `active` and `mean |e|` in the status bar.
+1. Click **`Play`** and watch for ~5 seconds (~100 steps). Note `active` and `mean |e|` in the top-right HUD telemetry.
 1. Without pausing, drag **`Kp (proportional)`** to **`0.25`** and watch for ~6 seconds.
 1. Now drag **`Kp (proportional)`** to **`1`** and watch for ~6 seconds.
 
@@ -71,7 +76,7 @@ With $K_d = 0$, every cell balances immediate proportional drive ($K_p e_t$) aga
 
 ### Starting Setup
 
-1. In `Presets & sharing`, select **`Default — binary threshold`** (`Target T = 4, Kp = 1, Ki = 0.02, Kd = 0.4`) and click **`Load preset`**.
+1. In `Simulation → Presets`, select **`Default — binary threshold`** (`Target T = 4, Kp = 1, Ki = 0.02, Kd = 0.4`) and click **`Load preset`**.
 1. Click **`Reset`**.
 
 ### Before You Run (Predict)
@@ -80,8 +85,8 @@ With $K_d = 0$, every cell balances immediate proportional drive ($K_p e_t$) aga
 
 ### Steps
 
-1. Click **`Play`** and watch for ~4 seconds. Look closely at `mean |e|` and `Σe²` in the status bar.
-1. Click **`Pause`**, then click **`Step`** four times in a row to watch individual ticks in slow motion.
+1. Click **`Play`** and watch for ~4 seconds. Look closely at `mean |e|` and `Σe²` in the top-right HUD telemetry.
+1. Click **`Pause`**, then click **`Step`** (or press `.`) four times in a row to watch individual ticks in slow motion.
 1. Now break the lock: open `Target` and set **`Target T (active neighbours)`** to **`3.5`**. Open `PID gains` and set **`Kp (proportional)`** to **`0.8`**, **`Ki (integral)`** to **`0.12`**, **`Kd (derivative)`** to **`0.35`**, **`Integral min`** to **`-6`**, and **`Integral max`** to **`6`**.
 1. Click **`Reset`** and **`Play`** for ~8 seconds.
 
@@ -108,7 +113,7 @@ When every cell flips together from 0 to 8 active neighbors, $e_t$ jumps from $+
 
 ### Starting Setup
 
-1. In `Presets & sharing`, select **`Frustration vortices (I-field)`** and click **`Load preset`**.
+1. In `Simulation → Presets`, select **`Frustration vortices (I-field)`** and click **`Load preset`**.
 1. Click **`Reset`**.
 
 ### Before You Run (Predict)
@@ -118,8 +123,8 @@ When every cell flips together from 0 to 8 active neighbors, $e_t$ jumps from $+
 ### Steps
 
 1. Click **`Play`** and watch for ~10 seconds (~180 steps).
-1. Expand `Display` and toggle **`Diagnostic overlay`** between **`Integral I_t (frustration)`**, **`None (states only)`**, and **`Error e_t`**.
-1. Next, in `Presets & sharing`, load **`Semantic regulatory modes (3-state)`**, set `Target T = 3.5`, `Ki = 0.22`, `Kd = 0.35`, click **`Reset`** and **`Play`**.
+1. Switch to the **Visuals** tab, expand `Display`, and toggle **`Diagnostic overlay`** between **`Integral I_t (frustration)`**, **`None (states only)`**, and **`Error e_t`**.
+1. Next, in `Simulation → Presets`, load **`Semantic regulatory modes (3-state)`**, set `Target T = 3.5`, `Ki = 0.22`, `Kd = 0.35`, click **`Reset`** and **`Play`**.
 
 ### What to Observe
 
@@ -143,7 +148,7 @@ Because $e_t = 3.5 - N_t$ is never zero, every cell accumulates integral memory 
 
 ### Starting Setup
 
-1. In `Presets & sharing`, select **`Text target field (auto-fit, multi-line)`** and click **`Load preset`**.
+1. In `Simulation → Presets`, select **`Text target field (auto-fit, multi-line)`** and click **`Load preset`**.
 1. Click **`Reset`**.
 
 ### Before You Run (Predict)
@@ -154,8 +159,8 @@ Because $e_t = 3.5 - N_t$ is never zero, every cell accumulates integral memory 
 ### Steps
 
 1. Click **`Play`** and watch for ~6 seconds (~120 steps) as random static crystallizes into **`PID CA`**.
-1. Expand `Target`, replace the text inside **`Text (newlines allowed)`** with **`MATH`** (or your own initials), and click **`Re-render text`**. Watch the old letters dissolve while the new ones grow!
-1. Now load **`Self-healing texture (paint to damage)`** from `Presets & sharing`, set `Target T = 3.5, Kp = 0.55, Ki = 0.18, Kd = 0.25`, open `Painting` and set **`Brush size (cells)`** to **`9`**, click **`Reset`** and **`Play`** for ~6 seconds.
+1. Expand `Simulation → Target`, replace the text inside **`Text (newlines allowed)`** with **`MATH`** (or your own initials), and click **`Re-render text`**. Watch the old letters dissolve while the new ones grow!
+1. Now load **`Self-healing texture (paint to damage)`** from `Simulation → Presets`, set `Target T = 3.5, Kp = 0.55, Ki = 0.18, Kd = 0.25`, switch to `Tools → Painting` and set **`Brush size (cells)`** to **`9`**, click **`Reset`** and **`Play`** for ~6 seconds.
 1. Click **`Pause`**, hold **Shift** and drag an **X** across the canvas to erase a wide scar.
 1. Click **`Play`** and watch the scar for ~8 seconds.
 
@@ -182,8 +187,8 @@ Every cell only needs to know its own local setpoint $T(c)$. Inside a freshly er
 
 ### Starting Setup
 
-1. In `Presets & sharing`, select **`Custom link table — knight moves`** and click **`Load preset`**.
-1. Expand `Grid & topology` so you can see the interactive 5×5 **`Custom link table`**.
+1. In `Simulation → Presets`, select **`Custom link table — knight moves`** and click **`Load preset`**.
+1. Expand `Simulation → Grid & topology` so you can see the interactive 5×5 **`Custom link table`**.
 
 ### Before You Run (Predict)
 
@@ -193,7 +198,7 @@ Every cell only needs to know its own local setpoint $T(c)$. Inside a freshly er
 
 1. Click **`Play`** and watch for ~10 seconds as non-local islands sharpen into interleaved checkerboard sub-lattices.
 1. While running, click 2–3 dark squares in the 5×5 **`Custom link table`** to add asymmetric links and watch the pattern immediately skew.
-1. Next, load **`Signed level field (−6 … +6)`** from `Presets & sharing`, click **`Reset`**, and click **`Play`** for ~8 seconds.
+1. Next, load **`Signed level field (−6 … +6)`** from `Simulation → Presets`, click **`Reset`**, and click **`Play`** for ~8 seconds.
 
 ### What to Observe
 
@@ -217,7 +222,7 @@ The PID controller only cares about the scalar mismatch $e_t = T - N_t(c)$. Repl
 
 ### Starting Setup
 
-1. In `Presets & sharing`, select **`Membrane — PID homeostat (accommodation)`** and click **`Load preset`**.
+1. In `Simulation → Presets`, select **`Membrane — PID homeostat (accommodation)`** and click **`Load preset`**.
 1. Configure the CLI-confirmed active homeostat parameters:
    - `Grid & topology`: **`Boundary condition`** = `Toroidal (wrap)`.
    - `Membrane (bioelectrical)`: **`V_target (homeostat setpoint)`** = `-52`, **`V_close (hysteresis edge)`** = `-75`, **`V_release (open-gate target)`** = `-95`, **`k_coupling (gap junction)`** = `0.05`, **`k_release (open-gate rate)`** = `0.65`, **`resetPeriod (refractory ticks)`** = `12`, **`Initial condition`** = `Noisy rest`, **`Initial voltage jitter σ`** = `22`, **`Noise amplitude (per-tick dV)`** = `1`.
@@ -230,9 +235,9 @@ The PID controller only cares about the scalar mismatch $e_t = T - N_t(c)$. Repl
 
 ### Steps
 
-1. Click **`Play`** and watch for ~8 seconds (~150 steps). Notice `firing`, `refractory`, `mean V`, and `mean I` in the status bar.
-1. Open `Painting`, ensure **`Membrane paint target`** is **`Inject stimulus current`**, set **`Brush size (cells)`** to `6` and **`Stimulus amplitude (dV/tick)`** to `35`, then click two different spots on the canvas to inject depolarizing pulses.
-1. Finally, load **`Membrane — chatter (deliberate failure mode)`** from `Presets & sharing` and press **`Play`** to see what happens when `resetPeriod = 0` and the hysteresis gap vanishes.
+1. Click **`Play`** and watch for ~8 seconds (~150 steps). Notice `firing`, `refractory`, `mean V`, and `mean I` in the top-right HUD telemetry.
+1. Switch to `Tools → Painting`, ensure **`Membrane paint target`** is **`Inject stimulus current`**, set **`Brush size (cells)`** to `6` and **`Stimulus amplitude (dV/tick)`** to `35`, then click two different spots on the canvas to inject depolarizing pulses.
+1. Finally, load **`Membrane — chatter (deliberate failure mode)`** from `Simulation → Presets` and press **`Play`** to see what happens when `resetPeriod = 0` and the hysteresis gap vanishes.
 
 ### What to Observe
 
@@ -256,7 +261,7 @@ In `pid-homeostat`, the per-cell PID replaces passive membrane leak. Integral me
 
 ### Starting Setup
 
-1. In `Presets & sharing`, select **`Dither-CA — Game Boy sunrise (radial)`** and click **`Load preset`**.
+1. In `Simulation → Presets`, select **`Dither-CA — Game Boy sunrise (radial)`** and click **`Load preset`**.
 1. Click **`Reset`**.
 
 ### Before You Run (Predict)
@@ -288,9 +293,9 @@ When every pixel updates simultaneously, adjacent dark pixels all jump to bright
 
 ## Open-Ended Exploration Challenges
 
-1. **The Custom Glyph Sculptor:** Set `Target mode = Painted field T(c)` and `Paint layer = Target field T(c)`, switch `Diagnostic overlay` to `Target field T(c)`, and hand-draw a maze or smiley face with `Target paint value = 6` against background `target = 2`. Tune `Kp, Ki, Kd` until the living CA texture traces your drawing cleanly without flickering.
-1. **Design a Glider-Like Directional Wave:** Open `Grid & topology`, set `Neighbourhood = Custom (binary link table)` with `radius = 2`, and enable an *asymmetric* cluster of links (for example, only the left-side cells of the 5×5 window). Can you make patterns drift steadily across the torus in one direction?
-1. **Zero-Build Embed Challenge:** Once you discover a favorite regime (and customize its colors under `Colours`), expand **`Embed widget`** in the side panel to inspect the self-contained HTML snippet, or click **`Copy share link`** in `Presets & sharing` to encode your exact configuration into a URL hash.
+1. **The Custom Glyph Sculptor:** Set `Simulation → Target → Target mode = Painted field T(c)` and `Tools → Painting → Paint layer = Target field T(c)`, switch `Visuals → Display → Diagnostic overlay` to `Target field T(c)`, and hand-draw a maze or smiley face with `Target paint value = 6` against background `target = 2`. Tune `Kp, Ki, Kd` until the living CA texture traces your drawing cleanly without flickering.
+1. **Design a Glider-Like Directional Wave:** Open `Simulation → Grid & topology`, set `Neighbourhood = Custom (binary link table)` with `radius = 2`, and enable an *asymmetric* cluster of links (for example, only the left-side cells of the 5×5 window). Can you make patterns drift steadily across the torus in one direction?
+1. **Zero-Build Embed Challenge:** Once you discover a favorite regime (and customize its colors under `Visuals → Colours`), open **`Embed → Embed widget`** to inspect the self-contained HTML snippet, or click **`Copy share link`** in **`Embed → Share & JSON`** (or **`🔗 Share ▾`** in the settings footer) to encode your exact configuration into a URL hash.
 
 ---
 
@@ -298,5 +303,5 @@ When every pixel updates simultaneously, adjacent dark pixels all jump to bright
 
 - **The whole grid is flashing wildly (`mean |e| = 4.000`):** You hit the synchronous derivative lock (**Experiment 2**). Set `Kd (derivative)` to `0`, or shift `Target T` to `3.5` with `Ki >= 0.12`.
 - **The canvas looks blank or frozen at step 0:** Check that the toolbar button says `Pause` (meaning it is running), not `Play`. If you loaded a `Membrane` preset and nothing moves, check `V_rest` vs. `V_threshold` or click the canvas with `Inject stimulus current`.
-- **Simulation feels too slow or too fast:** Expand `Playback` and adjust **`Steps per second`** (default `20`, range `0.5–240`). For large grids (`> 200×200`), lower `Steps per second` or shrink `Grid width` / `Grid height`.
+- **Simulation feels too slow or too fast:** Open `Simulation → Playback` and adjust **`Steps per second`** (default `20`, range `0.5–240`). For large grids (`> 200×200`), lower `Steps per second` or shrink `Grid width` / `Grid height`.
 - **Membrane voltage saturates to solid orange/blue checkerboard:** You exceeded the diffusion stability limit ($k_{\text{coup}} \cdot Z > 1$). Lower `k_coupling` below `0.11` (for Moore radius 1) and click `Reset`.

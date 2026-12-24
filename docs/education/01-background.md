@@ -65,7 +65,7 @@ If you only have black and white ink (`#000000`, `#ffffff`), how do you paint 50
 
 ## 3. Visual Vocabulary: Reading the Screen
 
-The app window has a central **stage** (playback toolbar, grid canvas, live status bar, color legend) and a collapsible **control panel** on the right.
+The app uses a full-viewport interactive **stage** (grid canvas plus a compact state/overlay color legend underneath), a floating **top HUD bar** (playback buttons on the left, live telemetry and the **`⚙ Settings`** button on the right), and a dockable, searchable **`⚙ Settings` popup** (`S` or `,`) organized into five tabs: **Simulation**, **Tools**, **Visuals**, **Embed**, and **About**.
 
 ### What the Canvas Colors Mean
 
@@ -77,7 +77,7 @@ The app window has a central **stage** (playback toolbar, grid canvas, live stat
 | **Bioelectrical Membrane** | Deep navy (`#121c34`) / Bright white (`#f4f8ff`) / Crimson (`#a83838`) | Polarized (`CLOSED`) / Firing (`OPEN`) / Refractory (`REFRACTORY`) |
 | **Dither-CA** | User-configured palette swatches (2–32 colors) | Each cell displays its chosen palette color directly |
 
-### Diagnostic Overlays (`Display → Diagnostic overlay`)
+### Diagnostic Overlays (`Visuals → Display → Diagnostic overlay`)
 
 You can blend a semi-transparent heatmap on top of the cells to inspect the hidden internal state (negative values glow **blue** `#4682ff`, zero is dark `#101218`, positive values glow **orange** `#ff7828`):
 
@@ -87,9 +87,9 @@ You can blend a semi-transparent heatmap on top of the cells to inspect the hidd
 - **`Membrane potential V`**: Continuous voltage field centered around resting potential.
 - **`Target field T(c) / colour target image`**: Shows the spatial setpoint or target picture the automaton is trying to match.
 
-### Live Status Bar Readouts
+### Live HUD Telemetry Readouts
 
-Below the canvas, the status bar adapts to the active mode:
+In the top-right HUD bar, the live telemetry adapts to the active mode:
 
 - **PID mode**: `step`, `steps/s`, `active` (% of active cells), `mean |e|` (average absolute error per cell), `Σe²` (total squared error energy), `mean I` (average integral memory).
 - **Membrane modes**: `step`, `steps/s`, `firing` (% `OPEN`), `refractory` (% `REFRACTORY`), `mean V`, plus `mean I` in `pid-homeostat`.
@@ -187,20 +187,20 @@ When `Temperature` $\tau > 0$, the cell samples stochastically with probability 
 
 ### 4.6 Code vs. Prose Discrepancies (Important Caveats)
 
-Inspecting the actual code reveals four subtle differences from early design notes (`README.md`, `idea.md`, `bioelectrical.md`):
+Inspecting the actual code reveals four subtle differences from early design notes (`idea.md`, `bioelectrical.md`, `presets.md`):
 
-1. **`README.md` describes only the original PID core.** The live app has grown far beyond `README.md`: it also includes signed state ranges (`stateMin < 0`), custom binary link tables (`neighborhoodMask`), painted and auto-fitted text target fields, both bioelectrical membrane modes, and Dither-CA.
+1. **Early design specs (`idea.md`, `bioelectrical.md`) predate the unified four-mode engine.** The live app has grown far beyond the original `idea.md` PID core: it also includes signed state ranges (`stateMin < 0`), custom binary link tables (`neighborhoodMask`), painted and auto-fitted text target fields, both bioelectrical membrane modes, and Dither-CA. (The refreshed [README.md](../../README.md) and [algorithm-and-math.md](../algorithm-and-math.md) reflect all four modes.)
 1. **Positive $K_d$ amplifies synchronous blinking in binary `threshold` mode.** Early prose (`idea.md`, `presets.md`) frames high $K_d$ as smoothly damping oscillations ("critically-damped blobs", "over-damped glassy creep"). Empirically (confirmed in [02-cli-and-discovery.md](./02-cli-and-discovery.md)), on a synchronous binary threshold grid with $T = 4$, positive $K_d \ge 0.25$ actually *reinforces* period-2 global flashing because a sign-flipping error jump ($+4 \to -4$) produces a huge derivative kick ($e_t - e_{t-1} = -8$). True frozen $\to$ complex $\to$ oscillatory damping progression appears cleanly along **$K_d = 0$** (PI control) or when asymmetric targets ($T = 3.5$) and strong integral gain ($K_i \ge 0.12$) break the period-2 lock.
 1. **Passive `seeded-spike` waves do not self-propagate in `membrane.js`.** In `js/membrane.js:86`, an `OPEN` gate pulls voltage *downward* toward $V_{\text{rel}} = -90$ without an initial inward depolarizing spike phase. As a result, a passive resting sheet (`vRest = -70 < vThreshold = -55`) cannot sustain a self-propagating wave from a single seeded spike alone; sustained excitable wave patterns require `vRest` (or `vTarget`) near/above threshold, continuous noise, or a clamped pacemaker.
 1. **Synchronous Dither-CA (`Update rate = 1`) flickers violently.** Setting `Update rate` below `1` (e.g., `0.5–0.7`) is essential for smooth halftoning; at `1.0`, neighboring pixels overshoot each other in lockstep.
 
 ---
 
-## 5. Control Panel Decoded
+## 5. Control Panel Decoded (`⚙ Settings` Popup)
 
-Every control below is generated directly from `SCHEMA` in `js/config.js` (grouped by its collapsible panel heading).
+Open **`⚙ Settings`** (`S` or `,`; click `◧` to dock it to the right side or use `Filter settings…` to jump straight to any parameter). Every control below is generated directly from `SCHEMA` in `js/config.js` and grouped into collapsible sections inside the **Simulation**, **Tools**, **Visuals**, and **Embed** tabs.
 
-### Model & Grid Topology
+### Simulation → Model & Grid Topology
 
 | UI Label | Code Name | Default & Range | What Turning It Up / Down Does |
 | :--- | :--- | :--- | :--- |
@@ -212,7 +212,7 @@ Every control below is generated directly from `SCHEMA` in `js/config.js` (group
 | **Neighbour measure** | `neighborMetric` | `count` (`count`, `sum`) | Counts active neighbors (`count`) or sums signed integer states (`sum`). |
 | **"Active" predicate** | `activePredicate` | `gt0` (`gt0`, `nonzero`, `ge2`, `lt0`, `eqMax`, `eqMin`) | Defines which states count as active in `count` mode. |
 
-### Target & PID Gains
+### Simulation → Target & PID Gains
 
 | UI Label | Code Name | Default & Range | What Turning It Up / Down Does |
 | :--- | :--- | :--- | :--- |
@@ -224,7 +224,7 @@ Every control below is generated directly from `SCHEMA` in `js/config.js` (group
 | **Kd (derivative)** | `kd` | `0.4` (`-4..4`, step `0.01`) | Sensitivity to error *change*. At `0` gives clean PI textures; positive values strongly amplify binary period-2 flipping. |
 | **Clamp integral (anti-windup)** | `integralClamp` | `true` (`bool`) | Caps $I_t$ to `[Integral min, Integral max]` (default `-8..8`). Unclamping lets memory overcome strong $K_d$ locks. |
 
-### State Expression & Initialisation
+### Simulation → State Expression & Initialisation
 
 | UI Label | Code Name | Default & Range | What Turning It Up / Down Does |
 | :--- | :--- | :--- | :--- |
@@ -233,7 +233,7 @@ Every control below is generated directly from `SCHEMA` in `js/config.js` (group
 | **Threshold θ** | `theta` | `0` (`-10..10`) | Switching threshold (or dead-zone half-width in `signed` mode). |
 | **Initial condition / density / RNG seed** | `initialCondition`, `initialDensity`, `seed` | `random`, `0.35`, `1234` | Starting pattern, initial fill fraction, and deterministic seed (`0–999999`). |
 
-### Bioelectrical Membrane & Dither-CA Highlights
+### Simulation → Bioelectrical Membrane & Dither-CA Highlights
 
 | UI Label | Code Name | Default & Range | What Turning It Up / Down Does |
 | :--- | :--- | :--- | :--- |
@@ -247,6 +247,8 @@ Every control below is generated directly from `SCHEMA` in `js/config.js` (group
 ---
 
 ## 6. Further Reading & Accessible Resources
+
+For definitions of dynamical-systems, control-theory, and cellular-automata terms used throughout this guide, browse the [Mathematical Glossary](../../../glossary/index.html).
 
 1. **Karl J. Åström & Richard M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*** — [http://fbsbook.org](http://fbsbook.org)
    Open-access classic textbook; Chapter 11 gives an intuitive, crystal-clear introduction to PID control, integral windup, and derivative action.
