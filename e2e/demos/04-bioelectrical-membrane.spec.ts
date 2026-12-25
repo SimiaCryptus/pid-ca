@@ -9,6 +9,7 @@ import {
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
@@ -76,8 +77,7 @@ test("Episode 4: Bioelectrical membrane and excitable wave propagation", async (
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#grid-canvas")).toBeVisible();
-  await waitForRender(page);
+  await waitForAppReady(page);
 
   await narrator.say(page, NARRATION.intro);
 

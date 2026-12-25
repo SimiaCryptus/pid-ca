@@ -1,26 +1,26 @@
 WEBVTT
 
 1
-00:00:02.854 --> 00:00:13.574
+00:00:03.053 --> 00:00:13.773
 Welcome to the PID-Regulated Cellular Automaton. Every cell runs a local proportional, integral, and derivative controller to steer its active-neighbor count toward a target.
 
 2
-00:00:14.190 --> 00:00:26.750
+00:00:14.933 --> 00:00:27.493
 Press Play to start the binary threshold model. Watch the live status bar track step count, active density, mean absolute error, and integral memory as geometric domains erupt across the lattice.
 
 3
-00:00:27.211 --> 00:00:37.851
+00:00:27.956 --> 00:00:38.596
 Switching to Under-damped ripples raises proportional gain and lowers damping. Clusters nucleate and sprout rippling, breathing wavefronts across the toroidal grid.
 
 4
-00:00:38.312 --> 00:00:48.552
+00:00:39.056 --> 00:00:49.296
 Critically-damped blobs balance proportional drive against derivative braking, settling into smooth, self-maintaining organic clusters with finely textured rims.
 
 5
-00:00:49.014 --> 00:01:01.254
+00:00:49.755 --> 00:01:01.995
 With strong integral gain, Frustration vortices accumulate persistent error. The diagnostic I-field overlay reveals where cells push hardest, erupting into labyrinthine vortex textures.
 
 6
-00:01:01.715 --> 00:01:11.875
+00:01:02.454 --> 00:01:12.614
 Tuning just three gains — Kp, Ki, and Kd — spans rippling clusters, stable morphogenesis, and frustrated vortex labyrinths.
 

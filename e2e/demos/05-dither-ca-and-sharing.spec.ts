@@ -2,14 +2,18 @@ import { test, expect } from "@playwright/test";
 import {
   applyDemoPatch,
   captureEvolution,
+  closeSettings,
   demoClick,
   ensurePlaying,
   installDemoCursor,
   loadPreset,
+  selectSettingsTab,
   setSectionExpanded,
+  setSettingsDocked,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
@@ -77,8 +81,7 @@ test("Episode 5: Dither-CA colour regulation and embeddable widgets", async ({
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#grid-canvas")).toBeVisible();
-  await waitForRender(page);
+  await waitForAppReady(page);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -111,13 +114,15 @@ test("Episode 5: Dither-CA colour regulation and embeddable widgets", async ({
   });
 
   await narrator.speakDuring(page, NARRATION.showTarget, async () => {
-    await setSectionExpanded(page, "Dither (colour target)", true, paced);
-    const ditherSection = page
-      .locator("#panel section.group")
-      .filter({ has: page.locator("h2", { hasText: "Dither (colour target)" }) })
-      .first();
+    const ditherSection = await setSectionExpanded(
+      page,
+      "Dither (colour target)",
+      true,
+      paced,
+    );
     const showBtn = ditherSection.getByRole("button", { name: "Show target" });
     await demoClick(page, showBtn, paced, 400);
+    await closeSettings(page, paced, 180);
     await waitForRender(page);
   });
   await demo.capture(
@@ -159,24 +164,28 @@ test("Episode 5: Dither-CA colour regulation and embeddable widgets", async ({
   });
 
   await narrator.speakDuring(page, NARRATION.embedAndExport, async () => {
-    await setSectionExpanded(page, "Embed widget", true, paced);
-    const embedSection = page
-      .locator("#panel section.group")
-      .filter({ has: page.locator("h2", { hasText: "Embed widget" }) })
-      .first();
+    await setSettingsDocked(page, true, paced, 200);
+    await selectSettingsTab(page, "embed", paced, 200);
+    const embedSection = await setSectionExpanded(
+      page,
+      "Embed widget",
+      true,
+      paced,
+    );
     await expect(embedSection.locator("textarea")).toHaveValue(/data-pidca/);
-    await setSectionExpanded(page, "Presets & sharing", true, paced);
-    const presetSection = page
-      .locator("#panel section.group")
-      .filter({ has: page.locator("h2", { hasText: "Presets & sharing" }) })
-      .first();
+    const shareSection = await setSectionExpanded(
+      page,
+      "Share & JSON",
+      true,
+      paced,
+    );
     await demoClick(
       page,
-      presetSection.getByRole("button", { name: "Export JSON" }),
+      shareSection.getByRole("button", { name: "Export JSON" }),
       paced,
       250,
     );
-    await expect(presetSection.locator("textarea")).toHaveValue(/"mode": "dither"/);
+    await expect(shareSection.locator("textarea")).toHaveValue(/"mode": "dither"/);
   });
   await demo.capture(
     page,

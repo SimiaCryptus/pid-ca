@@ -9,7 +9,7 @@ import {
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
-  waitForRender,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -74,9 +74,8 @@ test("Episode 1: PID-CA overview and damping regimes", async ({ page }) => {
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#grid-canvas")).toBeVisible();
-  await expect(page.locator("#playback button.primary")).toHaveText("Play");
-  await waitForRender(page);
+  await waitForAppReady(page);
+  await expect(page.locator("#playback button.exp-btn-primary")).toContainText("Play");
 
   await applyDemoPatch(
     page,

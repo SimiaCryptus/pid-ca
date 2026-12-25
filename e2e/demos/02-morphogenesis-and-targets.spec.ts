@@ -2,9 +2,11 @@ import { test, expect } from "@playwright/test";
 import {
   applyDemoPatch,
   captureEvolution,
+  closeSettings,
   demoClick,
   demoDragCanvas,
   demoType,
+  ensureControlVisible,
   ensurePaused,
   ensurePlaying,
   installDemoCursor,
@@ -13,6 +15,7 @@ import {
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
+  waitForAppReady,
   waitForRender,
   waitForSteps,
   type EpisodeContext,
@@ -81,8 +84,7 @@ test("Episode 2: Programmable morphogenesis, text targets, and self-healing", as
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#grid-canvas")).toBeVisible();
-  await waitForRender(page);
+  await waitForAppReady(page);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -151,21 +153,19 @@ test("Episode 2: Programmable morphogenesis, text targets, and self-healing", as
   });
 
   await narrator.speakDuring(page, NARRATION.editText, async () => {
-    await setSectionExpanded(page, "Target", true, paced);
+    const targetSection = await setSectionExpanded(page, "Target", true, paced);
     const textInput = page.locator("#ctl-textFieldText");
+    await ensureControlVisible(page, textInput, paced);
     await expect(textInput).toBeVisible();
     await demoType(page, textInput, "MATH", paced, 250);
     await textInput.dispatchEvent("change");
-    const targetSection = page
-      .locator("#panel section.group")
-      .filter({ has: page.locator("h2", { hasText: /^Target$/ }) })
-      .first();
     await demoClick(
       page,
       targetSection.getByRole("button", { name: "Re-render text" }),
       paced,
       200,
     );
+    await closeSettings(page, paced, 180);
     const baseStep = await page.evaluate(
       () =>
         (

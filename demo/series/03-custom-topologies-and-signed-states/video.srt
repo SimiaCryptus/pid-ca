@@ -1,20 +1,20 @@
 1
-00:00:02,667 --> 00:00:12,187
+00:00:02,624 --> 00:00:12,144
 Beyond binary thresholds, PID-CA supports pluggable state-expression regimes, custom convolution link tables, and signed multi-level states.
 
 2
-00:00:12,648 --> 00:00:24,808
+00:00:12,610 --> 00:00:24,770
 In Semantic regulatory modes, three states color-code which controller term dominates: amber cells respond to proportional and derivative drive, then hand off to teal integral-driven labyrinths.
 
 3
-00:00:25,270 --> 00:00:34,310
+00:00:25,241 --> 00:00:34,281
 Switching to Custom link table — knight moves connects each cell only to its eight chess-knight offsets, weaving non-local interleaved lattices.
 
 4
-00:00:34,775 --> 00:00:45,815
+00:00:36,060 --> 00:00:47,100
 Finally, Signed level field expands states from minus six to plus six and sums signed neighbors, producing smooth multi-tone morphogenesis with the u-signal overlay.
 
 5
-00:00:46,277 --> 00:00:53,877
+00:00:47,563 --> 00:00:55,163
 Expression strategies and custom neighborhoods let you explore a vast family of discrete feedback automata from one interface.
 

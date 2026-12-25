@@ -184,7 +184,7 @@ export async function demoType(
 export async function demoSelect(
   page: Page,
   locator: Locator,
-  value: string,
+  value: Parameters<Locator["selectOption"]>[0],
   enabled: boolean,
   postPauseMs = 380,
 ): Promise<void> {

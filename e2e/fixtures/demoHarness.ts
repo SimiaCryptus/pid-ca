@@ -2,7 +2,7 @@ import { createServer, type Server } from "node:http";
 import { existsSync, readFileSync, statSync } from "node:fs";
 import type { AddressInfo } from "node:net";
 import path from "node:path";
-import type { Page } from "@playwright/test";
+import type { Locator, Page } from "@playwright/test";
 import { DemoReport } from "../demoReport";
 import { DemoNarrator } from "../narrator";
 import { createSplashHelpers } from "./splash";
@@ -17,6 +17,7 @@ export { demoClick, demoSelect, demoType, installDemoCursor };
 
 const PROJECT_NAME = "pid-ca";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
+const MATH_ROOT = path.resolve(REPO_ROOT, "..", "..");
 export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
 export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 
@@ -36,8 +37,8 @@ const MIME_TYPES: Record<string, string> = {
 
 const splash = createSplashHelpers({
   brandLabel: "PID-Regulated Cellular Automaton",
-  repoUrl: "https://math.cognotik.com/ca/pid-ca/index.html",
-  installCmd: "cd ca/pid-ca && python3 -m http.server 8080",
+  repoUrl: "https://math.cognotik.com/pid-ca/explore/",
+  installCmd: "cd Math && python3 -m http.server 8080",
 });
 
 export const { showIntroSplash, showOutroSplash } = splash;
@@ -47,14 +48,18 @@ interface StaticServer {
   stop: () => Promise<void>;
 }
 
+function escapeRegex(text: string): string {
+  return text.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+}
+
 async function startStaticAppServer(): Promise<StaticServer> {
   const server: Server = createServer((req, res) => {
     const rawUrl = req.url ?? "/";
     const pathname = decodeURIComponent(rawUrl.split("?")[0] ?? "/");
     const rel = pathname === "/" ? "index.html" : pathname.replace(/^\/+/, "");
-    let filePath = path.resolve(REPO_ROOT, rel);
+    let filePath = path.resolve(MATH_ROOT, rel);
 
-    if (!filePath.startsWith(REPO_ROOT)) {
+    if (!filePath.startsWith(MATH_ROOT)) {
       res.writeHead(403);
       res.end("Forbidden");
       return;
@@ -86,7 +91,7 @@ async function startStaticAppServer(): Promise<StaticServer> {
   });
 
   const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
+  const url = `http://127.0.0.1:${addr.port}/experiments/pid-ca/index.html`;
 
   return {
     url,
@@ -107,6 +112,36 @@ export async function waitForRender(page: Page): Promise<void> {
         requestAnimationFrame(() => requestAnimationFrame(() => resolve())),
       ),
   );
+}
+
+/**
+ * Wait until the shared Math experiment shell and PID-CA runtime are ready.
+ */
+export async function waitForAppReady(page: Page): Promise<void> {
+  await page.locator("#grid-canvas").waitFor({ state: "visible" });
+  await page.waitForFunction(() => {
+    const w = window as unknown as {
+      PIDCA?: { simulation?: unknown; ui?: unknown; config?: unknown };
+      ExperimentUI?: unknown;
+    };
+    return Boolean(w.PIDCA?.simulation && w.PIDCA?.ui && w.ExperimentUI);
+  });
+  await waitForRender(page);
+}
+
+/**
+ * Read the current telemetry fields displayed in the floating HUD `#status`.
+ */
+export async function readStatus(page: Page): Promise<Record<string, string>> {
+  return page.evaluate(() => {
+    const out: Record<string, string> = {};
+    document.querySelectorAll("#status .stat").forEach((node) => {
+      const label = node.querySelector(".stat-label")?.textContent?.trim();
+      const value = node.querySelector(".stat-value")?.textContent?.trim();
+      if (label) out[label] = value ?? "";
+    });
+    return out;
+  });
 }
 
 /**
@@ -181,7 +216,8 @@ export async function waitForSteps(
 }
 
 /**
- * Click a button in the playback toolbar (`Play`, `Pause`, `Step`, `Reset`, `Clear`, `Reseed`).
+ * Click a button in the floating HUD playback toolbar (`Play`, `Pause`, `Step`,
+ * `Reset`, `Clear`, `Reseed`, `Fullscreen`).
  */
 export async function clickToolbar(
   page: Page,
@@ -191,7 +227,7 @@ export async function clickToolbar(
 ): Promise<void> {
   const btn = page
     .locator("#playback button")
-    .filter({ hasText: new RegExp(`^${label}$`) })
+    .filter({ hasText: new RegExp(`(?:^|\\s)${escapeRegex(label)}$`) })
     .first();
   await demoClick(page, btn, paced, pauseAfterMs);
 }
@@ -204,9 +240,9 @@ export async function ensurePlaying(
   paced: boolean,
   pauseAfterMs = 250,
 ): Promise<void> {
-  const playBtn = page.locator("#playback button.primary");
-  const text = (await playBtn.textContent())?.trim();
-  if (text === "Play") {
+  const playBtn = page.locator("#playback button.exp-btn-primary");
+  const text = (await playBtn.textContent())?.trim() ?? "";
+  if (text.includes("Play")) {
     await demoClick(page, playBtn, paced, pauseAfterMs);
   }
 }
@@ -219,49 +255,189 @@ export async function ensurePaused(
   paced: boolean,
   pauseAfterMs = 200,
 ): Promise<void> {
-  const playBtn = page.locator("#playback button.primary");
-  const text = (await playBtn.textContent())?.trim();
-  if (text === "Pause") {
+  const playBtn = page.locator("#playback button.exp-btn-primary");
+  const text = (await playBtn.textContent())?.trim() ?? "";
+  if (text.includes("Pause")) {
     await demoClick(page, playBtn, paced, pauseAfterMs);
   }
 }
 
 /**
- * Expand or collapse a side-panel section by its heading text.
+ * Open the centralized `.exp-settings-popup` if it is currently closed.
+ */
+export async function openSettings(
+  page: Page,
+  paced: boolean,
+  pauseAfterMs = 240,
+): Promise<void> {
+  const popup = page.locator("#panel.exp-settings-popup");
+  if (await popup.isHidden()) {
+    await demoClick(page, page.locator("#btn-settings"), paced, pauseAfterMs);
+    await popup.waitFor({ state: "visible" });
+  }
+}
+
+/**
+ * Close the centralized `.exp-settings-popup` if it is currently open.
+ */
+export async function closeSettings(
+  page: Page,
+  paced: boolean,
+  pauseAfterMs = 200,
+): Promise<void> {
+  const popup = page.locator("#panel.exp-settings-popup");
+  if (await popup.isVisible()) {
+    await demoClick(
+      page,
+      page.locator("#btn-close-settings"),
+      paced,
+      pauseAfterMs,
+    );
+    await popup.waitFor({ state: "hidden" });
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Dock or undock the `.exp-settings-popup` (`data-dock="right"` vs `"float"`).
+ */
+export async function setSettingsDocked(
+  page: Page,
+  docked: boolean,
+  paced: boolean,
+  pauseAfterMs = 240,
+): Promise<void> {
+  await openSettings(page, paced, 180);
+  const currentDock = await page.locator("#app").getAttribute("data-dock");
+  const isDocked = currentDock === "right" || currentDock === "left";
+  if (isDocked !== docked) {
+    await demoClick(page, page.locator("#btn-dock"), paced, pauseAfterMs);
+    await waitForRender(page);
+  }
+}
+
+/**
+ * Switch to a tab inside `.exp-settings-popup` by short id (`sim`, `tools`,
+ * `vis`, `embed`, `about`), full id (`tab-sim`), or visible label (`Embed`).
+ */
+export async function selectSettingsTab(
+  page: Page,
+  tab: string,
+  paced: boolean,
+  pauseAfterMs = 200,
+): Promise<void> {
+  await openSettings(page, paced, 180);
+  const normalizedId = tab.startsWith("tab-") ? tab : `tab-${tab.toLowerCase()}`;
+  const byId = page.locator(`#panel [role="tab"]#${normalizedId}`);
+  const tabBtn =
+    (await byId.count()) > 0
+      ? byId.first()
+      : page
+          .locator('#panel [role="tab"]')
+          .filter({ hasText: new RegExp(`^${escapeRegex(tab)}$`, "i") })
+          .first();
+  const selected = await tabBtn.getAttribute("aria-selected");
+  if (selected !== "true") {
+    await demoClick(page, tabBtn, paced, pauseAfterMs);
+  }
+  const controlsId = await tabBtn.getAttribute("aria-controls");
+  if (controlsId) {
+    await page.locator(`#${controlsId}`).waitFor({ state: "visible" });
+  }
+}
+
+/**
+ * Expand or collapse a `<details class="exp-section">` inside the Settings
+ * popup by its `<summary>` heading text. Automatically opens Settings and
+ * switches to the tab containing that section.
  */
 export async function setSectionExpanded(
   page: Page,
   heading: string,
   expanded: boolean,
   paced: boolean,
-): Promise<void> {
+): Promise<Locator> {
+  await openSettings(page, paced, 180);
+
   const section = page
-    .locator("#panel section.group")
-    .filter({ has: page.locator("h2", { hasText: heading }) })
+    .locator("#panel details.exp-section")
+    .filter({
+      has: page.locator("> summary.exp-section-summary", {
+        hasText: new RegExp(`^${escapeRegex(heading)}$`),
+      }),
+    })
     .first();
-  await section.scrollIntoViewIfNeeded();
-  const isCollapsed = await section.evaluate((el) =>
-    el.classList.contains("collapsed"),
-  );
-  if (isCollapsed === expanded) {
-    await demoClick(page, section.locator("h2").first(), paced, 250);
+
+  const tabId = await section.evaluate((el) => {
+    const tabPanel = el.closest('[role="tabpanel"]');
+    return tabPanel?.getAttribute("aria-labelledby") ?? null;
+  });
+  if (tabId) {
+    await selectSettingsTab(page, tabId, paced, 180);
   }
+
+  const isOpen = await section.evaluate((el) => (el as HTMLDetailsElement).open);
+  if (isOpen !== expanded) {
+    const summary = section.locator("> summary.exp-section-summary").first();
+    await summary.scrollIntoViewIfNeeded();
+    await demoClick(page, summary, paced, 240);
+  }
+  return section;
 }
 
 /**
- * Select a named preset in "Presets & sharing" and click "Load preset".
+ * Ensure a control (possibly inside a closed Settings popup, inactive tab, or
+ * collapsed `<details class="exp-section">`) is visible and scrolled into view.
+ */
+export async function ensureControlVisible(
+  page: Page,
+  control: Locator,
+  paced: boolean,
+): Promise<void> {
+  const meta = await control.evaluate((el) => {
+    const inPanel = Boolean(el.closest("#panel.exp-settings-popup"));
+    const tabPanel = el.closest('[role="tabpanel"]');
+    const tabId = tabPanel?.getAttribute("aria-labelledby") ?? null;
+    const details = el.closest("details.exp-section") as HTMLDetailsElement | null;
+    const sectionId = details?.dataset.sectionId ?? null;
+    const sectionOpen = details ? details.open : true;
+    return { inPanel, tabId, sectionId, sectionOpen };
+  });
+
+  if (meta.inPanel) {
+    await openSettings(page, paced, 180);
+    if (meta.tabId) {
+      await selectSettingsTab(page, meta.tabId, paced, 180);
+    }
+    if (meta.sectionId && !meta.sectionOpen) {
+      const summary = page
+        .locator(
+          `#panel details.exp-section[data-section-id="${meta.sectionId}"] > summary.exp-section-summary`,
+        )
+        .first();
+      await summary.scrollIntoViewIfNeeded();
+      await demoClick(page, summary, paced, 220);
+    }
+  }
+
+  await control.scrollIntoViewIfNeeded();
+  await control.waitFor({ state: "visible" });
+}
+
+/**
+ * Select a named preset in Settings -> Simulation -> Presets and click
+ * "Load preset". Closes Settings afterward by default so hero canvas shots
+ * remain unobstructed.
  */
 export async function loadPreset(
   page: Page,
   presetName: string,
   paced: boolean,
   pauseAfterMs = 350,
+  options: { closeAfter?: boolean } = {},
 ): Promise<void> {
-  await setSectionExpanded(page, "Presets & sharing", true, paced);
-  const section = page
-    .locator("#panel section.group")
-    .filter({ has: page.locator("h2", { hasText: "Presets & sharing" }) })
-    .first();
+  const { closeAfter = true } = options;
+  const section = await setSectionExpanded(page, "Presets", true, paced);
   const select = section.locator("select").first();
   await demoSelect(page, select, { label: presetName }, paced, 220);
   await demoClick(
@@ -270,6 +446,9 @@ export async function loadPreset(
     paced,
     pauseAfterMs,
   );
+  if (closeAfter) {
+    await closeSettings(page, paced, 180);
+  }
   await waitForRender(page);
 }
 

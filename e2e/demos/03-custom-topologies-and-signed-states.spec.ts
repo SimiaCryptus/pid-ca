@@ -2,14 +2,16 @@ import { test, expect } from "@playwright/test";
 import {
   applyDemoPatch,
   captureEvolution,
+  closeSettings,
   ensurePlaying,
   installDemoCursor,
   loadPreset,
   setSectionExpanded,
+  setSettingsDocked,
   setupEpisode,
   showIntroSplash,
   showOutroSplash,
-  waitForRender,
+  waitForAppReady,
   type EpisodeContext,
 } from "../fixtures/demoHarness";
 
@@ -74,8 +76,7 @@ test("Episode 3: Expression regimes, custom topologies, and signed states", asyn
   });
 
   await page.goto(appUrl);
-  await expect(page.locator("#grid-canvas")).toBeVisible();
-  await waitForRender(page);
+  await waitForAppReady(page);
 
   await narrator.say(page, NARRATION.intro);
 
@@ -117,12 +118,15 @@ test("Episode 3: Expression regimes, custom topologies, and signed states", asyn
   });
 
   await narrator.speakDuring(page, NARRATION.knightMoves, async () => {
-    await loadPreset(page, "Custom link table — knight moves", paced, 250);
+    await loadPreset(page, "Custom link table — knight moves", paced, 250, {
+      closeAfter: false,
+    });
     await applyDemoPatch(
       page,
       { stepsPerSecond: 100, maxStepsPerFrame: 16 },
       { reset: true },
     );
+    await setSettingsDocked(page, true, paced, 200);
     await setSectionExpanded(page, "Grid & topology", true, paced);
     await ensurePlaying(page, paced);
     await expect(page.locator(".mask-grid .mask-cell")).toHaveCount(25);
@@ -143,6 +147,7 @@ test("Episode 3: Expression regimes, custom topologies, and signed states", asyn
         caption: "Knight-move custom link table (late): intricate checkerboard-dithered sub-lattices.",
       },
     ]);
+    await closeSettings(page, paced, 180);
   });
 
   await narrator.speakDuring(page, NARRATION.signedLevels, async () => {
