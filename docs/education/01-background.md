@@ -248,7 +248,7 @@ Open **`⚙ Settings`** (`S` or `,`; click `◧` to dock it to the right side or
 
 ## 6. Further Reading & Accessible Resources
 
-For definitions of dynamical-systems, control-theory, and cellular-automata terms used throughout this guide, browse the [Mathematical Glossary](../../../glossary/index.html).
+For definitions of dynamical-systems, control-theory, and cellular-automata terms used throughout this guide, browse the [Mathematical Glossary](../../../../glossary/index.html).
 
 1. **Karl J. Åström & Richard M. Murray, *Feedback Systems: An Introduction for Scientists and Engineers*** — [http://fbsbook.org](http://fbsbook.org)
    Open-access classic textbook; Chapter 11 gives an intuitive, crystal-clear introduction to PID control, integral windup, and derivative action.
